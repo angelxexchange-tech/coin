@@ -1,0 +1,106 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 10vh;
+}
+
+.modal {
+  width: 100%;
+  max-width: 640px;
+  background: #0f172a;
+  border-radius: 12px;
+  border: 1px solid #1e293b;
+  box-shadow: 0 16px 70px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.modal :global([cmdk-input]) {
+  width: 100%;
+  font-size: 16px;
+  padding: 16px;
+  border: none;
+  border-bottom: 1px solid #1e293b;
+  background: transparent;
+  color: #f1f5f9;
+  outline: none;
+}
+
+.modal :global([cmdk-input])::placeholder {
+  color: #64748b;
+}
+
+.modal :global([cmdk-list]) {
+  max-height: 400px;
+  overflow: auto;
+  padding: 8px;
+}
+
+.modal :global([cmdk-group-heading]) {
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.modal :global([cmdk-item]) {
+  padding: 12px;
+  font-size: 14px;
+  color: #f1f5f9;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal :global([cmdk-item][data-selected="true"]),
+.modal :global([cmdk-item]:hover) {
+  background: rgba(30, 41, 59, 0.6);
+}
+
+.modal :global([cmdk-empty]) {
+  padding: 24px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.empty {
+  padding: 18px 12px;
+  font-size: 14px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.itemMain {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemSub {
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: 12px;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .overlay {
+    padding: 8vh 12px 0;
+  }
+  .itemSub {
+    display: none;
+  }
+}

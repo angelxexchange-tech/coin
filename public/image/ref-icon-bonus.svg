@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <!-- Bonus & Commission Icon (Matches Coinswitch ref-icon slate + teal style) -->
+  <rect x="6" y="16" width="36" height="24" rx="4" fill="#4B5563" />
+  <rect x="6" y="16" width="36" height="6" rx="2" fill="#374151" />
+  <circle cx="24" cy="28" r="8" fill="#10A992" />
+  <path d="M21.5 25.5L26.5 30.5M21.5 26.5A0.8 0.8 0 1 0 21.5 24.9A0.8 0.8 0 0 0 21.5 26.5ZM26.5 31.1A0.8 0.8 0 1 0 26.5 29.5A0.8 0.8 0 0 0 26.5 31.1Z" stroke="white" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M14 12C14 9.8 15.8 8 18 8H30C32.2 8 34 9.8 34 12V16H14V12Z" fill="#10A992" />
+</svg>
+

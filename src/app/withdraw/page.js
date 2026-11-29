@@ -1,0 +1,679 @@
+"use client";
+
+import React, { useState, useEffect, useCallback, Suspense } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { WithdrawSkeleton } from "../components/Skeletons";
+import { handleBack } from "../lib/navigation";
+import { getJson, postJson } from "@/lib/apiMessages";
+
+const WITHDRAW_PAGE_CSS = `
+  @import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+
+  .withdraw-container {
+    background-color: #fff;
+    min-height: 100vh;
+    color: #111;
+    font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    max-width: 375px;
+    margin: 0 auto;
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  .withdraw-container *,
+  .withdraw-container input,
+  .withdraw-container button,
+  .withdraw-container select,
+  .withdraw-container textarea {
+    font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    box-sizing: border-box;
+  }
+
+  .withdraw-container .custom-page-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    height: 46px !important;
+    padding: 0 16px !important;
+    background-color: #ffffff !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+    border-bottom: 1px solid #f1f1f1 !important;
+    width: 100% !important;
+    max-width: 375px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+
+  .withdraw-container .custom-header-back {
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .withdraw-container .custom-header-back img {
+    width: 18px !important;
+    height: 18px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  .withdraw-container .custom-header-title {
+    flex: 1 1 auto !important;
+    text-align: center !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    letter-spacing: -0.2px !important;
+    white-space: nowrap !important;
+  }
+
+  .withdraw-container .custom-header-spacer {
+    width: 32px !important;
+    height: 32px !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+  }
+
+  .withdraw-container .pro-banners {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  .withdraw-container .pro-info {
+    display: flex;
+    align-items: center;
+  }
+
+  .withdraw-container .pro-info img.avatars {
+    width: 100%;
+    display: block;
+  }
+
+  .withdraw-container .main-content {
+    padding: 24px 16px 90px;
+  }
+
+  .withdraw-container .content-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .withdraw-container .select-address-header {
+    border-top: 0px solid #e3e3e3;
+    border-bottom: 1px solid #e3e3e3;
+    padding: 0px 0 12px;
+    margin-bottom: 16px;
+  }
+
+  .withdraw-container .label-bold {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+    color: #111;
+    font-family: "Mona Sans", sans-serif;
+  }
+
+  .withdraw-container .add-icon {
+    width: 44px;
+    height: auto;
+    display: block;
+    cursor: pointer;
+  }
+
+  .withdraw-container .content-row.currency-row {
+    margin-bottom: 20px;
+  }
+
+  .withdraw-container .field-label {
+    font-size: 14px;
+    color: #393939;
+    margin-bottom: 12px;
+    display: block;
+    font-family: "Mona Sans", sans-serif;
+    font-weight: 400;
+  }
+
+  .withdraw-container .currency-badges {
+    display: flex;
+    gap: 10px;
+  }
+
+  .withdraw-container .badge {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #e5e5e5;
+    position: relative;
+    cursor: pointer;
+    color: #111;
+    background-color: #fff;
+    font-family: "Mona Sans", sans-serif;
+    user-select: none;
+  }
+
+  .withdraw-container .badge img {
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .withdraw-container .badge.active {
+    background-color: #fdd8301c;
+    border: 1px solid #fdd830;
+  }
+
+  .withdraw-container .badge img.y-icon {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: -2px;
+    margin: 0;
+    width: 14px;
+    height: 14px;
+  }
+
+  .withdraw-container .badge.active img.y-icon {
+    display: block;
+  }
+
+  .withdraw-container .network-info {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e3e3e3;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e3e3e3;
+    margin-bottom: 15px;
+    margin-top: 0px;
+    font-family: "Mona Sans", sans-serif;
+  }
+
+  .withdraw-container .network-info .left {
+    font-size: 14px;
+    color: #393939;
+    font-family: "Mona Sans", sans-serif;
+  }
+
+  .withdraw-container .network-info .right {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #333;
+    font-family: "Mona Sans", sans-serif;
+  }
+
+  .withdraw-container .network-info .right img.icon {
+    max-width: 22px;
+    margin-right: 3px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .withdraw-container .wallet-display-section {
+    margin-bottom: 28px;
+  }
+
+  .withdraw-container .address-rw {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .withdraw-container .address-rw .left {
+    width: 90%;
+  }
+
+  .withdraw-container .wallet-address {
+    font-size: 14px;
+    font-weight: 600;
+    word-break: break-all;
+    line-height: 1.4;
+    color: #111;
+    font-family: "Mona Sans", sans-serif;
+  }
+
+  .withdraw-container .addr-link {
+    display: flex;
+    align-items: center;
+  }
+
+  .withdraw-container .addr-link img {
+    width: 22px;
+    height: auto;
+    display: block;
+  }
+
+  .withdraw-container .add-wallet > a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #000;
+    border: 2px dotted #80e9bb;
+    padding: 18px 0;
+    border-radius: 5px;
+    margin-top: 20px;
+    font-weight: 600;
+    gap: 4px;
+    max-width: 100%;
+    margin: 10px auto 10px;
+    font-family: "Mona Sans", sans-serif;
+    text-decoration: none;
+  }
+
+  .withdraw-container .add-wallet img.icon {
+    width: 20px;
+    margin-right: 6px;
+  }
+
+  .withdraw-container .amount-input-section {
+    margin-bottom: 15px;
+  }
+
+  .withdraw-container .input-group {
+    display: flex;
+    align-items: center;
+    border-bottom: 1.5px solid #f4f4f4;
+    padding-bottom: 10px;
+  }
+
+  .withdraw-container .amount-input {
+    flex: 1;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    font-family: "Mona Sans", sans-serif !important;
+    background-color: transparent !important;
+    padding: 8px 0 !important;
+    color: #111 !important;
+  }
+
+  .withdraw-container .amount-input::placeholder {
+    color: #d1d1d1 !important;
+    font-size: 14px !important;
+    font-family: "Mona Sans", sans-serif !important;
+  }
+
+  .withdraw-container .usdt-suffix {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #111;
+    font-family: "Mona Sans", sans-serif;
+  }
+
+  .withdraw-container .usdt-suffix img {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+  }
+
+  .withdraw-container .input-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 13px;
+    font-family: "Mona Sans", sans-serif;
+  }
+
+  .withdraw-container .available-text {
+    color: #3573e6;
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-family: "Mona Sans", sans-serif;
+    cursor: pointer;
+  }
+
+  .withdraw-container .mini-icon {
+    width: 13px;
+    height: 13px;
+    margin-left: 4px;
+  }
+
+  .withdraw-container .fee-text {
+    color: #8a8a8a;
+    font-size: 13px;
+    font-family: "Mona Sans", sans-serif;
+  }
+
+  .withdraw-container .confirm-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    background-color: #f1f1f1;
+    color: #c1c1c1;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 35px;
+    cursor: not-allowed;
+    font-family: "Mona Sans", sans-serif;
+    transition: all 0.2s ease;
+    display: block;
+    text-align: center;
+  }
+
+  .withdraw-container .confirm-btn.ready {
+    background-color: #000;
+    color: #fff;
+    cursor: pointer;
+  }
+`;
+
+function WithdrawContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const currencyParam = searchParams?.get("currency");
+  const [currency, setCurrency] = useState(currencyParam === "PAYX" ? "PAYX" : "USDT");
+  const [wallets, setWallets] = useState([]);
+  const [selectedWallet, setSelectedWallet] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [amount, setAmount] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [balance, setBalance] = useState(0);
+
+  const fetchWallets = useCallback(async () => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+    const result = await getJson("/api/crypto-wallets", { token });
+
+    // Only a successful empty list means the user has no wallets. A failed read used to
+    // fall through here and clear the wallet they had chosen.
+    if (result.ok) {
+      const wallets = result.data.wallets || [];
+      if (wallets.length > 0) {
+        setWallets(wallets.map((w) => ({ ...w, currency: w.currency || "USDT" })));
+      } else {
+        setWallets([]);
+        setSelectedWallet(null);
+        localStorage.removeItem("selectedWallet");
+      }
+    }
+    setLoading(false);
+  }, []);
+
+  const fetchBalance = useCallback(async () => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+    const result = await getJson("/api/wallet", { token });
+    if (result.ok) setBalance(result.data.usdtAvailable || 0);
+  }, []);
+
+  useEffect(() => {
+    if (!localStorage.getItem("token")) {
+      router.replace("/login");
+    }
+    fetchWallets();
+    fetchBalance();
+  }, [router, fetchWallets, fetchBalance]);
+
+  useEffect(() => {
+    if (wallets.length > 0) {
+      let found = null;
+      const saved = localStorage.getItem("selectedWallet");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.id && parsed.id !== "default") {
+            found = wallets.find((w) => w.id === parsed.id);
+          } else {
+            localStorage.removeItem("selectedWallet");
+          }
+        } catch (e) {
+          localStorage.removeItem("selectedWallet");
+        }
+      }
+
+      if (found) {
+        setSelectedWallet(found);
+        if ((found.currency || "USDT") !== currency) {
+          setCurrency(found.currency || "USDT");
+        }
+      } else {
+        const matchCurr = wallets.find((w) => (w.currency || "USDT") === currency);
+        setSelectedWallet(matchCurr || null);
+        if (matchCurr) {
+          localStorage.setItem("selectedWallet", JSON.stringify(matchCurr));
+        } else {
+          localStorage.removeItem("selectedWallet");
+        }
+      }
+    } else {
+      setSelectedWallet(null);
+      localStorage.removeItem("selectedWallet");
+    }
+  }, [wallets]);
+
+  const handleCurrencyChange = (curr) => {
+    setCurrency(curr);
+    if (wallets.length > 0) {
+      const found = wallets.find((w) => (w.currency || "USDT") === curr);
+      setSelectedWallet(found || null);
+      if (found) {
+        localStorage.setItem("selectedWallet", JSON.stringify(found));
+      } else {
+        localStorage.removeItem("selectedWallet");
+      }
+    } else {
+      setSelectedWallet(null);
+      localStorage.removeItem("selectedWallet");
+    }
+  };
+
+  const handleConfirm = async () => {
+    if (!amount || !selectedWallet) return;
+    setSubmitting(true);
+    const token = localStorage.getItem("token");
+    try {
+      const result = await postJson(
+        "/api/sell-usdt",
+        {
+          amount: parseFloat(amount),
+          walletId: selectedWallet.id && selectedWallet.id !== "default" ? selectedWallet.id : undefined,
+          address: selectedWallet.address,
+          currency,
+          network: selectedWallet.network || "TRC20",
+        },
+        { token, fallback: "Failed to submit withdrawal" }
+      );
+
+      const data = result.data;
+      if (result.ok) {
+        setAmount("");
+        fetchBalance();
+        router.push("/withdraw-history");
+        return;
+      }
+      // A timed-out request may still have been placed, so send the user to check
+      alert(result.status === 0 ? `${result.error} Check your withdrawal history before trying again.` : result.error);
+      fetchBalance();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const isWalletActiveForCurrency = Boolean(
+    selectedWallet &&
+    selectedWallet.address &&
+    (selectedWallet.currency || "USDT") === currency
+  );
+
+  return (
+    <div className="withdraw-container page-wrappers page-wrapper-ex home-wrapperss setting-wrapper">
+      <style dangerouslySetInnerHTML={{ __html: WITHDRAW_PAGE_CSS }} />
+
+      <header className="custom-page-header">
+        <button
+          type="button"
+          onClick={() => handleBack(router, "/home")}
+          className="custom-header-back"
+          aria-label="Back"
+        >
+          <img src="/images/back-btn.png" alt="back" />
+        </button>
+        <h1 className="custom-header-title">Withdraw USDT</h1>
+        <Link href="/withdraw-history" className="custom-header-spacer" style={{ textDecoration: "none" }}>
+          <img src="/images/undo.png" alt="history" style={{ width: "20px", height: "20px", objectFit: "contain" }} />
+        </Link>
+      </header>
+
+      <div className="pro-banners">
+        <div className="pro-info">
+          <img src="/images/top-bnr.png" alt="pro" style={{ width: "100%" }} className="avatars" />
+        </div>
+      </div>
+
+      <div className="main-content">
+        <div className="content-row select-address-header">
+          <h4
+            className="label-bold"
+            style={{ cursor: "pointer" }}
+            onClick={() => router.push(`/wallet?currency=${currency}`)}
+          >
+            Select address
+          </h4>
+          <Link href={`/wallet?currency=${currency}`}>
+            <img src="/images/add-wallet-icon.jpg" alt="add" className="add-icon" />
+          </Link>
+        </div>
+
+        <div className="content-row currency-row">
+          <span style={{ margin: 0 }} className="field-label">
+            Currency
+          </span>
+          <div className="currency-badges">
+            <div
+              onClick={() => handleCurrencyChange("PAYX")}
+              className={`badge badge-PAYX tb ${currency === "PAYX" ? "active" : ""}`}
+            >
+              <img src="/images/payx.jpg" alt="payx" /> PAYX
+              <img src="/images/y-tick.png" className="y-icon" alt="" />
+            </div>
+            <div
+              onClick={() => handleCurrencyChange("USDT")}
+              className={`badge badge-USDT tb ${currency === "USDT" ? "active" : ""}`}
+            >
+              <img src="/images/uic.png" alt="usdt" /> USDT
+              <img src="/images/y-tick.png" className="y-icon" alt="" />
+            </div>
+          </div>
+        </div>
+
+        {isWalletActiveForCurrency ? (
+          <>
+            <div className="network-info dflex">
+              <div className="left">Network</div>
+              <div className="right">
+                <img src="/images/tb-ic1.png" className="icon" alt="" /> {selectedWallet.network || "TRC20"}{" "}
+                {selectedWallet.label && `(${selectedWallet.label})`}
+              </div>
+            </div>
+            <div className="wallet-display-section">
+              <label className="field-label">Wallet address</label>
+              <div
+                className="d-flex address-rw"
+                onClick={() => router.push(`/wallet?currency=${currency}`)}
+                style={{ cursor: "pointer" }}
+              >
+                <div className="left">
+                  <div className="wallet-address">{selectedWallet.address}</div>
+                </div>
+                <div className="right">
+                  <Link href={`/wallet?currency=${currency}`} className="addr-link">
+                    <img src="/images/address-icon.png" alt="icon" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="add-wallet">
+            <Link href={`/wallet/add?currency=${currency}`} className="addr-link">
+              <img src="/images/add-btn.jpg" className="icon" alt="" />
+              Add wallet address
+            </Link>
+          </div>
+        )}
+
+        <div className="amount-input-section">
+          <label className="field-label">Withdraw amount</label>
+          <div className="input-group">
+            <input
+              type="text"
+              placeholder="Please enter the amount"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              className="amount-input"
+            />
+            <div className="usdt-suffix sss">
+              <img
+                src={currency === "PAYX" ? "/images/payx.jpg" : "/images/uic.png"}
+                alt={currency}
+              />{" "}
+              {currency}
+            </div>
+          </div>
+          <div className="input-footer">
+            <span
+              className="available-text"
+              onClick={() => balance > 0 && setAmount(String(balance))}
+              style={{ cursor: "pointer" }}
+            >
+              Available: {balance.toFixed(2)}{" "}
+              <img src="/images/uic.png" alt="usdt" className="mini-icon" />
+            </span>
+            <span className="fee-text">Refund Fee: 1 USDT</span>
+          </div>
+        </div>
+
+        <button
+          disabled={!amount || !selectedWallet || submitting}
+          onClick={handleConfirm}
+          className={`confirm-btn ${amount && selectedWallet ? "ready" : ""}`}
+        >
+          {submitting ? "Submitting..." : "Confirm"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default function Withdraw() {
+  return (
+    <Suspense fallback={<WithdrawSkeleton />}>
+      <WithdrawContent />
+    </Suspense>
+  );
+}

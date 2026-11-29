@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "pro.coinswitch.app.twa",
+        "sha256_cert_fingerprints": ["86:C2:D9:9C:3C:DB:35:D2:BC:29:6C:94:86:D1:66:A2:0C:D1:2A:FC:78:6E:FF:3B:18:C2:1A:B8:8C:2D:8A:08"]
+      }
+    }]
