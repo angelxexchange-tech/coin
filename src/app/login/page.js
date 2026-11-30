@@ -1,8 +1,8 @@
 'use client'
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { LoginSkeleton } from '../components/Skeletons';
+import GradientPillButton from '../components/GradientPillButton';
 import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
@@ -45,9 +45,7 @@ export default function LoginPage() {
                 exchange, the more you earn!
               </p>
               <div className="login-bx">
-                <Link href="/login-account" className="login-btn">
-                  Login
-                </Link>
+                <GradientPillButton href="/login-account" label="Login" />
                 <p className="text">
                   First time login will register new account for you
                 </p>

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useToast } from '@/app/components/ToastProvider';
 import { LoginAccountSkeleton } from '../components/Skeletons';
+import GradientPillButton from '../components/GradientPillButton';
 import { readJson, networkMessage, serverMessage, REQUEST_TIMEOUT_MS } from '@/lib/apiMessages';
 
 function LoginAccountContent() {
@@ -206,17 +207,17 @@ function LoginAccountContent() {
 
           <div className="login-illustration-wrap">
             <Image
-              src="/images/login-wallet-hero.png"
-              alt="Crypto Wallet"
+              src="/images/login-hero-phone.png"
+              alt="CoinSwitch Exchange"
               width={120}
-              height={80}
-       style={{
-  position: "absolute",
-  color: "transparent",
-  right: "-6px",
-  bottom: "-22px",
-}}
-
+              height={120}
+              style={{
+                position: "absolute",
+                color: "transparent",
+                right: "-12px",
+                bottom: "-34px",
+                objectFit: "contain",
+              }}
               className="wallet-hero-img"
               priority
             />
@@ -226,7 +227,7 @@ function LoginAccountContent() {
         {/* Hero Headings */}
         <div className="login-hero-titles">
           <h1 className="hero-heading">Expert-approved<br />exchange with instant rewards</h1>
-          <p className="hero-subheading">Welcome to CoinSwitch</p>
+          <p className="hero-subheading">Exchange. Earn. Grow.</p>
         </div>
 
         {/* Form Fields Section */}
@@ -382,18 +383,12 @@ function LoginAccountContent() {
           </label>
 
           {/* Login Action Button */}
-          <button
-            type="button"
-            className="exact-login-primary-btn"
+          <GradientPillButton
+            label="Login"
             onClick={handleVerifyOtp}
+            loading={loadingVerify}
             disabled={loadingVerify}
-          >
-            {loadingVerify ? (
-              <span className="spinner-loader" />
-            ) : (
-              'Login'
-            )}
-          </button>
+          />
         </div>
       </main>
     </div>

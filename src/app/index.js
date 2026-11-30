@@ -320,7 +320,7 @@ export default function Index() {
                       className="wallet-hero-art-img"
                     />
                   </div>
-                  <div className="wallet-balance-info">
+                  <div className="wallet-balance-info" style={{ marginLeft: "-8px" }}>
                     <div className="balance-label-row">
                       <span className="balance-badge-title">Available Balance</span>
                       <button
@@ -396,14 +396,36 @@ export default function Index() {
 
           {!user && !authChecking && (
             <div className="easyTradingSection">
+              <svg
+                className="easyTradingWave"
+                viewBox="0 0 400 120"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M90,120 C150,120 175,78 230,78 C275,78 295,95 340,86 C370,80 385,72 400,66 L400,120 Z"
+                  fill="#d4f6e4"
+                  opacity="0.7"
+                />
+                <path
+                  d="M170,120 C215,120 245,42 290,42 C335,42 360,82 400,64 L400,120 Z"
+                  fill="#c2f1d8"
+                  opacity="0.55"
+                />
+              </svg>
               <div className="texteasy">
-                <h2>Easy trading quick profits</h2>
+                <h2>Easy trading, quick profits</h2>
                 <p>Ensuring every user maximizer their <br /> investment return</p>
                 <Link href="/login">
-                  <button>Sign up <i className="bi bi-arrow-right-short"></i></button>
+                  <button>
+                    SignUp Now
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
                 </Link>
               </div>
-              <img src="/image/main_image.png" />
+              <img src="/image/easy-trading-usdt.jpg" alt="Easy trading quick profits" />
             </div>
           )}
 
@@ -425,7 +447,7 @@ export default function Index() {
 
             <Link href="/exchange" className="home-action-pill-card sell-card">
               <div className="home-action-pill-deposit">
-                <img src="/image/exact_icons/usdt_icon.png" alt="Sell USDT"/>
+                <img src="/image/exact_icons/usdt_icon.png" alt="Sell USDT" />
               </div>
               <div className="home-action-pill-label-deposit">
                 <span>Sell USDT</span>
@@ -591,7 +613,7 @@ export default function Index() {
               className="home-make-money-banner-art"
             />
           </Link>
-</div>
+        </div>
 
       </div>
     </div>

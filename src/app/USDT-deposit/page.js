@@ -111,7 +111,7 @@ const DEPOSIT_PAGE_CSS = `
     padding: 0 9px 0 24px !important;
     text-decoration: none !important;
     color: #ffffff !important;
-    margin: 18px 0 16px 0 !important;
+    margin: 4px 0 16px 0 !important;
     box-sizing: border-box !important;
     border: none !important;
     cursor: pointer !important;
@@ -120,7 +120,6 @@ const DEPOSIT_PAGE_CSS = `
 
   .deposit-btn-element:hover:not(.disabled) {
     transform: translateY(-1px) !important;
-    box-shadow: 0 10px 24px rgba(0, 168, 99, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.8), inset 0 -2px 2px rgba(0, 70, 30, 0.4) !important;
     color: #ffffff !important;
     text-decoration: none !important;
   }
@@ -140,7 +139,7 @@ const DEPOSIT_PAGE_CSS = `
 
   .deposit-btn-text {
     font-size: 16px !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     color: #ffffff !important;
     text-decoration: none !important;
     letter-spacing: -0.2px !important;
@@ -378,6 +377,7 @@ export default function USDTDeposit() {
             <div
               className="deposit-redesign-container"
               style={{
+                backgroundColor: '#ffffff',
                 position: 'relative',
                 padding: '14px 16px 140px 16px',
                 marginTop: '-10px',
@@ -388,11 +388,9 @@ export default function USDTDeposit() {
               {/* CARD 1: NETWORK */}
               <section
                 style={{
-                  backgroundColor: '#ffffff',
-                  border: '1px solid #eef2f6',
-                  borderRadius: '16px',
-                  boxShadow: '0 4px 14px rgba(0, 0, 0, 0.03)',
-                  padding: '14px 16px',
+                  
+                   
+                  
                   marginBottom: '14px',
                 }}
               >
@@ -401,7 +399,7 @@ export default function USDTDeposit() {
                     className="title"
                     style={{
                       fontSize: '15px',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       color: '#0f172a',
                       margin: '0 0 12px 0',
                       lineHeight: 1.2
@@ -443,12 +441,9 @@ export default function USDTDeposit() {
               {/* CARD 2: AMOUNT */}
               <section
                 style={{
-                  backgroundColor: '#ffffff',
-                  border: '1px solid #eef2f6',
-                  borderRadius: '16px',
-                  boxShadow: '0 4px 14px rgba(0, 0, 0, 0.03)',
-                  padding: '14px 16px',
-                  marginBottom: '14px',
+                   
+                  padding: '14px 0px',
+                   
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
@@ -462,7 +457,7 @@ export default function USDTDeposit() {
                       </svg>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
-                      <h2 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: 0, lineHeight: 1.25, letterSpacing: '-0.2px' }}>
+                      <h2 style={{ fontSize: '15px', fontWeight: 600, color: '#0f172a', margin: 0, lineHeight: 1.25, letterSpacing: '-0.2px' }}>
                         Amount
                       </h2>
                       <p style={{ fontSize: '12px', color: '#64748b', margin: '2px 0 0 0', lineHeight: 1.2, fontWeight: 400 }}>
@@ -480,7 +475,7 @@ export default function USDTDeposit() {
                     backgroundColor: '#f4f6fb',
                     border: '1px solid #e2e8f0',
                     borderRadius: '14px',
-                    padding: '8px 12px 8px 16px',
+                    padding: '4px 12px 4px 16px',
                     boxSizing: 'border-box'
                   }}
                 >
@@ -507,7 +502,7 @@ export default function USDTDeposit() {
                   <div style={{ width: '1px', height: '26px', backgroundColor: '#dbe1ee', margin: '0 10px', flexShrink: 0 }} />
                   <div style={{ display: 'flex', alignItems: 'center', gap: '5px', userSelect: 'none', flexShrink: 0 }}>
                     <img src="/images/uic.png" alt="USDT" style={{ width: '24px', height: '24px', objectFit: 'contain', display: 'block' }} />
-                    <span style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a' }}>USDT</span>
+                    <span style={{ fontSize: '14px', fontWeight: 600, color: '#0f172a' }}>USDT</span>
                     <ChevronDown size={16} strokeWidth={2.5} style={{ color: '#0f172a', marginLeft: '1px' }} />
                   </div>
                 </div>
@@ -521,13 +516,13 @@ export default function USDTDeposit() {
                       onClick={() => handlePresetClick(preset)}
                       style={{
                         flex: 1,
-                        padding: '9px 0',
+                        padding: '4px 0',
                         borderRadius: '12px',
                         backgroundColor: amount === preset ? '#e8faf0' : '#f4f6fb',
                         border: amount === preset ? '1.5px solid #00c076' : '1.5px solid transparent',
                         color: amount === preset ? '#00a863' : '#0f172a',
-                        fontWeight: amount === preset ? 700 : 600,
-                        fontSize: '14px',
+                        fontWeight: amount === preset ? 600 : 600,
+                        fontSize: '12px',
                         cursor: 'pointer',
                         textAlign: 'center',
                         transition: 'all 0.15s ease',
@@ -542,13 +537,13 @@ export default function USDTDeposit() {
                     onClick={handleCustomClick}
                     style={{
                       flex: 1,
-                      padding: '9px 0',
+                      padding: '4px 0',
                       borderRadius: '12px',
                       backgroundColor: !presets.includes(amount) && amount ? '#e8faf0' : '#f4f6fb',
                       border: !presets.includes(amount) && amount ? '1.5px solid #00c076' : '1.5px solid transparent',
                       color: !presets.includes(amount) && amount ? '#00a863' : '#0f172a',
-                      fontWeight: !presets.includes(amount) && amount ? 700 : 600,
-                      fontSize: '14px',
+                      fontWeight: !presets.includes(amount) && amount ? 600 : 600,
+                      fontSize: '12px',
                       cursor: 'pointer',
                       textAlign: 'center',
                       transition: 'all 0.15s ease',
@@ -600,7 +595,7 @@ export default function USDTDeposit() {
                   padding: '0 9px 0 24px',
                   textDecoration: 'none',
                   color: '#ffffff',
-                  margin: '18px 0 16px 0',
+                  margin: '4px 0 4px 0',
                   boxSizing: 'border-box',
                   border: 'none',
                   cursor: isDepositDisabled ? 'not-allowed' : 'pointer',
@@ -628,7 +623,7 @@ export default function USDTDeposit() {
                     className="deposit-btn-text"
                     style={{
                       fontSize: '16px',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       color: '#ffffff',
                       textDecoration: 'none',
                       letterSpacing: '-0.2px',
@@ -708,7 +703,7 @@ export default function USDTDeposit() {
                 </div>
                 <div style={{ width: '1px', height: '42px', backgroundColor: '#e2e8f0', margin: '0 16px', flexShrink: 0 }} />
                 <div style={{ flex: 1 }}>
-                  <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 3px 0', letterSpacing: '-0.1px' }}>
+                  <h3 style={{ fontSize: '14px', fontWeight: 600, color: '#0f172a', margin: '0 0 3px 0', letterSpacing: '-0.1px' }}>
                     Your Funds, Our Priority
                   </h3>
                   <p style={{ fontSize: '12px', lineHeight: 1.45, color: '#64748b', margin: 0, fontWeight: 400 }}>

@@ -523,7 +523,7 @@ section.section-1a.banner-img {
 
 .page-wrapper-ex .login-bx .login-btn {
     border: 0;
-    background: #10a992;
+    background: #00874e;
     color: #fff;
     padding: 11px 0px;
     border-radius: 40px;
@@ -724,6 +724,7 @@ section.section-4 .dflex-out .rw {
 
 .page-wrapperss.page-wrapper-login {
     line-height: 150%;
+    background: linear-gradient(180deg, #ffffff 0%, #f1fcf5 58%, #e2faec 100%);
 }
 
 .page-wrapperss.page-wrapper-login .login-bx {
@@ -822,7 +823,7 @@ section.section-4 .dflex-out .rw {
 .button-style {
     cursor: pointer;
     border: 0;
-    background: #10a992;
+    background: #00874e;
     color: #fff;
     padding: 11px 0px;
     border-radius: 40px;
@@ -929,7 +930,7 @@ footer.footer {
 
 .page-wrappers.home-wrappers {
     /*background-image: url(../image/home-bg1.png);*/
-    background-image: linear-gradient(180deg, #10a992 0%, transparent 22%, transparent 90%);
+    background-image: linear-gradient(180deg, #00874e 0%, transparent 22%, transparent 90%);
     background-color: #f6f7fa;
     background-repeat: no-repeat;
     background-position: left top;
@@ -1078,7 +1079,7 @@ footer.footer {
 }
 
 .page-wrappers.home-wrappers section.section-3 .inside button.btn {
-    background: #10a992;
+    background: #00874e;
     border: 0;
     color: #fff;
     border-radius: 20px;
@@ -1610,7 +1611,7 @@ footer.footer .bx a.tb .icon img.act {
 
 .pricerefBx.pricerefBx-01 {
     padding: 10px;
-    background: #10a992;
+    background: #00874e;
 }
 
 .pricerefBx.pricerefBx-01 h4 {
@@ -1717,25 +1718,40 @@ section.section-4 .dflex-out .rw span.black {
 
 
 .easyTradingSection {
-    border: 1px solid #e3e2e2;
-    border-radius: 12px;
-    padding: 12px;
+    position: relative;
+    border: 1px solid #e2f2e9;
+    border-radius: 14px;
+    padding: 14px 16px;
     display: flex;
     align-items: center;
-    background: #fff;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fefb 58%, #eafaf1 100%);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+    min-height: 108px;
+}
+
+.easyTradingWave {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
 }
 
 .easyTradingSection h2 {
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 3px !important;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0b172a;
+    letter-spacing: -0.3px;
+    margin-bottom: 4px !important;
 }
 
 .easyTradingSection p {
-    font-size: 13px;
-    color: #4b4b4b;
-    margin-bottom: 6px !important;
-    line-height: 18px;
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 11px !important;
+    line-height: 16px;
 }
 
 .betweenTextQUery span i {
@@ -1743,22 +1759,40 @@ section.section-4 .dflex-out .rw span.black {
 }
 
 .easyTradingSection button {
-    background-color: #000;
-    border: 0px;
-    border-radius: 5px;
+    background: linear-gradient(180deg, #065a2c 0%, #023b1c 100%);
+    border: 0;
+    border-radius: 9999px;
     color: #fff;
     text-align: center;
-    font-size: 11px;
-    padding: 5px 20px 7px 23px;
+    font-size: 11.5px;
+    padding: 6px 14px 6px 16px;
     font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(2, 59, 28, 0.22);
 }
 
 .texteasy {
-    width: 90%;
+    position: relative;
+    z-index: 2;
+    max-width: 63%;
 }
 
 .easyTradingSection img {
-    width: 55px;
+    position: absolute;
+    right: -4px;
+    bottom: 0;
+    top: 0;
+    width: 44%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 24%, black 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 24%, black 100%);
 }
 
 .threeSection {
@@ -1849,7 +1883,7 @@ section.section-4 .dflex-out .rw span.black {
     letter-spacing: -0.2px;
     white-space: nowrap;
     text-align: center;
-    
+
 }
 
 .home-action-pill-label-deposit {
@@ -1864,7 +1898,7 @@ section.section-4 .dflex-out .rw span.black {
     white-space: nowrap;
     text-align: center;
     margin-top: -4px;
-    
+
 }
 
 .home-action-pill-arrow {
@@ -2906,7 +2940,7 @@ button.closeAppLink {
     z-index: 2;
     background: #ffffff;
     border-radius: 9999px;
-    padding: 7px 15px;
+    padding: 5px 11px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -2915,8 +2949,8 @@ button.closeAppLink {
     flex-shrink: 0;
     color: #0f172a;
     font-family: 'Mona Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 13.5px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 600;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -3479,19 +3513,29 @@ button.closeAppLink {
 
 .login-screen-wrapper {
     min-height: 100vh;
-    background-color: #f7f9fa;
+    background: linear-gradient(160deg, #e6fdf0 0%, #f2fcf7 50%, #ebf9f1 100%);
     display: flex;
     justify-content: center;
     align-items: flex-start;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.login-screen-wrapper input,
+.login-screen-wrapper button,
+.login-screen-wrapper textarea,
+.login-screen-wrapper select {
+    font-family: inherit;
 }
 
 .login-card-container {
     width: 100%;
     max-width: 375px;
     min-height: 100vh;
-    background: #ffffff;
+    background:
+        radial-gradient(circle at 92% 6%, rgba(0, 208, 125, 0.18) 0%, rgba(0, 208, 125, 0) 46%),
+        linear-gradient(170deg, #e2fced 0%, #f1fdf6 32%, #f8fffb 65%, #ffffff 100%);
     padding: 30px 24px 40px;
     box-sizing: border-box;
     display: flex;
@@ -3538,7 +3582,7 @@ button.closeAppLink {
     font-size: 13px;
     font-style: italic;
     font-weight: 700;
-    color: #10a992;
+    color: #00874e;
     letter-spacing: 0.5px;
 }
 
@@ -3588,8 +3632,8 @@ button.closeAppLink {
     position: relative;
     display: flex;
     align-items: center;
-    background-color: #f8fafc;
-    border: 1.5px solid #e2e8f0;
+    background-color: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid #d5ece0;
     border-radius: 12px;
     padding: 4px 14px;
     height: 40px;
@@ -3720,7 +3764,7 @@ button.closeAppLink {
     height: 17px !important;
     margin: 0 !important;
     cursor: pointer;
-    accent-color: #10a992;
+    accent-color: #00874e;
 }
 
 .terms-text {
@@ -3730,7 +3774,7 @@ button.closeAppLink {
 }
 
 .terms-link {
-    color: #10a992;
+    color: #00874e;
     text-decoration: underline;
     text-underline-offset: 2px;
     font-weight: 500;
@@ -3744,7 +3788,7 @@ button.closeAppLink {
 .exact-login-primary-btn {
     width: 100%;
     height: 40px;
-    background: #10a992;
+    background: #00874e;
     border: none;
     border-radius: 12px;
     color: #ffffff;
@@ -3769,6 +3813,83 @@ button.closeAppLink {
 .exact-login-primary-btn:disabled {
     opacity: 0.65;
     cursor: not-allowed;
+}
+
+/* Gradient Pill Action Button (matching Deposit button) */
+.gradient-pill-btn,
+.page-wrapper-ex .login-bx .gradient-pill-btn {
+    width: 100%;
+    height: 46px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px 0 24px;
+    text-decoration: none;
+    color: #ffffff;
+    box-sizing: border-box;
+    border: none;
+    cursor: pointer;
+    font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    margin: 4px 0 12px 0;
+}
+
+.login-inputs-area .gradient-pill-btn {
+    margin-top: 14px;
+    margin-bottom: 0;
+}
+
+.gradient-pill-btn:hover:not(:disabled),
+.page-wrapper-ex .login-bx .gradient-pill-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 168, 99, 0.35);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.gradient-pill-btn:active:not(:disabled) {
+    transform: scale(0.99);
+}
+
+.gradient-pill-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.gradient-pill-btn:visited,
+.gradient-pill-btn:focus {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.gradient-pill-btn-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex: 1;
+    margin-left: 19px;
+}
+
+.gradient-pill-btn-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+    line-height: 1;
+}
+
+.gradient-pill-btn-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(0, 50, 20, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 /* Spinner Loader */
