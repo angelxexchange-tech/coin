@@ -54,7 +54,7 @@ const DEPOSIT_PAGE_CSS = `
     position: relative !important;
     width: 48% !important;
     background: #f2f3f5 !important;
-    padding: 12px 0 !important;
+    padding: 6px 0 !important;
     box-sizing: border-box !important;
     text-align: center !important;
     justify-content: center !important;
@@ -79,17 +79,22 @@ const DEPOSIT_PAGE_CSS = `
     margin-right: 8px !important;
   }
 
-  .select-tbs .tb img.y-icon {
-    max-width: 23px !important;
+  .select-tbs .tb .y-icon-badge {
     position: absolute !important;
     right: 0 !important;
     bottom: 0 !important;
+    width: 24px !important;
+    height: 22px !important;
+    background: #00c076 !important;
+    border-top-left-radius: 14px !important;
     display: none !important;
+    align-items: center !important;
+    justify-content: center !important;
     pointer-events: none !important;
   }
 
-  .select-tbs .tb.active img.y-icon {
-    display: block !important;
+  .select-tbs .tb.active .y-icon-badge {
+    display: flex !important;
   }
 
   .select-tbs .tb input[type="radio"] {
@@ -388,25 +393,24 @@ export default function USDTDeposit() {
               {/* CARD 1: NETWORK */}
               <section
                 style={{
-                  
-                   
-                  
                   marginBottom: '14px',
                 }}
               >
                 <div className="top">
-                  <p
-                    className="title"
-                    style={{
-                      fontSize: '15px',
-                      fontWeight: 600,
-                      color: '#0f172a',
-                      margin: '0 0 12px 0',
-                      lineHeight: 1.2
-                    }}
-                  >
-                    Network
-                  </p>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '14px' }}>
+                    {/* Network Icon */}
+                    <div style={{ width: '26px', height: '26px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <img src="/images/network-icon.png" alt="Network" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column' }}>
+                      <h2 style={{ fontSize: '15px', fontWeight: 600, color: '#0f172a', margin: 0, lineHeight: 1.25, letterSpacing: '-0.2px' }}>
+                        Network
+                      </h2>
+                      <p style={{ fontSize: '12px', color: '#64748b', margin: '2px 0 0 0', lineHeight: 1.2, fontWeight: 400 }}>
+                        Select the Blockchain Network
+                      </p>
+                    </div>
+                  </div>
                   <div className="select-tbs">
                     <div
                       className={`tb ${activeTab === 'TRC20' ? 'active' : ''}`}
@@ -419,7 +423,11 @@ export default function USDTDeposit() {
                         onChange={() => setActiveTab('TRC20')}
                       />
                       <img src="/images/tb-ic1.png" className="icon" alt="TRC20" /> TRC20
-                      <img src="/images/green-tick.png" className="y-icon" alt="" />
+                      <span className="y-icon-badge" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      </span>
                     </div>
                     <div
                       className={`tb ${activeTab === 'ERC20' ? 'active' : ''}`}
@@ -432,7 +440,11 @@ export default function USDTDeposit() {
                         onChange={() => setActiveTab('ERC20')}
                       />
                       <img src="/images/tb-ic2.png" className="icon" alt="ERC20" /> ERC20
-                      <img src="/images/green-tick.png" className="y-icon" alt="" />
+                      <span className="y-icon-badge" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -441,20 +453,16 @@ export default function USDTDeposit() {
               {/* CARD 2: AMOUNT */}
               <section
                 style={{
-                   
+
                   padding: '14px 0px',
-                   
+
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    {/* Navy Slate Wallet Icon */}
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <rect x="2" y="7" width="20" height="14" rx="3.5" fill="#1b2a3a" />
-                        <path d="M5 7V5.2C5 4.3 5.7 3.5 6.6 3.5H17.4C18.3 3.5 19 4.3 19 5.2V7" stroke="#1b2a3a" strokeWidth="2" strokeLinecap="round" />
-                        <rect x="15" y="12" width="5" height="4" rx="1.5" fill="#f4f6fb" />
-                      </svg>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    {/* Wallet Icon */}
+                    <div style={{ width: '26px', height: '26px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <img src="/images/amount-wallet-icon.png" alt="Amount" style={{ width: '100%', height: '100%', objectFit: 'contain', transform: 'scale(1.25)' }} />
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                       <h2 style={{ fontSize: '15px', fontWeight: 600, color: '#0f172a', margin: 0, lineHeight: 1.25, letterSpacing: '-0.2px' }}>
