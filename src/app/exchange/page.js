@@ -182,23 +182,24 @@ const EXCHANGE_PAGE_CSS = `
   }
 
   .add-payee-btn {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #00874e;
-    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: transparent;
+    color: #000000;
     display: flex;
     align-items: center;
     justify-content: center;
     border: none;
     cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s;
+    transition: transform 0.15s ease, opacity 0.15s;
     text-decoration: none;
+    flex-shrink: 0;
   }
 
   .add-payee-btn:hover {
-    background: #007a46;
-    transform: scale(1.05);
+    opacity: 0.8;
+    transform: scale(1.06);
   }
 
   /* Payee Details Box */
@@ -225,7 +226,7 @@ const EXCHANGE_PAGE_CSS = `
 
   .payee-row-val {
     color: #111827;
-    font-weight: 700;
+    font-weight: 600;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -573,64 +574,116 @@ const EXCHANGE_PAGE_CSS = `
     opacity: 0.85;
   }
 
-  /* Trust Badges */
-  .trust-features-grid {
-    background: #ffffff;
+  /* Trust Badges (Horizontal Pill Style) */
+  .trust-pill-card {
+    background-color: #ffffff;
+    border-radius: 9999px;
+    padding: 5px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     border: 1px solid #eef2f6;
-    border-radius: 16px;
-    padding: 16px 2px 14px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    text-align: center;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
   }
 
-  .trust-feature-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 0 2px;
-    position: relative;
-  }
-
-  .trust-feature-item:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 1px;
-    height: 42px;
-    background: #e2e8f0;
-  }
-
-  .trust-feature-icon-box {
-    height: 26px;
+  .trust-pill-item {
     display: flex;
     align-items: center;
-    justify-content: center;
-    margin-bottom: 7px;
+    gap: 7px;
+    min-width: 0;
   }
 
-  .trust-feature-icon-img {
-    height: 24px;
-    width: auto;
-    max-width: 26px;
-    object-fit: contain;
-    display: block;
-    image-rendering: -webkit-optimize-contrast;
-  }
-
-  .trust-feature-text {
-    font-size: 11.5px;
+  .trust-pill-title {
+    font-size: 9.5px;
     font-weight: 600;
-    color: #111827;
-    line-height: 1.25;
-    margin: 0;
-    text-align: center;
+    color: #0f172a;
+    letter-spacing: -0.2px;
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  .trust-pill-divider {
+    width: 1px;
+    height: 18px;
+    background-color: #e2e8f0;
+    margin: 0 3px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 360px) {
+    .trust-pill-card {
+      padding: 6px 8px;
+    }
+    .trust-pill-title {
+      font-size: 8.5px;
+    }
+    .trust-pill-divider {
+      margin: 0 2px;
+    }
   }
 `;
+
+/** Vector Tether (USDT) coin badge */
+function UsdtCoinSvg({ size = 24 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }} aria-hidden="true">
+      <defs>
+        <linearGradient id="usdtThemeGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#00d07d" />
+          <stop offset="55%" stopColor="#00a863" />
+          <stop offset="100%" stopColor="#00874e" />
+        </linearGradient>
+      </defs>
+      <circle cx="12" cy="12" r="11" fill="url(#usdtThemeGrad)" />
+      <path
+        d="M13.3 10.6V9.2H16.8V6.8H7.2V9.2H10.7V10.6C7.9 10.75 5.8 11.35 5.8 12.1C5.8 12.85 7.9 13.45 10.7 13.6V18.2H13.3V13.6C16.1 13.45 18.2 12.85 18.2 12.1C18.2 11.35 16.1 10.75 13.3 10.6ZM12 13.1C9.2 13.1 7.1 12.65 7.1 12.1C7.1 11.6 9.05 11.18 11.65 11.12V12.55C11.77 12.56 11.88 12.56 12 12.56C12.12 12.56 12.23 12.56 12.35 12.55V11.12C14.95 11.18 16.9 11.6 16.9 12.1C16.9 12.65 14.8 13.1 12 13.1Z"
+        fill="#ffffff"
+      />
+    </svg>
+  );
+}
+
+/** Circular badge with white classical bank building (green for NEFT, red for IMPS) */
+function BankBadgeSvg({ color = "#00a863", size = 20 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }} aria-hidden="true">
+      <circle cx="12" cy="12" r="11.5" fill={color} />
+      <path d="M12 5.2L6.2 8.4H17.8L12 5.2Z" fill="#ffffff" />
+      <circle cx="12" cy="7.1" r="0.65" fill={color} />
+      <rect x="5.8" y="8.9" width="12.4" height="1.2" rx="0.3" fill="#ffffff" />
+      <rect x="6.8" y="10.7" width="1.6" height="5.4" rx="0.2" fill="#ffffff" />
+      <rect x="9.7" y="10.7" width="1.6" height="5.4" rx="0.2" fill="#ffffff" />
+      <rect x="12.7" y="10.7" width="1.6" height="5.4" rx="0.2" fill="#ffffff" />
+      <rect x="15.6" y="10.7" width="1.6" height="5.4" rx="0.2" fill="#ffffff" />
+      <rect x="5.5" y="16.7" width="13" height="1.3" rx="0.4" fill="#ffffff" />
+    </svg>
+  );
+}
+
+/** Vector layered gold INR coin for You Will Receive card */
+function GoldRupeeCoinSvg({ size = 42 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 44 44" fill="none" className="receive-coin-img" aria-hidden="true">
+      <defs>
+        <linearGradient id="goldCoinOuter" x1="6" y1="4" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#fef08a" />
+          <stop offset="50%" stopColor="#f59e0b" />
+          <stop offset="100%" stopColor="#b45309" />
+        </linearGradient>
+        <linearGradient id="goldCoinInner" x1="10" y1="8" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#fde047" />
+          <stop offset="100%" stopColor="#d97706" />
+        </linearGradient>
+      </defs>
+      <circle cx="22" cy="22" r="20" fill="url(#goldCoinOuter)" />
+      <circle cx="22" cy="22" r="16" fill="url(#goldCoinInner)" stroke="#fef9c3" strokeWidth="1.2" />
+      <path d="M16.5 14.5H27.5M16.5 19H27.5M22.2 14.5C24.5 14.5 25.8 16 25.8 18C25.8 20.5 23.9 22 20.8 22H17.5L25.5 30" stroke="#ffffff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function Exchange() {
   const router = useRouter();
@@ -849,7 +902,7 @@ export default function Exchange() {
             <span
               style={{
                 fontSize: "14px",
-                fontWeight: "600",
+                fontWeight: "700",
                 color: "#111827",
                 letterSpacing: "0.02em",
               }}
@@ -859,7 +912,7 @@ export default function Exchange() {
             <span
               style={{
                 fontSize: "12px",
-                fontWeight: "600",
+                fontWeight: "700",
                 color: "#4b5563",
                 marginTop: "2px",
               }}
@@ -891,13 +944,12 @@ export default function Exchange() {
             flexShrink: 0,
           }}
         >
-          <img
-            src="/image/customer-care-icon.png"
-            alt="support"
-            width={24}
-            height={24}
-            style={{ display: "block" }}
-          />
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111827" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-label="Customer Support">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            <path d="M8 21h3" />
+            <circle cx="12" cy="21" r="1" fill="#00a863" stroke="none" />
+          </svg>
         </a>
       </header>
 
@@ -946,19 +998,53 @@ export default function Exchange() {
           {/* 1. SELECT PAYEE SECTION */}
           <div className="section-label-row">
             <div className="section-label-left">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="#00874e" style={{ flexShrink: 0 }}>
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }} aria-hidden="true">
+                <defs>
+                  <linearGradient id="payeeCardHandGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#00d07d" />
+                    <stop offset="50%" stopColor="#00a863" />
+                    <stop offset="100%" stopColor="#00874e" />
+                  </linearGradient>
+                </defs>
+                {/* Top card strip */}
+                <path d="M6.8 5.2C6.8 3.98 7.78 3 9 3H19.5C20.72 3 21.7 3.98 21.7 5.2V6.1H6.8V5.2Z" fill="url(#payeeCardHandGrad)" />
+                {/* Card body with thumb cutout */}
+                <path
+                  d="M6.8 7.5H21.7V13.3C21.7 14.52 20.72 15.5 19.5 15.5H13.4C14.1 14.2 14.2 12.6 13.4 11.4C12.5 10.1 10.8 9.8 9.4 10.6L6.8 12.1V7.5Z"
+                  fill="url(#payeeCardHandGrad)"
+                />
+                {/* Hand & thumb */}
+                <path
+                  d="M5.4 7.7C3.8 8.3 2.3 9.7 2.3 11.5V19.6C2.3 20.4 2.95 21 3.75 21H6.9L11.8 14.6C12.45 13.8 12.4 12.65 11.7 12C11.1 11.4 10.15 11.35 9.45 11.8L6.1 14C5.75 14.22 5.4 13.97 5.4 13.55V7.7Z"
+                  fill="url(#payeeCardHandGrad)"
+                />
+                {/* Lower palm edge */}
+                <path d="M8.6 21H10.9C11.9 21 12.9 20.5 13.6 19.7L16.1 16.9H11.8L8.6 21Z" fill="url(#payeeCardHandGrad)" />
               </svg>
-              <h2 className="section-label-title">Select Payee</h2>
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <h2 className="section-label-title">Select Payee</h2>
+                <span style={{ fontSize: "11.5px", color: "#64748b", fontWeight: 400, lineHeight: 1.25, marginTop: "1px", whiteSpace: "nowrap" }}>
+                  Select bank account to receive Indian rupees.
+                </span>
+              </div>
             </div>
             <Link
               href="/bind-bank-card"
               className="add-payee-btn"
               title="Add New Payee Account"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="addCardBtnGrad" x1="2" y1="3" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#00d07d" />
+                    <stop offset="50%" stopColor="#00a863" />
+                    <stop offset="100%" stopColor="#00874e" />
+                  </linearGradient>
+                </defs>
+                <path d="M2 5.5C2 4.11929 3.11929 3 4.5 3H17.5C18.8807 3 20 4.11929 20 5.5V7H2V5.5Z" fill="url(#addCardBtnGrad)" />
+                <path d="M2 9.5H20V11.8C19.2 11.3 18.2 11 17 11C13.6863 11 11 13.6863 11 17C11 17.7 11.12 18.38 11.34 19H4.5C3.11929 19 2 17.8807 2 16.5V9.5Z" fill="url(#addCardBtnGrad)" />
+                <circle cx="17" cy="17" r="5" fill="url(#addCardBtnGrad)" />
+                <path d="M17 14.5V19.5M14.5 17H19.5" stroke="#ffffff" strokeWidth="1.9" strokeLinecap="round" />
               </svg>
             </Link>
           </div>
@@ -987,7 +1073,7 @@ export default function Exchange() {
               </span>
             </div>
             <div className="payee-row">
-              <span className="payee-row-label">IFSC / SWIFT</span>
+              <span className="payee-row-label">IFSC Code </span>
               <span className="payee-row-val">{displayIfsc}</span>
             </div>
             <div className="payee-row">
@@ -1024,11 +1110,26 @@ export default function Exchange() {
           {/* 2. PAYMENT METHOD SECTION */}
           <div className="section-label-row">
             <div className="section-label-left">
-              <svg width="22" height="16" viewBox="0 0 24 17" fill="#00874e" style={{ flexShrink: 0 }}>
-                <rect width="24" height="17" rx="3.5" fill="#00874e" />
-                <rect x="2.5" y="3.5" width="5.5" height="2.5" rx="0.8" fill="#ffffff" />
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }} aria-hidden="true">
+                <defs>
+                  <linearGradient id="pmCardGrad" x1="2" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#00d07d" />
+                    <stop offset="55%" stopColor="#00a863" />
+                    <stop offset="100%" stopColor="#00874e" />
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="4.5" width="20" height="15" rx="3" fill="url(#pmCardGrad)" />
+                <rect x="2" y="8" width="20" height="2.8" fill="#00683c" opacity="0.45" />
+                <rect x="4.5" y="12.8" width="4.2" height="3" rx="0.8" fill="#fef08a" />
+                <rect x="10.5" y="13.6" width="5" height="1.6" rx="0.8" fill="#ffffff" opacity="0.9" />
+                <rect x="16.8" y="13.6" width="2.8" height="1.6" rx="0.8" fill="#ffffff" opacity="0.9" />
               </svg>
-              <h2 className="section-label-title">Payment Method</h2>
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <h2 className="section-label-title">Payment Method</h2>
+                <span style={{ fontSize: "11.5px", color: "#64748b", fontWeight: 400, lineHeight: 1.25, marginTop: "1px", whiteSpace: "nowrap" }}>
+                  Select your preferred payment option.
+                </span>
+              </div>
             </div>
           </div>
 
@@ -1038,11 +1139,7 @@ export default function Exchange() {
               className={`pm-option-btn ${paymentMethod === "CMD" ? "active" : ""}`}
               onClick={() => setPaymentMethod("CMD")}
             >
-             <img
-                src="/image/exact_icons/Golden Rupee Refresh Icon.png"
-                alt="IMPS"
-                style={{ width: "16px", height: "16px", objectFit: "contain", flexShrink: 0 }}
-              />
+              <BankBadgeSvg color="#00a863" size={20} />
               <span style={{ fontWeight: 600, fontSize: "15px", color: "#111827" }}>NEFT</span>
               {paymentMethod === "CMD" && (
                 <span className="y-icon-badge" aria-hidden="true">
@@ -1059,11 +1156,7 @@ export default function Exchange() {
               onClick={() => setPaymentMethod("IMPS")}
             >
               <span className="fast-badge">Fast</span>
-              <img
-                src="/image/exact_icons/Golden Rupee Refresh Icon.png"
-                alt="IMPS"
-                style={{ width: "16px", height: "16px", objectFit: "contain", flexShrink: 0 }}
-              />
+              <BankBadgeSvg color="#dc2626" size={20} />
               <span style={{ fontWeight: 600, fontSize: "15px", color: "#111827" }}>IMPS</span>
               {paymentMethod === "IMPS" && (
                 <span className="y-icon-badge" aria-hidden="true">
@@ -1078,12 +1171,13 @@ export default function Exchange() {
           {/* 3. ENTER USDT AMOUNT SECTION */}
           <div className="section-label-row">
             <div className="section-label-left">
-              <img
-                src="/image/usdt-green-icon.png"
-                alt="USDT"
-                style={{ width: "24px", height: "24px", borderRadius: "50%" }}
-              />
-              <h2 className="section-label-title">Enter USDT Amount</h2>
+              <UsdtCoinSvg size={24} />
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <h2 className="section-label-title">Enter USDT Amount</h2>
+                <span style={{ fontSize: "11.5px", color: "#64748b", fontWeight: 400, lineHeight: 1.25, marginTop: "1px", whiteSpace: "nowrap" }}>
+                  Choose amount to convert to Indian rupees.
+                </span>
+              </div>
             </div>
           </div>
 
@@ -1098,11 +1192,7 @@ export default function Exchange() {
               step="any"
             />
             <div className="usdt-badge-pill">
-              <img
-                src="/image/usdt-green-icon.png"
-                alt="USDT"
-                style={{ width: "24px", height: "24px", borderRadius: "50%" }}
-              />
+              <UsdtCoinSvg size={24} />
               <span style={{ fontWeight: 600, color: "#111827", fontSize: "14px" }}>USDT</span>
               <ChevronDown size={14} color="#111827" strokeWidth={2.5} />
             </div>
@@ -1126,9 +1216,11 @@ export default function Exchange() {
           <div className="balance-rate-grid">
             <div className="stat-card-mint">
               <div className="stat-card-header">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="#00874e">
-                  <path d="M20 4H4C2.895 4 2 4.895 2 6v12c0 1.105.895 2 2 2h16c1.105 0 2-.895 2-2V6c0-1.105-.895-2-2-2zm-1 9h-3.5c-.828 0-1.5-.672-1.5-1.5s.672-1.5 1.5-1.5H19v3z" />
-                  <circle cx="16.5" cy="11.5" r="1.2" fill="#ffffff" />
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }} aria-hidden="true">
+                  <path d="M19 7H5C3.89543 7 3 7.89543 3 9V18C3 19.1046 3.89543 20 5 20H19C20.1046 20 21 19.1046 21 18V9C21 7.89543 20.1046 7 19 7Z" fill="#00874e" />
+                  <path d="M16 4H6C4.89543 4 4 4.89543 4 6V7H18V6C18 4.89543 17.1046 4 16 4Z" fill="#00d07d" />
+                  <rect x="15.5" y="11.5" width="5.5" height="4" rx="2" fill="#dff9ee" />
+                  <circle cx="17.5" cy="13.5" r="1" fill="#00874e" />
                 </svg>
                 <span>Available Balance</span>
               </div>
@@ -1137,9 +1229,16 @@ export default function Exchange() {
 
             <div className="stat-card-mint">
               <div className="stat-card-header">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00c076" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 4px rgba(0, 192, 118, 0.4))" }}>
-                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-                  <polyline points="17 6 23 6 23 12" />
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="rateTrendGrad" x1="1" y1="6" x2="23" y2="18" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#00d07d" />
+                      <stop offset="50%" stopColor="#00a863" />
+                      <stop offset="100%" stopColor="#00874e" />
+                    </linearGradient>
+                  </defs>
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" stroke="url(#rateTrendGrad)" />
+                  <polyline points="17 6 23 6 23 12" stroke="url(#rateTrendGrad)" />
                 </svg>
                 <span>Exchange Rate</span>
               </div>
@@ -1150,11 +1249,7 @@ export default function Exchange() {
           {/* 4. YOU WILL RECEIVE HIGHLIGHT BOX */}
           <div className="receive-highlight-card">
             <div className="receive-left-col">
-              <img
-                src="/image/gold-rupee-coin-clean.png"
-                alt="INR Coin"
-                className="receive-coin-img"
-              />
+              <GoldRupeeCoinSvg size={42} />
               <div className="receive-info-col">
                 <span className="receive-label">You Will Receive</span>
                 <span className="receive-amount-value">
@@ -1167,7 +1262,7 @@ export default function Exchange() {
 
             <div className="receive-right-col">
               <span className="quick-transfer-badge">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15" stroke="#facc15">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#facc15" stroke="#facc15">
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                 </svg>
                 <span>Quick Transfer</span>
@@ -1212,50 +1307,53 @@ export default function Exchange() {
           </button>
 
           {/* 6. TRUST & SECURITY HIGHLIGHTS BAR */}
-          <div className="trust-features-grid">
-            <div className="trust-feature-item">
-              <div className="trust-feature-icon-box">
-                <img
-                  src="/image/exact_icons/trust_secure.png"
-                  alt="100% Secure"
-                  className="trust-feature-icon-img"
-                />
-              </div>
-              <span className="trust-feature-text">100% Secure</span>
+          <div className="trust-pill-card">
+            <div className="trust-pill-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
+                <path d="M12 2L4 5.5V11.5C4 16.5 7.5 21 12 22C16.5 21 20 16.5 20 11.5V5.5L12 2Z" fill="#00c076" />
+                <path d="M8.5 12L11 14.5L15.5 9.5" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span className="trust-pill-title">100% Secure</span>
             </div>
-            <div className="trust-feature-item">
-              <div className="trust-feature-icon-box">
-                <img
-                  src="/image/exact_icons/trust_fast.png"
-                  alt="Fast Processing"
-                  className="trust-feature-icon-img"
-                />
-              </div>
-              <span className="trust-feature-text">
+
+            <div className="trust-pill-divider" />
+
+            <div className="trust-pill-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#00c076" style={{ flexShrink: 0 }}>
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" />
+              </svg>
+              <span className="trust-pill-title">
                 Fast<br />Processing
               </span>
             </div>
-            <div className="trust-feature-item">
-              <div className="trust-feature-icon-box">
-                <img
-                  src="/image/exact_icons/trust_bank.png"
-                  alt="Direct Bank Transfer"
-                  className="trust-feature-icon-img"
-                />
-              </div>
-              <span className="trust-feature-text">
+
+            <div className="trust-pill-divider" />
+
+            <div className="trust-pill-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00c076" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                <path d="M3 10h18" />
+                <path d="M5 10v7" />
+                <path d="M9.5 10v7" />
+                <path d="M14.5 10v7" />
+                <path d="M19 10v7" />
+                <path d="M3 20h18" />
+                <path d="M12 3L3 8h18L12 3z" fill="#00c076" />
+              </svg>
+              <span className="trust-pill-title">
                 Direct Bank<br />Transfer
               </span>
             </div>
-            <div className="trust-feature-item">
-              <div className="trust-feature-icon-box">
-                <img
-                  src="/image/exact_icons/trust_support.png"
-                  alt="24/7 Support"
-                  className="trust-feature-icon-img"
-                />
-              </div>
-              <span className="trust-feature-text">
+
+            <div className="trust-pill-divider" />
+
+            <div className="trust-pill-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00c076" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                <path d="M8 21h3" />
+                <circle cx="12" cy="21" r="1" fill="#00c076" stroke="none" />
+              </svg>
+              <span className="trust-pill-title">
                 24/7<br />Support
               </span>
             </div>
