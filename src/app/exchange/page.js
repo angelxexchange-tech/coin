@@ -285,19 +285,23 @@ const EXCHANGE_PAGE_CSS = `
 
   .pm-option-btn.active {
     background: #ffffff;
-    border-color: #10a992;
+    border-color: #00c076;
     color: #111827;
   }
 
-  .pm-option-btn img.y-icon {
-    width: 23px;
-    height: auto;
+  .pm-option-btn .y-icon-badge {
     position: absolute;
     right: 0;
     bottom: 0;
+    width: 24px;
+    height: 22px;
+    background: #00c076;
+    border-top-left-radius: 14px;
     border-bottom-right-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     pointer-events: none;
-    display: block;
   }
 
   .fast-badge {
@@ -1041,7 +1045,11 @@ export default function Exchange() {
               />
               <span style={{ fontWeight: 600, fontSize: "15px", color: "#111827" }}>NEFT</span>
               {paymentMethod === "CMD" && (
-                <img src="/images/green-tick.png" className="y-icon" alt="" />
+                <span className="y-icon-badge" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
               )}
             </button>
 
@@ -1058,7 +1066,11 @@ export default function Exchange() {
               />
               <span style={{ fontWeight: 600, fontSize: "15px", color: "#111827" }}>IMPS</span>
               {paymentMethod === "IMPS" && (
-                <img src="/images/green-tick.png" className="y-icon" alt="" />
+                <span className="y-icon-badge" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
               )}
             </button>
           </div>
