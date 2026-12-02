@@ -3410,10 +3410,10 @@ button.closeAppLink {
 
 .invite-action-btn {
     width: 100%;
-    background: #007a4d;
+    background: linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%);
     color: #ffffff;
     border: none;
-    border-radius: 28px;
+    border-radius: 9999px;
     padding: 13px 20px;
     font-size: 15px;
     font-weight: 700;
@@ -3422,14 +3422,13 @@ button.closeAppLink {
     justify-content: center;
     gap: 8px;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0, 122, 77, 0.25);
-    transition: transform 0.15s ease, background-color 0.15s ease;
+    box-shadow: 0 6px 18px rgba(0, 168, 99, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
     text-decoration: none;
 }
 
 .invite-action-btn:active {
     transform: scale(0.98);
-    background: #006540;
 }
 
 /* ===================================================

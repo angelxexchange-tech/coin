@@ -261,14 +261,15 @@ export default function DemoPage() {
               style={{
                 width: '100%',
                 padding: '14px',
-                backgroundColor: copied ? '#28a745' : '#007a4d',
+                background: copied ? '#00a863' : 'linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%)',
                 color: '#fff',
                 border: 'none',
-                borderRadius: '24px',
+                borderRadius: '9999px',
                 fontSize: '15px',
                 fontWeight: '600',
                 cursor: 'pointer',
-                transition: 'background-color 0.2s'
+                boxShadow: '0 6px 18px rgba(0, 168, 99, 0.3)',
+                transition: 'transform 0.15s ease'
               }}
               type="button"
             >

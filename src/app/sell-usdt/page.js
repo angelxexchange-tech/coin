@@ -42,7 +42,7 @@ export default function AddBank() {
     let storedBank = null;
     try {
       storedBank = JSON.parse(localStorage.getItem("selectedBank"));
-    } catch {}
+    } catch { }
     if (storedBank) {
       setBanks([storedBank]);
       setSelectedBankId(storedBank.id);
@@ -177,7 +177,7 @@ export default function AddBank() {
 
           {/* CONTENT */}
           <div className="page-wrapper page-wrapper-ex">
-             <div className="bnr"><img src="images/top-bnr.png" style={{width: "100%", float: "left"}}/></div>
+            <div className="bnr"><img src="images/top-bnr.png" style={{ width: "100%", float: "left" }} /></div>
             {/* BANK SELECTION */}
             <section className="section-1 text-center">
               <div className="dflex border-btm">
@@ -248,7 +248,7 @@ export default function AddBank() {
               <div className="inside">
                 <div className="btm">
                   <p className="title">Sell USDT</p>
-                  <div className="select-amt" style={{ position: "relative", border:'1px solid #ddd', padding:'6px' }}>
+                  <div className="select-amt" style={{ position: "relative", border: '1px solid #ddd', padding: '6px' }}>
                     <input
                       type="number"
                       placeholder="Please enter the amount"
@@ -299,10 +299,10 @@ export default function AddBank() {
                 </div>
 
                 {/* ❌ Error message */}
-                {message && <p className="error" style={{ padding:"10px", fontSize: "12px", color: "red", fontWeight: "500" }}>{message}</p>}
+                {message && <p className="error" style={{ padding: "10px", fontSize: "12px", color: "red", fontWeight: "500" }}>{message}</p>}
 
                 {/* ✅ Success message */}
-                {successMessage && <p className="success" style={{ padding:"10px", fontSize: "12px", color: "green", fontWeight: "500" }}>{successMessage}</p>}
+                {successMessage && <p className="success" style={{ padding: "10px", fontSize: "12px", color: "green", fontWeight: "500" }}>{successMessage}</p>}
 
                 {/* EXTRA INFO */}
                 <div className="dflex avail">
@@ -323,46 +323,46 @@ export default function AddBank() {
             </section>
 
             {rateTiers.length > 0 && (
-            <section className="table-section">
+              <section className="table-section">
                 <div className="pricerefBx">
-  <table width="100%">
-    <thead>
-      <tr>
-        <th>Exchanges($)</th>
-        <th>Prices(₹)</th>
-      </tr>
-    </thead>
-    <tbody>
-      {rateTiers.map((tier, idx) => {
-        const next = rateTiers[idx + 1];
-        return (
-          <tr key={idx}>
-            <td>
-              &gt;={tier.minAmount}{next && <> and &lt;{next.minAmount}</>}
-            </td>
-            <td>
-              {rate}+ <span className="red">{tier.bonus}</span>
-            </td>
-          </tr>
-        );
-      })}
-      <tr>
-        <td colSpan={2}>
-          Larger exchanges get a bonus on top of the platform rate.
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-</section>
+                  <table width="100%">
+                    <thead>
+                      <tr>
+                        <th>Exchanges($)</th>
+                        <th>Prices(₹)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rateTiers.map((tier, idx) => {
+                        const next = rateTiers[idx + 1];
+                        return (
+                          <tr key={idx}>
+                            <td>
+                              &gt;={tier.minAmount}{next && <> and &lt;{next.minAmount}</>}
+                            </td>
+                            <td>
+                              {rate}+ <span className="red">{tier.bonus}</span>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                      <tr>
+                        <td colSpan={2}>
+                          Larger exchanges get a bonus on top of the platform rate.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
             )}
 
             {/* FOOTER */}
             <div className="warning inner-space">
               <div className="login-bx" style={{ borderRadius: "9999px" }}>
-               <button style={{ marginBottom: '0' }} className="login-btn" onClick={handleConfirm}>
-  Confirm
-</button>
+                <button style={{ marginBottom: '0' }} className="login-btn" onClick={handleConfirm}>
+                  Confirm
+                </button>
 
               </div>
               <div className="inside">

@@ -337,7 +337,7 @@ function WalletContent() {
           localStorage.removeItem("selectedWallet");
           setSelectedId(null);
         }
-      } catch (e) {}
+      } catch (e) { }
     }
     showToast("Wallet deleted.", "success");
   };

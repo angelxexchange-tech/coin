@@ -74,10 +74,10 @@ export default function QaPage() {
         {/* Help Banner */}
         <div
           style={{
-            backgroundColor: "#e6f8f5",
+            backgroundColor: "#dff9ee",
             borderRadius: "14px",
             padding: "16px",
-            border: "1px solid #bcece0",
+            border: "1px solid #bcefd8",
             marginBottom: "16px",
             display: "flex",
             alignItems: "center",
@@ -88,7 +88,7 @@ export default function QaPage() {
             style={{
               width: "40px",
               height: "40px",
-              backgroundColor: "#10a992",
+              background: "linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%)",
               borderRadius: "50%",
               display: "flex",
               alignItems: "center",
@@ -102,8 +102,8 @@ export default function QaPage() {
             ?
           </div>
           <div>
-            <h4 style={{ margin: 0, fontSize: "15px", fontWeight: "700", color: "#0f766e" }}>Frequently Asked Questions</h4>
-            <p style={{ margin: "2px 0 0 0", fontSize: "12px", color: "#115e59" }}>
+            <h4 style={{ margin: 0, fontSize: "15px", fontWeight: "700", color: "#00683c" }}>Frequently Asked Questions</h4>
+            <p style={{ margin: "2px 0 0 0", fontSize: "12px", color: "#00874e" }}>
               Find quick answers to common questions about CoinSwitch.
             </p>
           </div>
@@ -135,7 +135,7 @@ export default function QaPage() {
                     userSelect: "none",
                   }}
                 >
-                  <span style={{ fontSize: "14px", fontWeight: "600", color: isOpen ? "#10a992" : "#1f2937" }}>
+                  <span style={{ fontSize: "14px", fontWeight: "600", color: isOpen ? "#00874e" : "#1f2937" }}>
                     {faq.q}
                   </span>
                   <span
@@ -188,13 +188,14 @@ export default function QaPage() {
               rel="noopener noreferrer"
               style={{
                 display: "inline-block",
-                backgroundColor: "#10a992",
+                background: "linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%)",
                 color: "#fff",
-                padding: "8px 20px",
-                borderRadius: "20px",
+                padding: "10px 24px",
+                borderRadius: "9999px",
                 textDecoration: "none",
                 fontWeight: "600",
                 fontSize: "13px",
+                boxShadow: "0 6px 18px rgba(0, 168, 99, 0.3)",
               }}
             >
               Contact 24/7 Support

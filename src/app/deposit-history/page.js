@@ -223,7 +223,7 @@ export default function DepositHistoryPage() {
                   height: "36px",
                   borderRadius: "50%",
                   backgroundColor: "#ffffff",
-                  border: showFilterBar ? "1.5px solid #00ba70" : "1px solid #e2e8f0",
+                  border: showFilterBar ? "1.5px solid #00a863" : "1px solid #e2e8f0",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -238,7 +238,7 @@ export default function DepositHistoryPage() {
                   height="16"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#00ba70"
+                  stroke="#00a863"
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -276,7 +276,7 @@ export default function DepositHistoryPage() {
                       fontWeight: "600",
                       border: "none",
                       cursor: "pointer",
-                      backgroundColor: statusFilter === tab.value ? "#00ba70" : "#e2e8f0",
+                      backgroundColor: statusFilter === tab.value ? "#00a863" : "#e2e8f0",
                       color: statusFilter === tab.value ? "#ffffff" : "#475569",
                       transition: "all 0.2s ease",
                     }}
@@ -329,7 +329,7 @@ export default function DepositHistoryPage() {
                     const isFailed = ["FAILED", "REJECTED", "REVERSED"].includes(status);
 
                     const statusText = isSuccess ? "FINISH" : status === "REVERSED" ? "REVERSED" : isFailed ? "FAILED" : "PENDING";
-                    const statusBg = isSuccess ? "#10b981" : isFailed ? "#ef4444" : "#f59e0b";
+                    const statusBg = isSuccess ? "#00a863" : isFailed ? "#ef4444" : "#f59e0b";
 
                     const refNo = tx.description || tx.txnId || (status === "PENDING" ? "Request Accepted" : status);
                     const amountVal = tx.amount;

@@ -222,7 +222,7 @@ export default function ExchangeHistoryPage() {
                     width: "18px",
                     height: "18px",
                     borderRadius: "50%",
-                    backgroundColor: "#10a992",
+                    backgroundColor: "#00a863",
                     color: "#ffffff",
                     display: "flex",
                     alignItems: "center",
@@ -248,7 +248,7 @@ export default function ExchangeHistoryPage() {
                   height: "36px",
                   borderRadius: "50%",
                   backgroundColor: "#ffffff",
-                  border: showFilterBar ? "1.5px solid #10a992" : "1px solid #e2e8f0",
+                  border: showFilterBar ? "1.5px solid #00a863" : "1px solid #e2e8f0",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -263,7 +263,7 @@ export default function ExchangeHistoryPage() {
                   height="16"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#10a992"
+                  stroke="#00a863"
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -301,7 +301,7 @@ export default function ExchangeHistoryPage() {
                       fontWeight: "600",
                       border: "none",
                       cursor: "pointer",
-                      backgroundColor: statusFilter === tab.value ? "#10a992" : "#e2e8f0",
+                      backgroundColor: statusFilter === tab.value ? "#00a863" : "#e2e8f0",
                       color: statusFilter === tab.value ? "#ffffff" : "#475569",
                       transition: "all 0.2s ease",
                     }}
@@ -347,7 +347,7 @@ export default function ExchangeHistoryPage() {
                     const isFailed = ["FAILED", "REJECTED"].includes(status);
 
                     const statusText = isSuccess ? "FINISH" : isFailed ? "FAILED" : "PENDING";
-                    const statusBg = isSuccess ? "#10b981" : isFailed ? "#ef4444" : "#e28a30";
+                    const statusBg = isSuccess ? "#00a863" : isFailed ? "#ef4444" : "#e28a30";
 
                     // The stored reference often already carries a "UTR" prefix; the label says
                     // "Reference No", so show the number on its own
@@ -462,7 +462,7 @@ export default function ExchangeHistoryPage() {
                                 <div style={{ fontSize: "11px", color: "#555", fontWeight: "500", marginBottom: "2px" }}>
                                   Amount
                                 </div>
-                                <div style={{ fontSize: "16px", fontWeight: "700", color: "#10b981" }}>
+                                <div style={{ fontSize: "16px", fontWeight: "700", color: "#00874e" }}>
                                   ₹ {amountVal}
                                 </div>
                               </div>

@@ -109,8 +109,8 @@ export default function BonusCommissionPage() {
                   style={{
                     fontSize: "16px",
                     fontWeight: "700",
-                    color: "#10a992",
-                    backgroundColor: "#e6f8f5",
+                    color: "#00874e",
+                    backgroundColor: "#dff9ee",
                     padding: "4px 10px",
                     borderRadius: "8px",
                   }}

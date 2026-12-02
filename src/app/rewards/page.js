@@ -71,12 +71,12 @@ export default function RewardsPage() {
         {/* Total Rewards Card */}
         <div
           style={{
-            background: "linear-gradient(135deg, #10a992 0%, #0d8a77 100%)",
+            background: "linear-gradient(135deg, #00874e 0%, #00a863 55%, #00d07d 100%)",
             borderRadius: "16px",
             padding: "20px",
             color: "#fff",
             marginBottom: "16px",
-            boxShadow: "0 4px 12px rgba(16, 169, 146, 0.2)",
+            boxShadow: "0 6px 18px rgba(0, 168, 99, 0.28)",
           }}
         >
           <p style={{ margin: 0, fontSize: "13px", opacity: 0.9 }}>Total Earned Rewards</p>
@@ -88,7 +88,7 @@ export default function RewardsPage() {
               href="/invite"
               style={{
                 backgroundColor: "#fff",
-                color: "#10a992",
+                color: "#00874e",
                 padding: "8px 16px",
                 borderRadius: "20px",
                 fontSize: "12px",

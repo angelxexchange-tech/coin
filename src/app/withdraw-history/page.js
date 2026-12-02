@@ -316,7 +316,7 @@ function WithdrawHistoryContent() {
             const isReversed = status === "REVERSED";
 
             const statusText = isSuccess ? "FINISH" : isReversed ? "REVERSED" : isFailed ? "FAILED" : "PENDING";
-            const statusBg = isSuccess ? "#10b981" : isFailed || isReversed ? "#ef4444" : "#f59e0b";
+            const statusBg = isSuccess ? "#00a863" : isFailed || isReversed ? "#ef4444" : "#f59e0b";
 
             const walletAddress = item.address || item.bankDetails?.accountNo || "";
             // The chain hash the payout was sent with; there is none until it has been sent
