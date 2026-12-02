@@ -185,20 +185,21 @@ const EXCHANGE_PAGE_CSS = `
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #00874e;
+    background: linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%);
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     border: none;
     cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s;
+    box-shadow: 0 3px 10px rgba(0, 168, 99, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
     text-decoration: none;
     flex-shrink: 0;
   }
 
   .add-payee-btn:hover {
-    background: #007a46;
+    box-shadow: 0 4px 12px rgba(0, 168, 99, 0.38);
     transform: scale(1.05);
   }
 
@@ -999,15 +1000,22 @@ export default function Exchange() {
           {/* 1. SELECT PAYEE SECTION */}
           <div className="section-label-row">
             <div className="section-label-left">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="#00874e" style={{ flexShrink: 0 }}>
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-              </svg>
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                <h2 className="section-label-title">Select Payee</h2>
-                <span style={{ fontSize: "11.5px", color: "#64748b", fontWeight: 400, lineHeight: 1.25, marginTop: "1px", whiteSpace: "nowrap" }}>
-                  Select bank account to receive Indian rupees.
-                </span>
-              </div>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }} aria-hidden="true">
+                  <defs>
+                    <linearGradient id="payeePersonGrad" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#00d07d" />
+                      <stop offset="50%" stopColor="#00a863" />
+                      <stop offset="100%" stopColor="#00874e" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="url(#payeePersonGrad)" />
+                </svg>
+                <div style={{ display: "flex", flexDirection: "column" }}>
+                  <h2 className="section-label-title">Select Payee</h2>
+                  <span style={{ fontSize: "11.5px", color: "#64748b", fontWeight: 400, lineHeight: 1.25, marginTop: "1px", whiteSpace: "nowrap" }}>
+                    Select bank account to receive Indian rupees.
+                  </span>
+                </div>
             </div>
             <Link
               href="/bind-bank-card"
