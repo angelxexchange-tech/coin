@@ -222,14 +222,15 @@ const WALLET_PAGE_CSS = `
 
   .wallet-page .addBtn {
     width: 100%;
-    background: #000;
+    background: linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%);
     color: #fff;
     border: none;
     padding: 14px 10px;
-    border-radius: 40px;
+    border-radius: 9999px;
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 168, 99, 0.3);
     transition: transform 0.1s;
   }
 

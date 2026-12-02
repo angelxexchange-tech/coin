@@ -182,24 +182,24 @@ const EXCHANGE_PAGE_CSS = `
   }
 
   .add-payee-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    background: transparent;
-    color: #000000;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #00874e;
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     border: none;
     cursor: pointer;
-    transition: transform 0.15s ease, opacity 0.15s;
+    transition: transform 0.15s ease, background-color 0.15s;
     text-decoration: none;
     flex-shrink: 0;
   }
 
   .add-payee-btn:hover {
-    opacity: 0.8;
-    transform: scale(1.06);
+    background: #007a46;
+    transform: scale(1.05);
   }
 
   /* Payee Details Box */
@@ -853,10 +853,10 @@ export default function Exchange() {
 
   if (checkingAuth) return <ExchangeSkeleton />;
 
-  const currentBank = banks.find((b) => b.id === selectedBankId) || banks[0];
-  const displayAccountNo = currentBank?.accountNo || "1775101010255";
-  const displayIfsc = currentBank?.ifsc || "CNRB0001775";
-  const displayPayeeName = currentBank?.payeeName || currentBank?.bankName || "Munish Jangra";
+  const currentBank = banks.find((b) => b.id === selectedBankId) || banks[0] || null;
+  const displayAccountNo = currentBank?.accountNo || "";
+  const displayIfsc = currentBank?.ifsc || "";
+  const displayPayeeName = currentBank?.payeeName || currentBank?.bankName || "";
 
   return (
     <div className="exchange-page-wrapper">
@@ -999,28 +999,8 @@ export default function Exchange() {
           {/* 1. SELECT PAYEE SECTION */}
           <div className="section-label-row">
             <div className="section-label-left">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }} aria-hidden="true">
-                <defs>
-                  <linearGradient id="payeeCardHandGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#00d07d" />
-                    <stop offset="50%" stopColor="#00a863" />
-                    <stop offset="100%" stopColor="#00874e" />
-                  </linearGradient>
-                </defs>
-                {/* Top card strip */}
-                <path d="M6.8 5.2C6.8 3.98 7.78 3 9 3H19.5C20.72 3 21.7 3.98 21.7 5.2V6.1H6.8V5.2Z" fill="url(#payeeCardHandGrad)" />
-                {/* Card body with thumb cutout */}
-                <path
-                  d="M6.8 7.5H21.7V13.3C21.7 14.52 20.72 15.5 19.5 15.5H13.4C14.1 14.2 14.2 12.6 13.4 11.4C12.5 10.1 10.8 9.8 9.4 10.6L6.8 12.1V7.5Z"
-                  fill="url(#payeeCardHandGrad)"
-                />
-                {/* Hand & thumb */}
-                <path
-                  d="M5.4 7.7C3.8 8.3 2.3 9.7 2.3 11.5V19.6C2.3 20.4 2.95 21 3.75 21H6.9L11.8 14.6C12.45 13.8 12.4 12.65 11.7 12C11.1 11.4 10.15 11.35 9.45 11.8L6.1 14C5.75 14.22 5.4 13.97 5.4 13.55V7.7Z"
-                  fill="url(#payeeCardHandGrad)"
-                />
-                {/* Lower palm edge */}
-                <path d="M8.6 21H10.9C11.9 21 12.9 20.5 13.6 19.7L16.1 16.9H11.8L8.6 21Z" fill="url(#payeeCardHandGrad)" />
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#00874e" style={{ flexShrink: 0 }}>
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
               </svg>
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <h2 className="section-label-title">Select Payee</h2>
@@ -1034,76 +1014,100 @@ export default function Exchange() {
               className="add-payee-btn"
               title="Add New Payee Account"
             >
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="addCardBtnGrad" x1="2" y1="3" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#00d07d" />
-                    <stop offset="50%" stopColor="#00a863" />
-                    <stop offset="100%" stopColor="#00874e" />
-                  </linearGradient>
-                </defs>
-                <path d="M2 5.5C2 4.11929 3.11929 3 4.5 3H17.5C18.8807 3 20 4.11929 20 5.5V7H2V5.5Z" fill="url(#addCardBtnGrad)" />
-                <path d="M2 9.5H20V11.8C19.2 11.3 18.2 11 17 11C13.6863 11 11 13.6863 11 17C11 17.7 11.12 18.38 11.34 19H4.5C3.11929 19 2 17.8807 2 16.5V9.5Z" fill="url(#addCardBtnGrad)" />
-                <circle cx="17" cy="17" r="5" fill="url(#addCardBtnGrad)" />
-                <path d="M17 14.5V19.5M14.5 17H19.5" stroke="#ffffff" strokeWidth="1.9" strokeLinecap="round" />
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
               </svg>
             </Link>
           </div>
 
           {/* Payee Details Box */}
           <div className="payee-details-box">
-            <div className="payee-row">
-              <span className="payee-row-label">Account No.</span>
-              <span className="payee-row-val">
-                <span style={{ letterSpacing: "0.2px" }}>{displayAccountNo}</span>
-                <button
-                  type="button"
-                  className="copy-acc-btn"
-                  onClick={() => handleCopy(displayAccountNo)}
-                  title="Copy Account Number"
-                >
-                  {copied ? (
-                    <Check size={14} color="#00a86b" />
-                  ) : (
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111827" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                    </svg>
-                  )}
-                </button>
-              </span>
-            </div>
-            <div className="payee-row">
-              <span className="payee-row-label">IFSC Code </span>
-              <span className="payee-row-val">{displayIfsc}</span>
-            </div>
-            <div className="payee-row">
-              <span className="payee-row-label">Payee Name</span>
-              <span className="payee-row-val">{displayPayeeName}</span>
-            </div>
-            {banks.length > 1 && (
+            {currentBank ? (
+              <>
+                <div className="payee-row">
+                  <span className="payee-row-label">Account No.</span>
+                  <span className="payee-row-val">
+                    <span style={{ letterSpacing: "0.2px" }}>{displayAccountNo}</span>
+                    <button
+                      type="button"
+                      className="copy-acc-btn"
+                      onClick={() => handleCopy(displayAccountNo)}
+                      title="Copy Account Number"
+                    >
+                      {copied ? (
+                        <Check size={14} color="#00a86b" />
+                      ) : (
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111827" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                      )}
+                    </button>
+                  </span>
+                </div>
+                <div className="payee-row">
+                  <span className="payee-row-label">IFSC Code </span>
+                  <span className="payee-row-val">{displayIfsc}</span>
+                </div>
+                <div className="payee-row">
+                  <span className="payee-row-label">Payee Name</span>
+                  <span className="payee-row-val">{displayPayeeName}</span>
+                </div>
+                {banks.length > 1 && (
+                  <div
+                    style={{
+                      borderTop: "1px dashed #e2e8f0",
+                      marginTop: "6px",
+                      paddingTop: "6px",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
+                  >
+                    <span style={{ fontSize: "11px", color: "#64748b" }}>Switch Bank:</span>
+                    <select
+                      value={selectedBankId}
+                      onChange={(e) => setSelectedBankId(e.target.value)}
+                      className="bank-selector-inline"
+                    >
+                      {banks.map((b) => (
+                        <option key={b.id} value={b.id}>
+                          {b.bankName || "Bank"} ({b.accountNo?.slice(-4)})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+              </>
+            ) : (
               <div
                 style={{
-                  borderTop: "1px dashed #e2e8f0",
-                  marginTop: "6px",
-                  paddingTop: "6px",
+                  padding: "14px 6px",
                   display: "flex",
-                  justifyContent: "space-between",
                   alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "10px",
                 }}
               >
-                <span style={{ fontSize: "11px", color: "#64748b" }}>Switch Bank:</span>
-                <select
-                  value={selectedBankId}
-                  onChange={(e) => setSelectedBankId(e.target.value)}
-                  className="bank-selector-inline"
+                <span style={{ fontSize: "12.5px", color: "#64748b", fontWeight: 500 }}>
+                  No bank account added yet.
+                </span>
+                <Link
+                  href="/bind-bank-card"
+                  style={{
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    color: "#00874e",
+                    background: "#dff9ee",
+                    padding: "6px 12px",
+                    borderRadius: "999px",
+                    textDecoration: "none",
+                    whiteSpace: "nowrap",
+                  }}
                 >
-                  {banks.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {b.bankName || "Bank"} ({b.accountNo?.slice(-4)})
-                    </option>
-                  ))}
-                </select>
+                  + Add Bank
+                </Link>
               </div>
             )}
           </div>

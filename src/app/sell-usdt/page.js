@@ -359,7 +359,7 @@ export default function AddBank() {
 
             {/* FOOTER */}
             <div className="warning inner-space">
-              <div className="login-bx" style={{ backgroundColor: "black", borderRadius: "100px" }}>
+              <div className="login-bx" style={{ borderRadius: "9999px" }}>
                <button style={{ marginBottom: '0' }} className="login-btn" onClick={handleConfirm}>
   Confirm
 </button>

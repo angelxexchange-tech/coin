@@ -386,8 +386,9 @@ const WITHDRAW_PAGE_CSS = `
   }
 
   .withdraw-container .confirm-btn.ready {
-    background-color: #000;
-    color: #fff;
+    background: linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(0, 168, 99, 0.32);
     cursor: pointer;
   }
 `;

@@ -163,8 +163,9 @@ const WALLET_ADD_PAGE_CSS = `
   }
 
   .wallet-add-page .commit-btn.commit-btn-enabled {
-    background-color: #000000;
+    background: linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%);
     color: #fff;
+    box-shadow: 0 6px 18px rgba(0, 168, 99, 0.3);
     cursor: pointer;
   }
 

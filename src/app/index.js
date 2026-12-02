@@ -214,9 +214,27 @@ export default function Index() {
                 href="/CoinSwitch.apk"
                 className="downloadbutton"
                 download
-                style={{ color: '#ffffff', border: 'none', backgroundColor: '#01ba8e', padding: '4px 8px', fontSize: '10px' }}
+                style={{
+                  color: '#ffffff',
+                  border: 'none',
+                  background: 'linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%)',
+                  padding: '5px 11px',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  borderRadius: '9999px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+
+                  textDecoration: 'none',
+                }}
               >
-                Download
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <path d="M4 20h16" />
+                </svg>
+                <span>Download</span>
               </Link>
             </div>
 
