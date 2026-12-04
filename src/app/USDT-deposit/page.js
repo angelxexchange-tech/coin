@@ -490,7 +490,6 @@ export default function USDTDeposit() {
                   <input
                     ref={inputRef}
                     type="number"
-                    placeholder="Please enter the amount"
                     value={amount}
                     onChange={handleAmountChange}
                     style={{
@@ -792,7 +791,7 @@ export default function USDTDeposit() {
                     <path d="M8 21h3" />
                     <circle cx="12" cy="21" r="1" fill="#00c076" stroke="none" />
                   </svg>
-                  <span style={{ fontSize: '13px', fontWeight: 600, color: '#0f172a' }}>
+                  <span style={{ fontSize: '12px', fontWeight: 600, color: '#0f172a' }}>
                     Need Help? Contact Support
                   </span>
                   <ChevronRight size={16} strokeWidth={2.8} style={{ color: '#94a3b8', marginLeft: '1px', flexShrink: 0 }} />

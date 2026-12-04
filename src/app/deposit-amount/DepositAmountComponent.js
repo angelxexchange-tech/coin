@@ -7,6 +7,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { handleBack } from "../lib/navigation";
 import { DepositAmountSkeleton } from "../components/Skeletons";
 
+import {
+  ChevronDown,
+  ChevronRight,
+  Pencil
+} from 'lucide-react';
+
 export default function DepositAmount() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -196,37 +202,38 @@ export default function DepositAmount() {
     }
   }, [message]);
 
-    const [copiedField, setCopiedField] = useState(null);
+  const [copiedField, setCopiedField] = useState(null);
 
-    const handleCopy = (text, field = "address") => {
-      if (!text) return;
-      navigator.clipboard.writeText(text)
-        .then(() => {
-          setCopiedField(field);
-          setTimeout(() => {
-            setCopiedField((prev) => (prev === field ? null : prev));
-          }, 2000);
-        })
-        .catch(() => {
-          setMessage({ type: "error", text: "Failed to copy ❌" });
-        });
-    };
+  const handleCopy = (text, field = "address") => {
+    if (!text) return;
+    navigator.clipboard.writeText(text)
+      .then(() => {
+        setCopiedField(field);
+        setTimeout(() => {
+          setCopiedField((prev) => (prev === field ? null : prev));
+        }, 2000);
+      })
+      .catch(() => {
+        setMessage({ type: "error", text: "Failed to copy ❌" });
+      });
+  };
 
 
-    return (
-      <div className="dep-v2-root">
-        <style>{`
+  return (
+    <div className="dep-v2-root">
+      <style>{`
         .dep-v2-root {
           min-height: 100vh;
           max-width: 375px;
           margin: 0 auto;
-          background: #f2f7f4;
+          background: #ffffff;
           position: relative;
           overflow-x: hidden;
           font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           padding-bottom: 96px;
         }
         .dep-v2-container {
+        background: #ffffff;
           width: 100%;
           position: relative;
           z-index: 2;
@@ -285,9 +292,7 @@ export default function DepositAmount() {
         }
         .dep-v2-card {
           background: #ffffff;
-          border-radius: 18px;
-          border: 1px solid #e4efe9;
-          box-shadow: 0 4px 16px rgba(0, 50, 25, 0.05);
+           
           margin: 0 12px 12px 12px;
           box-sizing: border-box;
         }
@@ -611,143 +616,314 @@ export default function DepositAmount() {
           background: #e2e8f0;
           flex-shrink: 0;
         }
+        .trust-pill-card {
+          background-color: #ffffff !important;
+          border-radius: 9999px !important;
+          padding: 8px 12px !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          border: 1px solid #eef2f6 !important;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+          margin: 12px 12px 0 12px !important;
+          width: calc(100% - 24px) !important;
+          box-sizing: border-box !important;
+          overflow: hidden !important;
+        }
+        .trust-pill-item {
+          display: flex !important;
+          align-items: center !important;
+          gap: 5px !important;
+          flex-shrink: 0 !important;
+        }
+        .trust-pill-title {
+          font-size: 10px !important;
+          font-weight: 600 !important;
+          color: #0f172a !important;
+          white-space: nowrap !important;
+          letter-spacing: -0.2px !important;
+          line-height: 1.15 !important;
+        }
+        .trust-pill-subtext {
+          font-size: 8.5px !important;
+          font-weight: 400 !important;
+          color: #64748b !important;
+          white-space: nowrap !important;
+          letter-spacing: -0.15px !important;
+          line-height: 1.1 !important;
+        }
+        .trust-pill-divider {
+          width: 1px !important;
+          height: 18px !important;
+          background-color: #e2e8f0 !important;
+          margin: 0 4px !important;
+          flex-shrink: 0 !important;
+        }
+        .support-pill-btn {
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 8px !important;
+          background-color: #ffffff !important;
+          border: 1px solid #e2e8f0 !important;
+          border-radius: 9999px !important;
+          padding: 6px 14px !important;
+          text-decoration: none !important;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+          cursor: pointer !important;
+          transition: all 0.15s ease !important;
+          font-size: 12px !important;
+          font-weight: 600 !important;
+          color: #0f172a !important;
+        }
+        .support-pill-btn:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
+          border-color: #00c076 !important;
+        }
+        @media (max-width: 360px) {
+          .trust-pill-card {
+            padding: 6px 8px !important;
+          }
+          .trust-pill-title {
+            font-size: 9px !important;
+          }
+          .trust-pill-subtext {
+            font-size: 8px !important;
+          }
+          .trust-pill-divider {
+            margin: 0 2px !important;
+          }
+        }
       `}</style>
 
-        {/* Subtle decorative green waves */}
-        <svg
-          style={{ position: "fixed", bottom: 0, left: 0, width: "100%", height: "90px", pointerEvents: "none", zIndex: 0 }}
-          viewBox="0 0 440 90"
-          preserveAspectRatio="none"
-          aria-hidden="true"
+      {/* Subtle decorative green waves */}
+      <svg
+        style={{ position: "fixed", bottom: 0, left: 0, width: "100%", height: "90px", pointerEvents: "none", zIndex: 0 }}
+        viewBox="0 0 440 90"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0,90 L0,45 Q110,85 220,45 T440,55 L440,90 Z" fill="#00c076" opacity="0.18" />
+        <path d="M0,90 L0,65 Q130,30 260,65 T440,50 L440,90 Z" fill="#00874e" opacity="0.14" />
+      </svg>
+
+      <main className="dep-v2-container">
+        {/* Original Header */}
+        <header
+          className="header"
+          style={{
+            position: "relative",
+            width: "100%",
+            background: "#ffffff",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "12px 14px",
+            marginBottom: "10px",
+            boxSizing: "border-box",
+          }}
         >
-          <path d="M0,90 L0,45 Q110,85 220,45 T440,55 L440,90 Z" fill="#00c076" opacity="0.18" />
-          <path d="M0,90 L0,65 Q130,30 260,65 T440,50 L440,90 Z" fill="#00874e" opacity="0.14" />
-        </svg>
-
-        <main className="dep-v2-container">
-          {/* Original Header */}
-          <header
-            className="header"
-            style={{
-              position: "relative",
-              width: "100%",
-              background: "#ffffff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              padding: "12px 14px",
-              marginBottom: "10px",
-              boxSizing: "border-box",
-            }}
-          >
-            <div className="brdc" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div
-                className="back-btn"
-                onClick={() => handleBack(router, "/exchange")}
-                style={{ cursor: "pointer", display: "flex", alignItems: "center" }}
-              >
-                <img src="/images/back-btn.png" alt="Back" style={{ width: "20px", height: "auto", display: "block" }} />
-              </div>
-              <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 700, color: "#111827" }}>Deposit USDT</h3>
+          <div className="brdc" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <div
+              className="back-btn"
+              onClick={() => handleBack(router, "/exchange")}
+              style={{ cursor: "pointer", display: "flex", alignItems: "center" }}
+            >
+              <img src="/images/back-btn.png" alt="Back" style={{ width: "20px", height: "auto", display: "block" }} />
             </div>
-            <div className="right d-flex" style={{ display: "flex", alignItems: "center" }}>
-              <img
-                src="/images/gray-warn.png"
-                alt="Fee Notice"
-                onClick={handleOpenWarningModal}
-                style={{ cursor: "pointer" }}
-              />
-              <Link href="/deposit-history" style={{ display: "inline-flex", marginLeft: "10px" }}>
-                <img src="/images/undo.png" alt="history" style={{ cursor: "pointer" }} />
-              </Link>
-            </div>
-          </header>
+            <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 700, color: "#111827" }}>Deposit USDT</h3>
+          </div>
+          <div className="right d-flex" style={{ display: "flex", alignItems: "center" }}>
+            <img
+              src="/images/gray-warn.png"
+              alt="Fee Notice"
+              onClick={handleOpenWarningModal}
+              style={{ cursor: "pointer" }}
+            />
+            <Link href="/deposit-history" style={{ display: "inline-flex", marginLeft: "10px" }}>
+              <img src="/images/undo.png" alt="history" style={{ cursor: "pointer" }} />
+            </Link>
+          </div>
+        </header>
 
-          {depositPaused && (
-            <div style={{ backgroundColor: "#fef2f2", border: "1px solid #f87171", color: "#991b1b", padding: "12px 16px", borderRadius: "12px", margin: "4px 12px 12px 12px", fontSize: "13px", textAlign: "center" }}>
-              ⚠️ <strong>Notice:</strong> {pauseNotice}
+        {depositPaused && (
+          <div style={{ backgroundColor: "#fef2f2", border: "1px solid #f87171", color: "#991b1b", padding: "12px 16px", borderRadius: "12px", margin: "4px 12px 12px 12px", fontSize: "13px", textAlign: "center" }}>
+            ⚠️ <strong>Notice:</strong> {pauseNotice}
+          </div>
+        )}
+
+        {/* 1. QR Code & Countdown Card */}
+        <section className="dep-v2-card dep-v2-qr-card">
+          <p className="dep-v2-qr-title">
+            Scan the <span>QR code</span> and pay
+          </p>
+
+          {qrCodes[network] && (
+            <div className="dep-v2-qr-frame">
+              <span className="dep-v2-qr-corner dep-v2-qr-tl" />
+              <span className="dep-v2-qr-corner dep-v2-qr-tr" />
+              <span className="dep-v2-qr-corner dep-v2-qr-bl" />
+              <span className="dep-v2-qr-corner dep-v2-qr-br" />
+              <img src={qrCodes[network]} alt="Deposit QR Code" className="dep-v2-qr-img" />
+              <span className="dep-v2-qr-center-badge" aria-hidden="true">
+                <img
+                  src="/image/usdt-green-icon.png"
+                  alt="USDT"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%", display: "block" }}
+                />
+              </span>
             </div>
           )}
 
-          {/* 1. QR Code & Countdown Card */}
-          <section className="dep-v2-card dep-v2-qr-card">
-            <p className="dep-v2-qr-title">
-              Scan the <span>QR code</span> and pay
+          <div className="dep-v2-timer-row">
+            <span className="dep-v2-timer-box">{h}</span>
+            <span className="dep-v2-timer-sep">:</span>
+            <span className="dep-v2-timer-box">{m}</span>
+            <span className="dep-v2-timer-sep">:</span>
+            <span className="dep-v2-timer-box">{s}</span>
+            <span className="dep-v2-timer-rem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 14" />
+              </svg>
+              <span>Remaining</span>
+            </span>
+          </div>
+
+          <div className="dep-v2-fee-banner">
+            <span className="dep-v2-fee-icon">i</span>
+            <p className="dep-v2-fee-text">
+              If have transaction fee, don&apos;t forget to add it. The transfer amount must match the deposit amount.
             </p>
+          </div>
+        </section>
+            <div style={{ height: "1px", background: "#f1f5f9", margin: "6px 0" }} />
 
-            {qrCodes[network] && (
-              <div className="dep-v2-qr-frame">
-                <span className="dep-v2-qr-corner dep-v2-qr-tl" />
-                <span className="dep-v2-qr-corner dep-v2-qr-tr" />
-                <span className="dep-v2-qr-corner dep-v2-qr-bl" />
-                <span className="dep-v2-qr-corner dep-v2-qr-br" />
-                <img src={qrCodes[network]} alt="Deposit QR Code" className="dep-v2-qr-img" />
-                <span className="dep-v2-qr-center-badge" aria-hidden="true">
-                  <img
-                    src="/image/usdt-green-icon.png"
-                    alt="USDT"
-                    style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%", display: "block" }}
-                  />
-                </span>
-              </div>
-            )}
 
-            <div className="dep-v2-timer-row">
-              <span className="dep-v2-timer-box">{h}</span>
-              <span className="dep-v2-timer-sep">:</span>
-              <span className="dep-v2-timer-box">{m}</span>
-              <span className="dep-v2-timer-sep">:</span>
-              <span className="dep-v2-timer-box">{s}</span>
-              <span className="dep-v2-timer-rem">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="9" />
-                  <polyline points="12 7 12 12 15 14" />
+        {/* 2. Transaction Hash (TXID) Card */}
+        <section className="dep-v2-card dep-v2-txid-card">
+          <div className="dep-v2-txid-head">
+            <span className="dep-v2-hash-badge">#</span>
+            <h4 className="dep-v2-txid-title">Transaction Hash (TXID)</h4>
+          </div>
+          <div className="dep-v2-txid-input-wrap">
+            <input
+              type="text"
+              value={txid}
+              onChange={handleTxidChange}
+              placeholder="Enter your TXID here..."
+              className="dep-v2-txid-input"
+            />
+            <button
+              type="button"
+              className="dep-v2-copy-btn"
+              onClick={() => {
+                if (txid) {
+                  handleCopy(txid, "txid");
+                } else if (navigator.clipboard?.readText) {
+                  navigator.clipboard.readText().then((clip) => {
+                    if (clip) {
+                      setTxid(clip.trim());
+                      localStorage.setItem("txid", clip.trim());
+                    }
+                  }).catch(() => { });
+                }
+              }}
+              title={txid ? "Copy TXID" : "Paste TXID"}
+              aria-label={txid ? "Copy TXID" : "Paste TXID"}
+            >
+              {copiedField === "txid" ? (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#00a863" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
                 </svg>
-                <span>Remaining</span>
+              ) : (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+              )}
+            </button>
+          </div>
+          <p className="dep-v2-txid-help">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00a863" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>64 characters, from your wallet&apos;s transfer details</span>
+          </p>
+        </section>
+
+        {message && (
+          <div
+            style={{
+              backgroundColor: message.type === "success" ? "#00a863" : "#ef4444",
+              color: "#ffffff",
+              padding: "10px 14px",
+              margin: "0 12px 12px 12px",
+              borderRadius: "12px",
+              textAlign: "center",
+              fontSize: "13px",
+              fontWeight: 600,
+            }}
+          >
+            {message.text}
+          </div>
+        )}
+
+        {/* 3. Deposit Details Card */}
+        <section className="dep-v2-card dep-v2-details-card">
+          <div className="dep-v2-details-header-bg">
+            <div className="dep-v2-details-tab">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                <ellipse cx="12" cy="7" rx="7" ry="3" />
+                <path d="M5 7v5c0 1.66 3.13 3 7 3s7-1.34 7-3V7" />
+                <path d="M5 12v5c0 1.66 3.13 3 7 3s7-1.34 7-3v-5" />
+              </svg>
+              <span>Deposit Details</span>
+            </div>
+          </div>
+
+          <div className="dep-v2-details-body">
+            <div className="dep-v2-detail-row">
+              <span className="dep-v2-detail-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M19 7H5C3.89543 7 3 7.89543 3 9V18C3 19.1046 3.89543 20 5 20H19C20.1046 20 21 19.1046 21 18V9C21 7.89543 20.1046 7 19 7Z" fill="#00874e" />
+                  <path d="M16 4H6C4.89543 4 4 4.89543 4 6V7H18V6C18 4.89543 17.1046 4 16 4Z" fill="#00d07d" />
+                  <circle cx="17" cy="13.5" r="1.2" fill="#ffffff" />
+                </svg>
               </span>
+              <div className="dep-v2-detail-info">
+                <div className="dep-v2-detail-label">Deposit Amount</div>
+                <div className="dep-v2-detail-amt">
+                  {amount}
+                  <span>USDT</span>
+                </div>
+              </div>
             </div>
 
-            <div className="dep-v2-fee-banner">
-              <span className="dep-v2-fee-icon">i</span>
-              <p className="dep-v2-fee-text">
-                If have transaction fee, don&apos;t forget to add it. The transfer amount must match the deposit amount.
-              </p>
-            </div>
-          </section>
+            <div style={{ height: "1px", background: "#f1f5f9", margin: "6px 0" }} />
 
-          {/* 2. Transaction Hash (TXID) Card */}
-          <section className="dep-v2-card dep-v2-txid-card">
-            <div className="dep-v2-txid-head">
-              <span className="dep-v2-hash-badge">#</span>
-              <h4 className="dep-v2-txid-title">Transaction Hash (TXID)</h4>
-            </div>
-            <div className="dep-v2-txid-input-wrap">
-              <input
-                type="text"
-                value={txid}
-                onChange={handleTxidChange}
-                placeholder="Enter your TXID here..."
-                className="dep-v2-txid-input"
-              />
+            <div className="dep-v2-detail-row">
+              <span className="dep-v2-detail-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00874e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+              </span>
+              <div className="dep-v2-detail-info">
+                <div className="dep-v2-detail-label">Deposit Address</div>
+                <div className="dep-v2-detail-addr">{depositAddresses[network]}</div>
+              </div>
               <button
                 type="button"
                 className="dep-v2-copy-btn"
-                onClick={() => {
-                  if (txid) {
-                    handleCopy(txid, "txid");
-                  } else if (navigator.clipboard?.readText) {
-                    navigator.clipboard.readText().then((clip) => {
-                      if (clip) {
-                        setTxid(clip.trim());
-                        localStorage.setItem("txid", clip.trim());
-                      }
-                    }).catch(() => { });
-                  }
-                }}
-                title={txid ? "Copy TXID" : "Paste TXID"}
-                aria-label={txid ? "Copy TXID" : "Paste TXID"}
+                onClick={() => handleCopy(depositAddresses[network], "address")}
+                title="Copy Address"
+                aria-label="Copy Deposit Address"
               >
-                {copiedField === "txid" ? (
+                {copiedField === "address" ? (
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#00a863" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
@@ -759,323 +935,227 @@ export default function DepositAmount() {
                 )}
               </button>
             </div>
-            <p className="dep-v2-txid-help">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00a863" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="16" x2="12" y2="12" />
-                <line x1="12" y1="8" x2="12.01" y2="8" />
+            <div className="dep-v2-warn-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }} aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="#f59e0b" />
+                <line x1="12" y1="9" x2="12" y2="13.5" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
+                <circle cx="12" cy="17" r="1.2" fill="#ffffff" />
               </svg>
-              <span>64 characters, from your wallet&apos;s transfer details</span>
-            </p>
-          </section>
-
-          {message && (
-            <div
-              style={{
-                backgroundColor: message.type === "success" ? "#00a863" : "#ef4444",
-                color: "#ffffff",
-                padding: "10px 14px",
-                margin: "0 12px 12px 12px",
-                borderRadius: "12px",
-                textAlign: "center",
-                fontSize: "13px",
-                fontWeight: 600,
-              }}
-            >
-              {message.text}
-            </div>
-          )}
-
-          {/* 3. Deposit Details Card */}
-          <section className="dep-v2-card dep-v2-details-card">
-            <div className="dep-v2-details-header-bg">
-              <div className="dep-v2-details-tab">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                  <ellipse cx="12" cy="7" rx="7" ry="3" />
-                  <path d="M5 7v5c0 1.66 3.13 3 7 3s7-1.34 7-3V7" />
-                  <path d="M5 12v5c0 1.66 3.13 3 7 3s7-1.34 7-3v-5" />
-                </svg>
-                <span>Deposit Details</span>
+              <div>
+                A Only support <strong style={{ color: "#dc2626" }}>{network}-USDT</strong>, Any losses caused by your improper operation will be borne by yourself. Please operate with caution and double-check the recharge address carefully
               </div>
             </div>
+          </div>
+        </section>
 
-            <div className="dep-v2-details-body">
-              <div className="dep-v2-detail-row">
-                <span className="dep-v2-detail-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                    <path d="M19 7H5C3.89543 7 3 7.89543 3 9V18C3 19.1046 3.89543 20 5 20H19C20.1046 20 21 19.1046 21 18V9C21 7.89543 20.1046 7 19 7Z" fill="#00874e" />
-                    <path d="M16 4H6C4.89543 4 4 4.89543 4 6V7H18V6C18 4.89543 17.1046 4 16 4Z" fill="#00d07d" />
-                    <circle cx="17" cy="13.5" r="1.2" fill="#ffffff" />
-                  </svg>
-                </span>
-                <div className="dep-v2-detail-info">
-                  <div className="dep-v2-detail-label">Deposit Amount</div>
-                  <div className="dep-v2-detail-amt">
-                    {amount}
-                    <span>USDT</span>
-                  </div>
-                </div>
-              </div>
+        {/* 4. Submit Pill Button */}
+        <div className="dep-v2-submit-wrap">
+          <button
+            type="button"
+            className="dep-v2-submit-btn"
+            onClick={handleSubmit}
+            disabled={submitting || timeLeft <= 0 || depositPaused || !depositAddresses[network]}
+          >
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L4 5.5V11.5C4 16.5 7.5 21 12 22C16.5 21 20 16.5 20 11.5V5.5L12 2Z" fill="#ffffff" />
+                <path d="M8.5 12L11 14.5L15.5 9.5" stroke="#00874e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span>{submitting ? "Submitting..." : "I have paid, submit for verification"}</span>
+            </span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
 
-              <div style={{ height: "1px", background: "#f1f5f9", margin: "6px 0" }} />
+       
 
-              <div className="dep-v2-detail-row">
-                <span className="dep-v2-detail-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00874e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                  </svg>
-                </span>
-                <div className="dep-v2-detail-info">
-                  <div className="dep-v2-detail-label">Deposit Address</div>
-                  <div className="dep-v2-detail-addr">{depositAddresses[network]}</div>
-                </div>
-                <button
-                  type="button"
-                  className="dep-v2-copy-btn"
-                  onClick={() => handleCopy(depositAddresses[network], "address")}
-                  title="Copy Address"
-                  aria-label="Copy Deposit Address"
-                >
-                  {copiedField === "address" ? (
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#00a863" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  ) : (
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                    </svg>
-                  )}
-                </button>
-              </div>
-
-              <div className="dep-v2-warn-box">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }} aria-hidden="true">
-                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="#f59e0b" />
-                  <line x1="12" y1="9" x2="12" y2="13.5" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
-                  <circle cx="12" cy="17" r="1.2" fill="#ffffff" />
-                </svg>
-                <div>
-                  A Only support <strong style={{ color: "#dc2626" }}>{network}-USDT</strong>, Any losses caused by your improper operation will be borne by yourself. Please operate with caution and double-check the recharge address carefully
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* 4. Submit Pill Button */}
-          <div className="dep-v2-submit-wrap">
-            <button
-              type="button"
-              className="dep-v2-submit-btn"
-              onClick={handleSubmit}
-              disabled={submitting || timeLeft <= 0 || depositPaused || !depositAddresses[network]}
-            >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12 2L4 5.5V11.5C4 16.5 7.5 21 12 22C16.5 21 20 16.5 20 11.5V5.5L12 2Z" fill="#ffffff" />
-                  <path d="M8.5 12L11 14.5L15.5 9.5" stroke="#00874e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span>{submitting ? "Submitting..." : "I have paid, submit for verification"}</span>
+        {/* 1. TRUST FEATURES PILL CARD */}
+        <div className="trust-pill-card">
+          {/* 1: Fast Processing */}
+          <div className="trust-pill-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#00c076" style={{ flexShrink: 0 }}>
+              <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" />
+            </svg>
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <span className="trust-pill-title">
+                Fast Processing
               </span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-          </div>
-
-          {/* 5. Bottom Trust Bar */}
-          <div className="dep-v2-trust-bar">
-            <div className="dep-v2-trust-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="#00c076" style={{ flexShrink: 0 }}>
-                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" />
-              </svg>
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                <span className="dep-v2-trust-title">Fast Processing</span>
-                <span className="dep-v2-trust-sub">(Usually 1-10 min)</span>
-              </div>
-            </div>
-
-            <div className="dep-v2-trust-div" />
-
-            <div className="dep-v2-trust-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
-                <path d="M12 2L4 5.5V11.5C4 16.5 7.5 21 12 22C16.5 21 20 16.5 20 11.5V5.5L12 2Z" fill="#00c076" />
-                <path d="M8.5 12L11 14.5L15.5 9.5" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span className="dep-v2-trust-title">Secure &amp; Reliable</span>
-            </div>
-
-            <div className="dep-v2-trust-div" />
-
-            <div className="dep-v2-trust-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00c076" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-                <path d="M8 21h3" />
-                <circle cx="12" cy="21" r="1" fill="#00c076" stroke="none" />
-              </svg>
-              <span className="dep-v2-trust-title">24/7 Support</span>
-            </div>
-          </div>
-
-          {/* 6. Need Help? Contact Support Pill */}
-          <div style={{ display: "flex", justifyContent: "center", marginTop: "10px" }}>
-            <a
-              href={supportUrl}
-              target={supportUrl && supportUrl !== "#" ? "_blank" : "_self"}
-              rel="noopener noreferrer"
-              onClick={(e) => {
-                if (!supportUrl || supportUrl === "#") {
-                  e.preventDefault();
-                  setMessage({ type: "error", text: "Chat support is currently offline or link is being configured." });
-                }
-              }}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "8px",
-                backgroundColor: "#ffffff",
-                border: "1px solid #e2e8f0",
-                borderRadius: "9999px",
-                padding: "6px 14px",
-                textDecoration: "none",
-                boxShadow: "0 2px 8px rgba(0, 0, 0, 0.03)",
-                cursor: "pointer",
-              }}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00c076" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-                <path d="M8 21h3" />
-                <circle cx="12" cy="21" r="1" fill="#00c076" stroke="none" />
-              </svg>
-              <span style={{ fontSize: "10px", fontWeight: 600, color: "#0f172a" }}>
-                Need Help? Contact Support
+              <span className="trust-pill-subtext">
+                (Usually 1-10 min)
               </span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </a>
+            </div>
           </div>
-        </main>
-        {showModal && (
+
+          {/* Divider 1 */}
+          <div className="trust-pill-divider" />
+
+          {/* 2: Secure & Reliable */}
+          <div className="trust-pill-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
+              <path d="M12 2L4 5.5V11.5C4 16.5 7.5 21 12 22C16.5 21 20 16.5 20 11.5V5.5L12 2Z" fill="#00c076" />
+              <path d="M8.5 12L11 14.5L15.5 9.5" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="trust-pill-title">
+              Secure &amp; Reliable
+            </span>
+          </div>
+
+          {/* Divider 2 */}
+          <div className="trust-pill-divider" />
+
+          {/* 3: 24/7 Support */}
+          <div className="trust-pill-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00c076" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+              <path d="M8 21h3" />
+              <circle cx="12" cy="21" r="1" fill="#00c076" stroke="none" />
+            </svg>
+            <span className="trust-pill-title">
+              24/7 Support
+            </span>
+          </div>
+        </div>
+
+        {/* 2. "NEED HELP? CONTACT SUPPORT" PILL BUTTON */}
+        <div style={{ display: 'flex', justifyContent: 'center', margin: '10px' }}>
+          <a
+            href={supportUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="support-pill-btn"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00c076" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+              <path d="M8 21h3" />
+              <circle cx="12" cy="21" r="1" fill="#00c076" stroke="none" />
+            </svg>
+            <span style={{ fontSize: '12px', fontWeight: 600, color: '#0f172a' }}>
+              Need Help? Contact Support
+            </span>
+            <ChevronRight size={16} strokeWidth={2.8} style={{ color: '#94a3b8', marginLeft: '1px', flexShrink: 0 }} />
+          </a>
+        </div>
+      </main>
+      {showModal && (
+        <div
+          onClick={() => setShowModal(false)}
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            backgroundColor: "rgba(0, 0, 0, 0.45)",
+            zIndex: 99999,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "20px",
+            boxSizing: "border-box",
+          }}
+        >
           <div
-            onClick={() => setShowModal(false)}
+            onClick={(e) => e.stopPropagation()}
             style={{
-              position: "fixed",
-              top: 0,
-              left: 0,
-              width: "100vw",
-              height: "100vh",
-              backgroundColor: "rgba(0, 0, 0, 0.45)",
-              zIndex: 99999,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: "20px",
+              backgroundColor: "#ffffff",
+              borderRadius: "16px",
+              padding: "24px 20px 20px 20px",
+              maxWidth: "340px",
+              width: "100%",
+              textAlign: "center",
+              boxShadow: "0 10px 25px rgba(0, 0, 0, 0.2)",
+              fontFamily: '"Mona Sans", sans-serif',
               boxSizing: "border-box",
             }}
           >
-            <div
-              onClick={(e) => e.stopPropagation()}
+            <p
               style={{
-                backgroundColor: "#ffffff",
-                borderRadius: "16px",
-                padding: "24px 20px 20px 20px",
-                maxWidth: "340px",
-                width: "100%",
-                textAlign: "center",
-                boxShadow: "0 10px 25px rgba(0, 0, 0, 0.2)",
-                fontFamily: '"Mona Sans", sans-serif',
-                boxSizing: "border-box",
+                fontSize: "13.5px",
+                lineHeight: "1.5",
+                color: "#4b5563",
+                marginBottom: "16px",
+                fontFamily: "inherit",
               }}
             >
-              <p
-                style={{
-                  fontSize: "13.5px",
-                  lineHeight: "1.5",
-                  color: "#4b5563",
-                  marginBottom: "16px",
-                  fontFamily: "inherit",
-                }}
-              >
-                Due to transaction fees charged by the exchange when transferring
-                funds, please try to ensure that the deposited amount and the
-                amount received are as close as possible.
-              </p>
-              <p
-                style={{
-                  fontSize: "13.5px",
-                  lineHeight: "1.5",
-                  color: "#111827",
-                  fontWeight: "700",
-                  marginBottom: "22px",
-                  fontFamily: "inherit",
-                }}
-              >
-                For example, if the transaction fee for the exchange transfer is 1
-                USDT and the deposited amount is 100.23 USDT, the transfer amount
-                to the exchange should be 101.23 USDT.
-              </p>
+              Due to transaction fees charged by the exchange when transferring
+              funds, please try to ensure that the deposited amount and the
+              amount received are as close as possible.
+            </p>
+            <p
+              style={{
+                fontSize: "13.5px",
+                lineHeight: "1.5",
+                color: "#111827",
+                fontWeight: "700",
+                marginBottom: "22px",
+                fontFamily: "inherit",
+              }}
+            >
+              For example, if the transaction fee for the exchange transfer is 1
+              USDT and the deposited amount is 100.23 USDT, the transfer amount
+              to the exchange should be 101.23 USDT.
+            </p>
 
-              <button
-                type="button"
-                onClick={() => setShowModal(false)}
-                style={{
-                  backgroundColor: "#111827",
-                  color: "#ffffff",
-                  border: "none",
-                  borderRadius: "999px",
-                  padding: "9px 38px",
-                  fontSize: "14px",
-                  fontWeight: "600",
-                  cursor: "pointer",
-                  marginBottom: "16px",
-                  display: "inline-block",
-                  outline: "none",
-                }}
-              >
-                Ok
-              </button>
+            <button
+              type="button"
+              onClick={() => setShowModal(false)}
+              style={{
+                backgroundColor: "#111827",
+                color: "#ffffff",
+                border: "none",
+                borderRadius: "999px",
+                padding: "9px 38px",
+                fontSize: "14px",
+                fontWeight: "600",
+                cursor: "pointer",
+                marginBottom: "16px",
+                display: "inline-block",
+                outline: "none",
+              }}
+            >
+              Ok
+            </button>
 
-              <div
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <label
                 style={{
-                  display: "flex",
+                  display: "inline-flex",
                   alignItems: "center",
-                  justifyContent: "center",
+                  cursor: "pointer",
+                  fontSize: "12px",
+                  color: "#9ca3af",
+                  userSelect: "none",
                 }}
               >
-                <label
+                <input
+                  type="checkbox"
+                  checked={dontRemind}
+                  onChange={handleDontRemindChange}
                   style={{
-                    display: "inline-flex",
-                    alignItems: "center",
+                    marginRight: "6px",
+                    accentColor: "#111827",
                     cursor: "pointer",
-                    fontSize: "12px",
-                    color: "#9ca3af",
-                    userSelect: "none",
+                    width: "14px",
+                    height: "14px",
                   }}
-                >
-                  <input
-                    type="checkbox"
-                    checked={dontRemind}
-                    onChange={handleDontRemindChange}
-                    style={{
-                      marginRight: "6px",
-                      accentColor: "#111827",
-                      cursor: "pointer",
-                      width: "14px",
-                      height: "14px",
-                    }}
-                  />
-                  I already know, next time don't remind.
-                </label>
-              </div>
+                />
+                I already know, next time don't remind.
+              </label>
             </div>
           </div>
-        )}
-      </div >
-    );
-  }
+        </div>
+      )}
+    </div >
+  );
+}
 

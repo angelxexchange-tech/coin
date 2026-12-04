@@ -56,7 +56,7 @@ const EXCHANGE_PAGE_CSS = `
     width: 100%;
     margin: 0 auto;
     min-height: 100vh;
-    background: #f6f8fb;
+    background: #ffffff;
     position: relative;
     overflow-x: hidden;
   }
