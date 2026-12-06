@@ -257,21 +257,8 @@ export default function HomePage() {
             {/* Exchange & Reward Cards */}
             <section className="home-v2-bottom-grid">
               <div className="home-v2-action-card">
-                <div className="home-v2-action-art">
-                  <svg width="56" height="58" viewBox="0 0 56 58" fill="none">
-                    <defs>
-                      <linearGradient id="exBar" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#00d07d" />
-                        <stop offset="100%" stopColor="#00874e" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M10 34L22 22L30 26L46 10" stroke="#00874e" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M38 10H46V18" stroke="#00874e" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-                    <rect x="8" y="42" width="7" height="12" rx="2" fill="url(#exBar)" />
-                    <rect x="19" y="36" width="7" height="18" rx="2" fill="url(#exBar)" />
-                    <rect x="30" y="30" width="7" height="24" rx="2" fill="url(#exBar)" />
-                    <rect x="41" y="21" width="7" height="33" rx="2" fill="url(#exBar)" />
-                  </svg>
+                <div className="home-v2-action-art home-v2-exchange-art">
+                  <img src="/image/exact_icons/exchange_chart_art.png" alt="Exchange" />
                 </div>
                 <div className="home-v2-action-body">
                   <span className="home-v2-action-title">Exchange</span>
@@ -291,7 +278,7 @@ export default function HomePage() {
 
               <div className="home-v2-action-card">
                 <div className="home-v2-action-art home-v2-gift-art">
-                  <img src="/image/home-gift-box.png" alt="Reward" />
+                  <img src="/image/exact_icons/invite_gift_art.png" alt="Reward" />
                 </div>
                 <div className="home-v2-action-body">
                   <span className="home-v2-action-title">Rewards</span>
@@ -815,6 +802,4 @@ export default function HomePage() {
     </div>
   );
 }
-
-
 

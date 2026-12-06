@@ -6287,6 +6287,12 @@ h1.jsx-d9a2491c6fdf1711 {}
     mix-blend-mode: multiply;
 }
 
+.home-v2-exchange-art img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+
 .home-v2-action-body {
     display: flex;
     flex-direction: column;

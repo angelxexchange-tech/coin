@@ -1121,6 +1121,7 @@ export default function Exchange() {
           </div>
 
           {/* 2. PAYMENT METHOD SECTION */}
+          <div style={{ height: 1, background: "rgb(241, 245, 249)", margin: "6px 0" }} />
           <div className="section-label-row">
             <div className="section-label-left">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }} aria-hidden="true">
@@ -1182,6 +1183,7 @@ export default function Exchange() {
           </div>
 
           {/* 3. ENTER USDT AMOUNT SECTION */}
+          <div style={{ height: 1, background: "rgb(241, 245, 249)", margin: "6px 0" }} />
           <div className="section-label-row">
             <div className="section-label-left">
               <UsdtCoinSvg size={24} />

@@ -11,7 +11,7 @@ const WITHDRAW_PAGE_CSS = `
   @import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
 
   .withdraw-container {
-    background-color: #fff;
+    background-color: #f0fbf5;
     min-height: 100vh;
     color: #111;
     font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
@@ -299,7 +299,7 @@ const WITHDRAW_PAGE_CSS = `
   .withdraw-container .input-group {
     display: flex;
     align-items: center;
-    border-bottom: 1.5px solid #f4f4f4;
+    border-bottom: 1px solid #e5eee9;
     padding-bottom: 10px;
   }
 
@@ -370,26 +370,47 @@ const WITHDRAW_PAGE_CSS = `
 
   .withdraw-container .confirm-btn {
     width: 100%;
-    padding: 14px;
-    border-radius: 30px;
+    height: 48px;
+    padding: 0 18px;
+    border-radius: 9999px;
     border: none;
-    background-color: #f1f1f1;
-    color: #c1c1c1;
-    font-size: 16px;
-    font-weight: 700;
-    margin-top: 35px;
-    cursor: not-allowed;
-    font-family: "Mona Sans", sans-serif;
-    transition: all 0.2s ease;
-    display: block;
-    text-align: center;
-  }
-
-  .withdraw-container .confirm-btn.ready {
     background: linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%);
     color: #ffffff;
-    box-shadow: 0 6px 18px rgba(0, 168, 99, 0.32);
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 35px;
     cursor: pointer;
+    font-family: "Mona Sans", sans-serif;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 6px 18px rgba(0, 168, 99, 0.32);
+  }
+
+  .withdraw-container .confirm-btn .confirm-btn-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .withdraw-container .confirm-btn .confirm-btn-arrow {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(0, 104, 60, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .withdraw-container .confirm-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
   }
 `;
 
@@ -662,9 +683,24 @@ function WithdrawContent() {
         <button
           disabled={!amount || !selectedWallet || submitting}
           onClick={handleConfirm}
-          className={`confirm-btn ${amount && selectedWallet ? "ready" : ""}`}
+          className="confirm-btn"
         >
-          {submitting ? "Submitting..." : "Confirm"}
+          <span className="confirm-btn-label">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 16V4" />
+              <path d="m7 9 5-5 5 5" />
+              <path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" />
+            </svg>
+            <span style={{ fontSize: "16px", fontWeight: "600", color: "rgb(255, 255, 255)", textDecoration: "none", letterSpacing: "-0.2px", lineHeight: "1" }}>
+              {submitting ? "Submitting..." : "Confirm"}
+            </span>
+          </span>
+          <span className="confirm-btn-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </span>
         </button>
       </div>
     </div>
