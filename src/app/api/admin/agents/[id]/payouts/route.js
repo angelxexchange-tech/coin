@@ -5,7 +5,19 @@ import { actorRef } from '@/lib/models/Actor';
 import { logAudit } from '@/lib/audit';
 import { agentBalances } from '@/lib/agents';
 import { UTR_PATTERN } from '@/lib/adminConstants';
+import { isValidAnyTxid, normalizeTxid } from '@/lib/transactionChannel';
+import { isReferenceUsed } from '@/lib/uniqueRef';
 import { guardAgentRoute, pageOf } from '../../guard';
+
+const zeroOr = (v) => ((v || 0) === 0 ? { $in: [0, null] } : v);
+function normalizePayoutRef(raw) {
+  const lower = normalizeTxid(raw);
+  if (isValidAnyTxid(lower)) return lower;
+  return String(raw ?? '').replace(/\s/g, '').toUpperCase();
+}
+function isValidPayoutRef(ref) {
+  return UTR_PATTERN.test(ref) || isValidAnyTxid(ref);
+}
 
 // GET /api/admin/agents/:id/payouts ?page=
 export async function GET(req, { params }) {
@@ -27,8 +39,8 @@ export async function GET(req, { params }) {
 }
 
 // POST /api/admin/agents/:id/payouts { amount, reference, note? } — admins record a transfer.
-// Can't exceed what's owed now. agent.paidTotal only acts as a lock: updating it on the value we
-// read means two payouts at once can't both pass the check.
+// Can't exceed what's available (owed minus open withdrawal requests). agent.paidTotal and
+// agent.reservedTotal act as an optimistic lock so concurrent payouts or withdrawals can't race.
 export async function POST(req, { params }) {
   const guard = await guardAgentRoute(req, params);
   if (guard.error) return guard.error;
@@ -37,24 +49,26 @@ export async function POST(req, { params }) {
 
   const body = await req.json().catch(() => ({}));
   const amount = Math.round(Number(body.amount) * 1e6) / 1e6;
-  const reference = String(body.reference ?? '').replace(/\s/g, '').toUpperCase();
+  const reference = normalizePayoutRef(body.reference);
   const note = String(body.note ?? '').trim().slice(0, 300);
   if (!Number.isFinite(amount) || amount <= 0) return NextResponse.json({ error: 'Enter the amount paid' }, { status: 400 });
-  if (!UTR_PATTERN.test(reference)) return NextResponse.json({ error: 'Enter the bank reference of the transfer: 6–30 letters or digits' }, { status: 400 });
+  if (!isValidPayoutRef(reference)) return NextResponse.json({ error: 'Enter a valid bank reference (6–30 letters/digits) or TRC20/ERC20 transaction hash' }, { status: 400 });
 
   try {
-    if (await AgentPayout.exists({ reference })) return NextResponse.json({ error: 'This reference was already used for a payout' }, { status: 409 });
-    const { owed } = (await agentBalances([agentId]))[String(agentId)];
-    if (amount > owed + 1e-9) {
-      return NextResponse.json({ error: `That's more than the ${Math.max(owed, 0)} USDT owed right now` }, { status: 400 });
+    if (await isReferenceUsed(reference)) return NextResponse.json({ error: 'This reference was already used for a payout' }, { status: 409 });
+    const { available, reserved } = (await agentBalances([agentId]))[String(agentId)];
+    if (amount > available + 1e-9) {
+      const extra = reserved > 0 ? ` (${reserved} USDT is currently reserved by open withdrawal requests)` : '';
+      return NextResponse.json({ error: `That's more than the ${Math.max(available, 0)} USDT available right now${extra}` }, { status: 400 });
     }
 
     const paidTotal = agent.agent.paidTotal || 0;
+    const reservedTotal = agent.agent.reservedTotal || 0;
     const locked = await Admin.updateOne(
-      { _id: agentId, 'agent.paidTotal': paidTotal === 0 ? { $in: [0, null] } : paidTotal },
+      { _id: agentId, 'agent.paidTotal': zeroOr(paidTotal), 'agent.reservedTotal': zeroOr(reservedTotal) },
       { $inc: { 'agent.paidTotal': amount } }
     );
-    if (locked.modifiedCount !== 1) return NextResponse.json({ error: 'Another payout was just recorded. Check the balance and try again.' }, { status: 409 });
+    if (locked.modifiedCount !== 1) return NextResponse.json({ error: 'Balance changed or another payout was just recorded. Check the balance and try again.' }, { status: 409 });
 
     let payout;
     try {

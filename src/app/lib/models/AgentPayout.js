@@ -5,6 +5,9 @@ import { ActorSchema } from './Actor';
 // recorded twice.
 const AgentPayoutSchema = new mongoose.Schema({
   agentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Admin', required: true },
+  withdrawalId: { type: mongoose.Schema.Types.ObjectId, ref: 'AgentWithdrawal', default: null },
+  channel: { type: String, enum: ['CRYPTO', 'BANK'], default: null },
+  destination: { type: String, default: null },
   amount: { type: Number, required: true },
   reference: { type: String, required: true, unique: true },
   note: { type: String, default: null },

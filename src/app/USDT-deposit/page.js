@@ -227,7 +227,7 @@ const DEPOSIT_PAGE_CSS = `
     background-color: #ffffff !important;
     border: 1px solid #e2e8f0 !important;
     border-radius: 9999px !important;
-    padding: 6px 14px !important;
+    padding: 4px 14px !important;
     text-decoration: none !important;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
     cursor: pointer !important;
@@ -741,7 +741,7 @@ export default function USDTDeposit() {
                       Fast Processing
                     </span>
                     <span className="trust-pill-subtext">
-                      (Usually 1-10 min)
+                      (Usually 01-10 min)
                     </span>
                   </div>
                 </div>
@@ -777,7 +777,7 @@ export default function USDTDeposit() {
                 </div>
               </div>
 
-              {/* 2. "NEED HELP? CONTACT SUPPORT" PILL BUTTON */}
+              {/* 2. "Need Assistance ? We're Here to Help" PILL BUTTON */}
               <div style={{ display: 'flex', justifyContent: 'center', marginTop: '10px' }}>
                 <a
                   href={supportUrl}
@@ -791,8 +791,8 @@ export default function USDTDeposit() {
                     <path d="M8 21h3" />
                     <circle cx="12" cy="21" r="1" fill="#00c076" stroke="none" />
                   </svg>
-                  <span style={{ fontSize: '12px', fontWeight: 600, color: '#0f172a' }}>
-                    Need Help? Contact Support
+                  <span style={{ fontSize: '10.5px', fontWeight: 600, color: '#0f172a' }}>
+                    Need Assistance ? We're Here to Help
                   </span>
                   <ChevronRight size={16} strokeWidth={2.8} style={{ color: '#94a3b8', marginLeft: '1px', flexShrink: 0 }} />
                 </a>

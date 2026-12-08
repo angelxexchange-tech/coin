@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import useSettings from "../components/useSettings";
+import TrustSupportBanner from "../components/TrustSupportBanner";
 import { effectiveRate, inrPayout } from "../lib/rates";
 import { ExchangeSkeleton } from "../components/Skeletons";
 import { getJson, postJson } from "@/lib/apiMessages";
@@ -41,7 +42,7 @@ const EXCHANGE_PAGE_CSS = `
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
     height: auto !important;
-    background: #f6f8fb;
+    background: #ffffff;
     font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   }
 
@@ -604,6 +605,7 @@ const EXCHANGE_PAGE_CSS = `
     letter-spacing: -0.2px;
     line-height: 1.15;
     text-align: left;
+    margin-bottom: 1px;
   }
 
   .trust-pill-divider {
@@ -1321,58 +1323,7 @@ export default function Exchange() {
             <span>{loading ? "Processing..." : "Confirm Exchange"}</span>
           </button>
 
-          {/* 6. TRUST & SECURITY HIGHLIGHTS BAR */}
-          <div className="trust-pill-card">
-            <div className="trust-pill-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
-                <path d="M12 2L4 5.5V11.5C4 16.5 7.5 21 12 22C16.5 21 20 16.5 20 11.5V5.5L12 2Z" fill="#00c076" />
-                <path d="M8.5 12L11 14.5L15.5 9.5" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span className="trust-pill-title">100% Secure</span>
-            </div>
-
-            <div className="trust-pill-divider" />
-
-            <div className="trust-pill-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="#00c076" style={{ flexShrink: 0 }}>
-                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" />
-              </svg>
-              <span className="trust-pill-title">
-                Fast<br />Processing
-              </span>
-            </div>
-
-            <div className="trust-pill-divider" />
-
-            <div className="trust-pill-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00c076" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                <path d="M3 10h18" />
-                <path d="M5 10v7" />
-                <path d="M9.5 10v7" />
-                <path d="M14.5 10v7" />
-                <path d="M19 10v7" />
-                <path d="M3 20h18" />
-                <path d="M12 3L3 8h18L12 3z" fill="#00c076" />
-              </svg>
-              <span className="trust-pill-title">
-                Direct Bank<br />Transfer
-              </span>
-            </div>
-
-            <div className="trust-pill-divider" />
-
-            <div className="trust-pill-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00c076" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-                <path d="M8 21h3" />
-                <circle cx="12" cy="21" r="1" fill="#00c076" stroke="none" />
-              </svg>
-              <span className="trust-pill-title">
-                24/7<br />Support
-              </span>
-            </div>
-          </div>
+          <TrustSupportBanner supportUrl={supportUrl} />
         </div>
 
         {/* Scroll spacer to guarantee clear visibility above bottom bar */}

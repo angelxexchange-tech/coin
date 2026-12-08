@@ -10,7 +10,7 @@ import CopyButton from './CopyButton';
 import { useAdmin } from './AdminContext';
 import { useToast } from '@/app/components/ToastProvider';
 import { REJECT_REASONS, statusLabel, explorerUrl, adminCan } from '@/lib/adminConstants';
-import { kindOf, isCryptoPayout, payoutRefRule } from '@/lib/transactionChannel';
+import { kindOf, isCryptoPayout, payoutRefRule, validatePayoutRef } from '@/lib/transactionChannel';
 import { fmtUsdt, fmtInr, payoutText, NO_RATE_TEXT, fmtDateTime, timeAgo, shortId } from './format';
 
 const STATUS_TONE = { PENDING: 'badgeYellow', PROCESSING: 'badgeBlue', SUCCESS: 'badgeGreen', COMPLETED: 'badgeGreen', FAILED: 'badgeRed', REVERSED: 'badgeRed' };
@@ -139,12 +139,12 @@ export default function RequestDrawer({ id, intent, onClose, onChanged }) {
   const isDeposit = kind === 'DEPOSIT';
   const isWithdrawal = Boolean(tx) && isCryptoPayout(tx);
   const payoutRule = tx && !isDeposit ? payoutRefRule(tx) : null;
+  const payoutCheck = tx && !isDeposit ? validatePayoutRef(tx, utr) : null;
   const isOpen = tx && ['PENDING', 'PROCESSING'].includes(tx.status);
   const claimedByOther = tx?.status === 'PROCESSING' && !admin?.isAdmin && tx.claimedBy?.email !== admin?.email;
   const canAct = isOpen && !claimedByOther;
   const finalReason = reason === '__other' ? customReason.trim() : reason;
-  // A bank UTR is upper-cased; a chain hash is case-sensitive, so only whitespace goes
-  const cleanUtr = payoutRule ? payoutRule.normalize(utr) : utr.replace(/\s/g, '').toUpperCase();
+  const cleanUtr = payoutCheck ? payoutCheck.ref : utr.replace(/\s/g, '').toUpperCase();
 
   let footer = null;
   if (isDeposit && tx.status === 'SUCCESS' && admin?.isAdmin) {
@@ -197,7 +197,7 @@ export default function RequestDrawer({ id, intent, onClose, onChanged }) {
         {tx.status === 'PENDING' && <p className={styles.formHint}>This also claims the request and deducts {fmtUsdt(tx.amount)} from the user's balance.</p>}
         <div className={styles.drawerActions}>
           <button className={`${styles.btn} ${styles.btnSecondary}`} onClick={() => setMode(null)} disabled={busy}>Cancel</button>
-          <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => act('pay', { utr: cleanUtr, note: note.trim() })} disabled={busy || !payoutRule.pattern.test(cleanUtr)}>
+          <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => act('pay', { utr: cleanUtr, note: note.trim() })} disabled={busy || !payoutCheck?.ok}>
             {busy ? <Icon name="spinner" /> : <Icon name="check" />} {isWithdrawal ? 'Confirm sent' : 'Confirm payout'}
           </button>
         </div>

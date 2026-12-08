@@ -57,11 +57,16 @@ export async function GET(req, { params }) {
         commissionPercent: agent.agent.commissionPercent || 0,
         enabled: Boolean(agent.agent.enabled ?? true),
         disabled: Boolean(agent.disabled),
+        payoutDestination: agent.agent?.payoutDestination || null,
       },
       balance: balances[String(agentId)],
       stats: { users, deposits: deposits[0]?.count || 0, volume: deposits[0]?.volume || 0 },
       series,
       holdDays: settings.agentHoldDays,
+      withdrawMin: settings.agentWithdrawMin ?? 10,
+      withdrawMax: settings.agentWithdrawMax ?? 0,
+      rate: settings.rate,
+      rateTiers: settings.rateTiers,
       ...(isAdmin && { maxCommission: settings.agentMaxCommission }),
       isAdmin,
     });
@@ -158,9 +163,9 @@ export async function DELETE(req, { params }) {
     ]);
 
     const balance = balances[String(agentId)] || {};
-    if (userCount > 0 || (balance.owed && balance.owed > 0) || (balance.held && balance.held > 0)) {
+    if (userCount > 0 || (balance.owed && balance.owed > 0) || (balance.held && balance.held > 0) || (balance.reserved && balance.reserved > 0)) {
       return NextResponse.json({
-        error: 'This agent still has recruited users or unpaid commission. Disable the agent instead of deleting.',
+        error: 'This agent still has recruited users, unpaid commission, or open withdrawal requests. Disable the agent instead of deleting.',
       }, { status: 409 });
     }
 

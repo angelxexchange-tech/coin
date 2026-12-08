@@ -9,7 +9,8 @@ import { logAudit } from './audit';
 import { recordLedger } from './ledger';
 import { recordAgentCommission } from './agents';
 import { actorRef } from './models/Actor';
-import { isCryptoPayout, payoutRefRule } from './transactionChannel';
+import { isCryptoPayout, validatePayoutRef } from './transactionChannel';
+import { isReferenceUsed } from './uniqueRef';
 
 // Deposit and withdrawal (SELL) review actions, shared by the single-item and bulk endpoints.
 //
@@ -244,12 +245,12 @@ export async function payWithdrawal(admin, id, { utr, note } = {}, req) {
   // the money went. A sell needs a bank UTR; a crypto withdrawal needs the transaction hash,
   // which is 64+ characters and could never pass the UTR check.
   let tx = await loadRequest(admin, id, 'SELL');
-  const rule = payoutRefRule(tx);
-  const ref = rule.normalize(utr);
-  if (!rule.pattern.test(ref)) throw new ActionError(rule.error);
+  const rule = validatePayoutRef(tx, utr);
+  const ref = rule.ref;
+  if (!rule.ok) throw new ActionError(rule.error);
 
-  if (await Transaction.exists({ payoutRef: ref, _id: { $ne: tx._id } })) {
-    throw new ActionError(`This ${rule.field} was already used for another payout`, 409);
+  if (await isReferenceUsed(ref, { excludeTransactionId: tx._id })) {
+    throw new ActionError(`This ${rule.field} was already used for another transaction`, 409);
   }
   // Paying straight from the queue claims it first in the same step
   if (tx.status === 'PENDING') tx = await claim(admin, tx);

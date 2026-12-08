@@ -164,7 +164,18 @@ export default function AgentsPage() {
       ),
     },
     { key: 'earned', label: 'Earned', render: (a) => <span style={{ color: '#e2e8f0' }}>{fmtUsdt(a.earned)}</span> },
-    { key: 'owed', label: 'Owed Now', render: (a) => <span style={{ color: '#ffffff', fontWeight: 700 }}>{fmtUsdt(a.balance?.owed ?? 0)}</span> },
+    {
+      key: 'owed', label: 'Available / Owed', render: (a) => (
+        <div>
+          <div style={{ color: '#ffffff', fontWeight: 700 }}>{fmtUsdt(a.balance?.available ?? a.balance?.owed ?? 0)}</div>
+          {(a.balance?.reserved ?? 0) > 0 && (
+            <div className={styles.cellSub} style={{ color: 'var(--warning)' }}>
+              {fmtUsdt(a.balance.reserved)} pending withdrawal
+            </div>
+          )}
+        </div>
+      ),
+    },
     { key: 'held', label: 'On Hold', render: (a) => <span style={{ color: '#cbd5e1' }}>{fmtUsdt(a.balance?.held ?? 0)}</span> },
     { key: 'paid', label: 'Paid', render: (a) => <span style={{ color: '#cbd5e1' }}>{fmtUsdt(a.balance?.paid ?? 0)}</span> },
   ];
@@ -183,6 +194,12 @@ export default function AgentsPage() {
             <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => setAddOpen(true)}>
               <Icon name="user-plus" /> Add Agent
             </button>
+            <Link className={`${styles.btn} ${styles.btnSecondary}`} href="/admin/agents/withdrawals">
+              <Icon name="clock" /> Withdrawal Requests
+              {(data?.pendingWithdrawals || 0) > 0 && (
+                <span className={styles.navCount} style={{ marginLeft: 4 }}>{data.pendingWithdrawals}</span>
+              )}
+            </Link>
             <Link className={`${styles.btn} ${styles.btnSecondary}`} href="/admin/agents/payouts">
               <Icon name="wallet" /> All Payouts
             </Link>
@@ -212,7 +229,15 @@ export default function AgentsPage() {
         <>
           {totals && (
             <div className={styles.statsGrid}>
-              <StatCard label="Owed to agents now" value={compact(totals.owed)} exact={fmtUsdt(totals.owed)} unit="USDT" icon="wallet" iconClass="iconGreen" note="Ready to be paid" />
+              <StatCard
+                label="Available to agents"
+                value={compact(totals.available ?? totals.owed)}
+                exact={fmtUsdt(totals.available ?? totals.owed)}
+                unit="USDT"
+                icon="wallet"
+                iconClass="iconGreen"
+                note={totals.reserved > 0 ? `${fmtUsdt(totals.reserved)} reserved in open withdrawals` : 'Ready to be withdrawn or paid'}
+              />
               <StatCard label="On hold" value={compact(totals.held)} exact={fmtUsdt(totals.held)} unit="USDT" icon="hourglass-half" iconClass="iconOrange" note={`Payable ${data.holdDays} day${data.holdDays === 1 ? '' : 's'} after each deposit`} />
               <StatCard label="Paid so far" value={compact(totals.paid)} exact={fmtUsdt(totals.paid)} unit="USDT" icon="check-circle" iconClass="iconBlue" note={`To ${data.rows.length} agent${data.rows.length === 1 ? '' : 's'}`} />
             </div>

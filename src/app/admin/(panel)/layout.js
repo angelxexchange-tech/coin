@@ -33,6 +33,7 @@ const NAV = [
       { href: '/admin/deposits', label: 'Deposits', icon: 'arrow-circle-down', color: '#34d399', count: 'deposits', adminOnly: true },
       { href: '/admin/sells', label: 'Sells', icon: 'indian-rupee-sign', color: '#fbbf24', count: 'sells', adminOnly: true },
       { href: '/admin/withdrawals', label: 'Withdrawals', icon: 'arrow-circle-up', color: '#c084fc', count: 'withdrawals', adminOnly: true },
+      { href: '/admin/agents/withdrawals', label: 'Agent Withdrawals', icon: 'wallet', color: '#38bdf8', count: 'agentWithdrawals', adminOnly: true },
       { href: '/admin/transactions', label: 'Transactions', icon: 'history', adminOnly: true },
     ],
   },
@@ -218,7 +219,7 @@ export default function AdminPanelLayout({ children }) {
 
   // Pending count in the browser tab title
   useEffect(() => {
-    const n = (summary?.counts.deposits || 0) + (summary?.counts.sells || 0) + (summary?.counts.withdrawals || 0);
+    const n = (summary?.counts.deposits || 0) + (summary?.counts.sells || 0) + (summary?.counts.withdrawals || 0) + (summary?.counts.agentWithdrawals || 0);
     document.title = n ? `(${n}) CoinSwitch Admin` : 'CoinSwitch Admin';
   }, [summary]);
 
@@ -322,7 +323,8 @@ export default function AdminPanelLayout({ children }) {
                     </Suspense>
                   );
                 }
-                const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                const active = (pathname === item.href || pathname.startsWith(`${item.href}/`))
+                  && !(item.href === '/admin/agents' && pathname.startsWith('/admin/agents/withdrawals'));
                 const count = item.count ? summary?.counts?.[item.count] : 0;
                 return (
                   <Link key={item.href} href={item.href} className={`${styles.navItem} ${active ? styles.active : ''}`}>

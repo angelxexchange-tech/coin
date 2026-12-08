@@ -5,6 +5,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { verifyWalletIntegrity } from "@/lib/walletSecurity";
 import { newTransactionId } from "@/lib/transactionIds";
+import { validateTxid } from "@/lib/transactionChannel";
+import { isReferenceUsed } from "@/lib/uniqueRef";
 
 // DEP and 14 digits. The deposit page shows the ID it will submit, so that one is kept; anything
 // else (such as a page left open from an older version) gets a new one.
@@ -31,6 +33,12 @@ export async function POST(req) {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
     }
 
+    const chain = String(network || '').toUpperCase();
+    const txCheck = validateTxid(txid, chain);
+    if (!txCheck.ok) {
+      return NextResponse.json({ error: txCheck.error }, { status: 400 });
+    }
+
     await dbConnect();
     const settings = await getSettings();
 
@@ -49,17 +57,19 @@ export async function POST(req) {
     // The network is checked against the list first: looking it up straight in an object
     // would accept inherited keys such as "constructor" and hand back a function.
     const addresses = { TRC20: settings.trc20Address, ERC20: settings.erc20Address };
-    const chain = String(network || '').toUpperCase();
     const address = Object.hasOwn(addresses, chain) ? addresses[chain] : null;
     if (!address) {
       return NextResponse.json({ error: "Deposits are not available for this network" }, { status: 400 });
     }
 
+    if (await isReferenceUsed(txCheck.txid)) {
+      return NextResponse.json({ error: "This Transaction ID has already been used" }, { status: 409 });
+    }
+
     const transaction = await Transaction.create({
       userId: user._id,
       depositId,
-      // Leave unset (not null) when empty, otherwise the sparse unique index treats all nulls as duplicates
-      txnId: txid || undefined,
+      txnId: txCheck.txid,
       type: "DEPOSIT",
       amount,
       network: chain,

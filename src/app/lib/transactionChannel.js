@@ -67,6 +67,45 @@ export function channelMatch(channel) {
 
 // Transaction hash formats, used to record what was actually sent on-chain
 export const TXID_PATTERNS = { TRC20: /^[0-9a-fA-F]{64}$/, ERC20: /^0x[0-9a-fA-F]{64}$/ };
+const REPEATING_HEX = /^([0-9a-f]{1,8})\1+$/i;
+
+export function normalizeTxid(raw) {
+  return String(raw || '').replace(/\s/g, '').toLowerCase();
+}
+
+function hasRealisticHexEntropy(hex) {
+  const uniqueChars = new Set(hex.toLowerCase()).size;
+  return uniqueChars >= 6 && !REPEATING_HEX.test(hex);
+}
+
+// Strict validator for user deposits and crypto payouts: rejects empty values, wrong-network
+// hashes, and obvious placeholder/repeated-pattern strings.
+export function validateTxid(raw, network) {
+  const txid = normalizeTxid(raw);
+  const net = String(network || '').toUpperCase();
+  if (!txid) {
+    return { ok: false, txid, error: 'Please enter the transaction hash (Txid).' };
+  }
+  const pattern = TXID_PATTERNS[net];
+  if (!pattern) {
+    return { ok: false, txid, error: `Unsupported network "${network || 'none'}".` };
+  }
+  const hexBody = net === 'ERC20' ? txid.slice(2) : txid;
+  if (!pattern.test(txid) || !hasRealisticHexEntropy(hexBody)) {
+    return {
+      ok: false,
+      txid,
+      error: net === 'TRC20'
+        ? 'Enter a valid TRC20 transaction hash (64 hex characters, without 0x).'
+        : 'Enter a valid ERC20 transaction hash (0x followed by 64 hex characters).',
+    };
+  }
+  return { ok: true, txid, error: null };
+}
+
+export function isValidAnyTxid(raw) {
+  return validateTxid(raw, 'TRC20').ok || validateTxid(raw, 'ERC20').ok;
+}
 
 // What finishing a request has to be given: a bank UTR for a sell, the on-chain transaction
 // hash for a withdrawal. A hash is 64+ characters, so it never fits the UTR pattern.
@@ -85,13 +124,33 @@ export function payoutRefRule(tx) {
   return {
     field: 'TXID',
     label: `${network || 'Chain'} transaction hash`,
-    // An unknown chain still has to be given something, just not a specific shape
-    pattern: pattern || /^\S{6,120}$/,
+    pattern: pattern || /^(?:0x)?[0-9a-fA-F]{64}$/,
     error: pattern
-      ? `Enter the ${network} transaction hash of the transfer`
-      : 'Enter the transaction hash of the transfer',
-    // Hashes are case-sensitive on some chains, so only whitespace is stripped
-    normalize: (v) => String(v || '').replace(/\s/g, ''),
+      ? `Enter a valid ${network} transaction hash of the transfer`
+      : 'Enter a valid TRC20 or ERC20 transaction hash of the transfer',
+    normalize: normalizeTxid,
+  };
+}
+
+export function validatePayoutRef(tx, raw) {
+  const rule = payoutRefRule(tx);
+  const ref = rule.normalize(raw);
+  if (!isCryptoPayout(tx)) {
+    const ok = rule.pattern.test(ref);
+    return { ok, ref, field: rule.field, label: rule.label, error: ok ? null : rule.error };
+  }
+  const network = String(tx?.network || '').toUpperCase();
+  const check = TXID_PATTERNS[network]
+    ? validateTxid(ref, network)
+    : isValidAnyTxid(ref)
+      ? { ok: true, txid: ref, error: null }
+      : { ok: false, txid: ref, error: rule.error };
+  return {
+    ok: check.ok,
+    ref: check.txid,
+    field: rule.field,
+    label: rule.label,
+    error: check.ok ? null : check.error,
   };
 }
 

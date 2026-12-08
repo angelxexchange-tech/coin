@@ -84,6 +84,8 @@ const FIELDS = {
   moderatorAmountLimit: number(0, 'Moderator amount limit must be 0 or more'),
   agentMaxCommission: number(0, 'Highest agent commission must be between 0 and 100', 100),
   agentHoldDays: number(0, 'Hold days must be between 0 and 365', 365),
+  agentWithdrawMin: number(0, 'Minimum agent withdrawal cannot be negative'),
+  agentWithdrawMax: number(0, 'Maximum agent withdrawal cannot be negative'),
   referralLevel1: percent(1), referralLevel2: percent(2), referralLevel3: percent(3), referralLevel4: percent(4), referralLevel5: percent(5),
   wazirxAvg: price('WazirX average'), wazirxMin: price('WazirX minimum'), wazirxMax: price('WazirX maximum'),
   binanceAvg: price('Binance average'), binanceMin: price('Binance minimum'), binanceMax: price('Binance maximum'),
@@ -195,6 +197,11 @@ export async function POST(req) {
     const targetMax = 'withdrawMax' in update ? update.withdrawMax : before.withdrawMax;
     if (targetMax > 0 && targetMin > 0 && targetMax < targetMin) {
       return NextResponse.json({ error: 'Maximum withdrawal cannot be less than Minimum withdrawal' }, { status: 400 });
+    }
+    const targetAgentMin = 'agentWithdrawMin' in update ? update.agentWithdrawMin : before.agentWithdrawMin;
+    const targetAgentMax = 'agentWithdrawMax' in update ? update.agentWithdrawMax : before.agentWithdrawMax;
+    if (targetAgentMax > 0 && targetAgentMin > 0 && targetAgentMax < targetAgentMin) {
+      return NextResponse.json({ error: 'Maximum agent withdrawal cannot be less than Minimum agent withdrawal' }, { status: 400 });
     }
 
     const walletModified = isWalletModified(before, update);

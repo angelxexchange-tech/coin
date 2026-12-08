@@ -9,10 +9,9 @@ import { verifyAdminCookie } from '@/lib/adminAuth';
 import Admin from '@/lib/models/Admin';
 import AgentCommission from '@/lib/models/AgentCommission';
 import { performAction, ActionError } from '@/lib/requestActions';
-import { isCryptoPayout, kindOf, TXID_PATTERNS as CHAIN_PATTERNS } from '@/lib/transactionChannel';
+import { isCryptoPayout, kindOf, TXID_PATTERNS as CHAIN_PATTERNS, validateTxid } from '@/lib/transactionChannel';
 
 const HOUR = 60 * 60 * 1000;
-const TXID_PATTERNS = { TRC20: /^[0-9a-fA-F]{64}$/, ERC20: /^0x[0-9a-fA-F]{64}$/ };
 const nameWords = (s) => String(s || '').toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((w) => w.length > 1);
 
 // Things a reviewer should double-check before approving or paying
@@ -29,8 +28,9 @@ async function buildWarnings(tx, user, wallet) {
 
   if (tx.type === 'DEPOSIT') {
     if (!tx.txnId) warnings.push('No transaction hash (Txid) was submitted');
-    else if (TXID_PATTERNS[tx.network] && !TXID_PATTERNS[tx.network].test(tx.txnId)) {
-      warnings.push(`Txid doesn't look like a valid ${tx.network} transaction hash`);
+    else {
+      const check = validateTxid(tx.txnId, tx.network);
+      if (!check.ok) warnings.push(`Txid doesn't look like a valid ${tx.network} transaction hash`);
     }
     return warnings;
   }

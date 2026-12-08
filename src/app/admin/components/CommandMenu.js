@@ -26,6 +26,7 @@ const GROUPS = [
       { href: '/admin/dashboard', label: 'Dashboard', icon: 'th-large', adminOnly: true },
       { href: '/admin/users', label: 'Users', icon: 'users', perm: 'viewUsers', keywords: 'customers' },
       { href: '/admin/agents', label: 'Agents', icon: 'user-tag', adminOnly: true, keywords: 'commission payout code' },
+      { href: '/admin/agents/withdrawals', label: 'Agent withdrawal requests', icon: 'wallet', adminOnly: true, keywords: 'agent withdraw pending' },
       { href: '/admin/agents/payouts', label: 'All agent payouts', icon: 'wallet', adminOnly: true, keywords: 'paid bank reference' },
       { href: '/admin/referrals', label: 'Referral commissions', icon: 'gift', adminOnly: true, keywords: 'invite earnings' },
       { href: '/admin/my-agent', label: 'My agent page', icon: 'user-tag', agentOnly: true, keywords: 'commission earnings code' },

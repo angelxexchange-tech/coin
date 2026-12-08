@@ -23,14 +23,24 @@ export const REJECT_REASONS = {
     'Duplicate request',
     'Suspicious activity',
   ],
+  AGENT_WITHDRAWAL: [
+    'Invalid wallet address or bank details',
+    'Wrong network for this address',
+    'Commission under review or reversed',
+    'Duplicate request',
+    'Suspicious activity',
+  ],
 };
 
 export const STATUS_LABELS = {
   PENDING: 'Pending',
   PROCESSING: 'Processing',
   SUCCESS: 'Approved',
+  PAID: 'Paid',
   COMPLETED: 'Completed',
   FAILED: 'Rejected',
+  CANCELLED: 'Cancelled',
+  VOIDED: 'Voided',
   REVERSED: 'Reversed',
 };
 
@@ -97,6 +107,12 @@ export const AUDIT_ACTIONS = {
   AGENT_DISABLED: { label: 'Agent disabled', tone: 'red' },
   AGENT_ENABLED: { label: 'Agent enabled', tone: 'green' },
   AGENT_PASSWORD_RESET: { label: 'Agent password reset', tone: 'yellow' },
+  AGENT_WITHDRAWAL_REQUESTED: { label: 'Withdrawal requested', tone: 'blue' },
+  AGENT_WITHDRAWAL_CANCELLED: { label: 'Withdrawal cancelled', tone: 'yellow' },
+  AGENT_WITHDRAWAL_CLAIMED: { label: 'Withdrawal claimed', tone: 'blue' },
+  AGENT_WITHDRAWAL_RELEASED: { label: 'Withdrawal released', tone: 'yellow' },
+  AGENT_WITHDRAWAL_PAID: { label: 'Agent withdrawal paid', tone: 'green' },
+  AGENT_WITHDRAWAL_REJECTED: { label: 'Agent withdrawal rejected', tone: 'red' },
 };
 
 // Works on the server session and on the admin object in the shell. Admins can do everything; agents cannot perform administrative tasks.
@@ -111,7 +127,7 @@ export const RISKY_SETTINGS = [
   'withdrawMin', 'withdrawMax', 'withdrawFee', 'withdrawFeePercent',
   'trc20Address', 'erc20Address', 'trc20QrUrl', 'erc20QrUrl',
   'referralLevel1', 'referralLevel2', 'referralLevel3', 'referralLevel4', 'referralLevel5',
-  'agentMaxCommission', 'agentHoldDays',
+  'agentMaxCommission', 'agentHoldDays', 'agentWithdrawMin', 'agentWithdrawMax',
 ];
 
 // Names for settings history
@@ -125,6 +141,7 @@ export const SETTING_LABELS = {
   referralLevel1: 'Referral level 1', referralLevel2: 'Referral level 2', referralLevel3: 'Referral level 3',
   referralLevel4: 'Referral level 4', referralLevel5: 'Referral level 5',
   agentMaxCommission: 'Highest agent commission', agentHoldDays: 'Commission hold days',
+  agentWithdrawMin: 'Minimum agent withdrawal (USDT)', agentWithdrawMax: 'Maximum agent withdrawal (USDT)',
   wazirxAvg: 'WazirX average', wazirxMin: 'WazirX minimum', wazirxMax: 'WazirX maximum',
   binanceAvg: 'Binance average', binanceMin: 'Binance minimum', binanceMax: 'Binance maximum',
   supportUrl: 'Support link', apkUrl: 'APK link', businessUrl: 'Business link', appVersion: 'App version', tickers: 'Home page tickers',

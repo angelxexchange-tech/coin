@@ -15,8 +15,13 @@ import { AuditBadge, AuditChanges } from './AuditBits';
 import { useConfirmDialog } from './ConfirmDialog';
 import { SkeletonLines, LoadError } from './States';
 import { useFetch, sendJson } from './useFetch';
+import { ConfirmFields } from './SecurityCards';
+import AgentWithdrawalDrawer, { WithdrawalStatusBadge } from './AgentWithdrawalDrawer';
 import { useToast } from '@/app/components/ToastProvider';
-import { compact, fmtDateTime, fmtUsdt, timeAgo } from './format';
+import { UTR_PATTERN } from '@/lib/adminConstants';
+import { isValidAnyTxid, normalizeTxid } from '@/lib/transactionChannel';
+import { effectiveRate, inrPayout } from '@/lib/rates';
+import { compact, fmtDateTime, fmtInr, fmtUsdt, maskAccount, shortHash, timeAgo } from './format';
 
 const PAGE_SIZE = 25;
 const usdtExact = (n) => fmtUsdt(n);
@@ -361,7 +366,341 @@ function AgentSettingsDrawer({ open, id, agent, maxCommission, onClose, onDone }
   );
 }
 
-function PayDrawer({ open, id, owed, onClose, onDone }) {
+function AgentWithdrawals({ id, version, isAdmin, onChanged }) {
+  const { showToast } = useToast();
+  const confirm = useConfirmDialog();
+  const [page, setPage] = useState(1);
+  const [openId, setOpenId] = useState(null);
+  const [busyId, setBusyId] = useState(null);
+  const { data, loading, error } = useFetch(`/api/admin/agents/${id}/withdrawals?page=${page}&v=${version}`);
+
+  const cancel = async (w) => {
+    const ok = await confirm({
+      title: `Cancel withdrawal ${w.requestId}?`,
+      message: `The reserved ${fmtUsdt(w.amount)} will immediately return to your available balance.`,
+      confirmLabel: 'Cancel withdrawal',
+      danger: true,
+    });
+    if (!ok) return;
+    setBusyId(w._id);
+    try {
+      await sendJson(`/api/admin/agents/me/withdrawals/${w._id}/cancel`, { method: 'POST' });
+      showToast('Withdrawal cancelled and balance restored', 'success');
+      onChanged();
+    } catch (err) {
+      showToast(err.message, 'error');
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const columns = [
+    {
+      key: 'date', label: 'Requested', render: (w) => (
+        <div>
+          <div style={{ color: '#e2e8f0' }}>{fmtDateTime(w.createdAt)}</div>
+          <div className={`${styles.cellSub} ${styles.mono}`}>{w.requestId} · {timeAgo(w.createdAt)}</div>
+        </div>
+      ),
+    },
+    {
+      key: 'amount', label: 'Amount', render: (w) => (
+        <div>
+          <div style={{ color: ['FAILED', 'CANCELLED', 'VOIDED'].includes(w.status) ? '#94a3b8' : '#f1f5f9', fontWeight: 700 }}>
+            {fmtUsdt(w.amount)}
+          </div>
+          {w.channel === 'BANK' && w.inrAmount != null && <div className={styles.cellSub}>{fmtInr(w.inrAmount)}</div>}
+        </div>
+      ),
+    },
+    {
+      key: 'destination', label: 'Destination', render: (w) => (w.channel === 'CRYPTO' ? (
+        <div>
+          <div style={{ color: '#e2e8f0', fontWeight: 600 }}>{w.network}</div>
+          <div className={`${styles.cellSub} ${styles.mono}`}>{shortHash(w.address)}</div>
+        </div>
+      ) : (
+        <div>
+          <div style={{ color: '#e2e8f0', fontWeight: 600 }}>{w.bankDetails?.bankName || 'Bank'}</div>
+          <div className={`${styles.cellSub} ${styles.mono}`}>{maskAccount(w.bankDetails?.accountNo)} · {w.bankDetails?.ifsc}</div>
+        </div>
+      )),
+    },
+    {
+      key: 'status', label: 'Status', render: (w) => (
+        <div>
+          <WithdrawalStatusBadge status={w.status} />
+          {w.rejectionReason && <div className={styles.cellSub}>{w.rejectionReason}</div>}
+          {w.payoutRef && (
+            <div className={`${styles.cellSub} ${styles.mono}`}>
+              Ref {shortHash(w.payoutRef)} <CopyButton value={w.payoutRef} label="Copy reference" />
+            </div>
+          )}
+        </div>
+      ),
+    },
+    {
+      key: 'actions', label: '', align: 'right', render: (w) => {
+        if (!isAdmin && w.status === 'PENDING') {
+          return (
+            <button
+              className={`${styles.btn} ${styles.btnSecondary}`}
+              disabled={busyId === w._id}
+              onClick={(e) => { e.stopPropagation(); cancel(w); }}
+            >
+              {busyId === w._id ? <Icon name="spinner" /> : <Icon name="times" />} Cancel
+            </button>
+          );
+        }
+        if (isAdmin) {
+          return (
+            <button
+              className={`${styles.btn} ${styles.btnSecondary}`}
+              onClick={(e) => { e.stopPropagation(); setOpenId(w._id); }}
+            >
+              <Icon name="eye" /> Review
+            </button>
+          );
+        }
+        return null;
+      },
+    },
+  ];
+
+  return (
+    <>
+      <DataTable
+        columns={columns}
+        rows={data?.rows}
+        loading={loading}
+        error={error}
+        onRowClick={isAdmin ? (w) => setOpenId(w._id) : undefined}
+        emptyIcon="wallet"
+        emptyTitle="No withdrawal requests yet"
+        emptyDesc={isAdmin ? 'Withdrawal requests submitted by this agent appear here.' : 'Use Request withdrawal above to withdraw your available commission.'}
+      />
+      <Pagination page={page} pageSize={PAGE_SIZE} total={data?.total || 0} onPageChange={setPage} />
+      {isAdmin && <AgentWithdrawalDrawer id={openId} onClose={() => setOpenId(null)} onChanged={onChanged} />}
+    </>
+  );
+}
+
+function WithdrawDrawer({ open, agent, available, withdrawMin, withdrawMax, rate, rateTiers, onClose, onDone }) {
+  const { showToast } = useToast();
+  const security = useFetch(open ? '/api/admin/security' : null);
+  const saved = agent?.payoutDestination;
+  const [channel, setChannel] = useState('CRYPTO');
+  const [network, setNetwork] = useState('TRC20');
+  const [address, setAddress] = useState('');
+  const [payeeName, setPayeeName] = useState('');
+  const [accountNo, setAccountNo] = useState('');
+  const [bankName, setBankName] = useState('');
+  const [ifsc, setIfsc] = useState('');
+  const [amount, setAmount] = useState('');
+  const [note, setNote] = useState('');
+  const [saveDestination, setSaveDestination] = useState(true);
+  const [password, setPassword] = useState('');
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!open) return;
+    setChannel(saved?.channel || 'CRYPTO');
+    setNetwork(saved?.network || 'TRC20');
+    setAddress(saved?.address || '');
+    setPayeeName(saved?.bankDetails?.payeeName || '');
+    setAccountNo(saved?.bankDetails?.accountNo || '');
+    setBankName(saved?.bankDetails?.bankName || '');
+    setIfsc(saved?.bankDetails?.ifsc || '');
+    const initialMax = withdrawMax > 0 ? Math.min(available, withdrawMax) : available;
+    setAmount(initialMax > 0 ? String(initialMax) : '');
+    setNote('');
+    setPassword('');
+    setCode('');
+    setError('');
+  }, [open, available, withdrawMax, saved]);
+
+  const value = Number(amount);
+  const tooLittle = amount !== '' && withdrawMin > 0 && value < withdrawMin;
+  const overMax = amount !== '' && withdrawMax > 0 && value > withdrawMax;
+  const tooMuch = amount !== '' && value > available + 1e-9;
+  const validAmount = Number.isFinite(value) && value > 0 && !tooLittle && !overMax && !tooMuch;
+  const validCrypto = channel === 'CRYPTO' && Boolean(address.trim());
+  const validBank = channel === 'BANK' && Boolean(payeeName.trim() && accountNo.trim() && bankName.trim() && ifsc.trim());
+  const twoFactorOn = Boolean(security.data?.twoFactor?.enabled);
+  const canSubmit = !busy && validAmount && (validCrypto || validBank) && Boolean(password) && (!twoFactorOn || Boolean(code.trim()));
+
+  const maxAllowed = withdrawMax > 0 ? Math.min(available, withdrawMax) : available;
+  const quoteSettings = { rate, rateTiers };
+  const quotedInr = channel === 'BANK' && value > 0 ? inrPayout(value, quoteSettings) : 0;
+  const quotedRate = channel === 'BANK' && value > 0 ? effectiveRate(value, quoteSettings) : rate;
+
+  const submit = async () => {
+    setBusy(true);
+    setError('');
+    try {
+      await sendJson('/api/admin/agents/me/withdrawals', {
+        body: {
+          amount: value,
+          channel,
+          ...(channel === 'CRYPTO'
+            ? { network, address: address.trim() }
+            : { bankDetails: { payeeName: payeeName.trim(), accountNo: accountNo.trim(), bankName: bankName.trim(), ifsc: ifsc.trim() } }),
+          note: note.trim(),
+          saveDestination,
+          confirm: { password, code },
+        },
+      });
+      showToast(`Withdrawal request for ${fmtUsdt(value)} submitted`, 'success');
+      onDone();
+      onClose();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Drawer
+      open={open}
+      onClose={onClose}
+      title="Request withdrawal"
+      subtitle={`Available now: ${fmtUsdt(available)}`}
+      width={500}
+      footer={(
+        <div className={styles.drawerActions}>
+          <button className={`${styles.btn} ${styles.btnSecondary}`} onClick={onClose} disabled={busy}>Cancel</button>
+          <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={submit} disabled={!canSubmit}>
+            {busy ? <Icon name="spinner" /> : <Icon name="check" />} Submit request
+          </button>
+        </div>
+      )}
+    >
+      <p className={styles.formHint} style={{ marginTop: 0, marginBottom: 14 }}>
+        Only settled commissions past the hold period can be withdrawn. Submitted funds stay reserved while an admin processes your payout.
+      </p>
+
+      <div className={styles.formGroup}>
+        <label className={styles.formLabel} htmlFor="wd-amount">Amount (USDT)</label>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <input
+            id="wd-amount"
+            type="number"
+            min="0"
+            step="any"
+            className={styles.formInput}
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
+          <button
+            type="button"
+            className={`${styles.btn} ${styles.btnSecondary}`}
+            onClick={() => setAmount(maxAllowed > 0 ? String(maxAllowed) : '0')}
+            disabled={!(maxAllowed > 0)}
+          >
+            Max
+          </button>
+        </div>
+        <p className={styles.formHint}>
+          {withdrawMin > 0 ? `Min: ${fmtUsdt(withdrawMin)}` : 'No minimum'}
+          {withdrawMax > 0 ? ` · Max: ${fmtUsdt(withdrawMax)}` : ''}
+        </p>
+        {tooMuch && <p className={styles.formHint} style={{ color: 'var(--danger)' }}>Exceeds your available balance.</p>}
+        {tooLittle && <p className={styles.formHint} style={{ color: 'var(--danger)' }}>Minimum withdrawal is {fmtUsdt(withdrawMin)}.</p>}
+        {overMax && <p className={styles.formHint} style={{ color: 'var(--danger)' }}>Maximum withdrawal is {fmtUsdt(withdrawMax)}.</p>}
+      </div>
+
+      <div className={styles.formGroup}>
+        <span className={styles.formLabel}>Withdrawal method</span>
+        <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
+          <button
+            type="button"
+            className={`${styles.btn} ${channel === 'CRYPTO' ? styles.btnPrimary : styles.btnSecondary}`}
+            style={{ flex: 1, justifyContent: 'center' }}
+            onClick={() => setChannel('CRYPTO')}
+          >
+            <Icon name="coins" /> USDT Wallet
+          </button>
+          <button
+            type="button"
+            className={`${styles.btn} ${channel === 'BANK' ? styles.btnPrimary : styles.btnSecondary}`}
+            style={{ flex: 1, justifyContent: 'center' }}
+            onClick={() => setChannel('BANK')}
+          >
+            <Icon name="university" /> Bank Transfer (INR)
+          </button>
+        </div>
+      </div>
+
+      {channel === 'CRYPTO' ? (
+        <>
+          <div className={styles.formGroup}>
+            <label className={styles.formLabel} htmlFor="wd-network">Network</label>
+            <select id="wd-network" className={styles.filterSelect} style={{ width: '100%' }} value={network} onChange={(e) => setNetwork(e.target.value)}>
+              <option value="TRC20">TRC20 (Tron)</option>
+              <option value="ERC20">ERC20 (Ethereum)</option>
+            </select>
+          </div>
+          <div className={styles.formGroup}>
+            <label className={styles.formLabel} htmlFor="wd-address">Wallet address ({network})</label>
+            <input
+              id="wd-address"
+              className={`${styles.formInput} ${styles.mono}`}
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder={network === 'TRC20' ? 'T...' : '0x...'}
+            />
+          </div>
+        </>
+      ) : (
+        <>
+          {quotedInr > 0 && (
+            <div className={styles.infoCard} style={{ marginBottom: 14 }}>
+              <Icon name="indian-rupee-sign" style={{ color: 'var(--success)' }} />
+              <span>Estimated payout: <b>{fmtInr(quotedInr)}</b> at {fmtInr(quotedRate)}/USDT</span>
+            </div>
+          )}
+          <div className={styles.formGroup}>
+            <label className={styles.formLabel} htmlFor="wd-payee">Account holder name</label>
+            <input id="wd-payee" className={styles.formInput} value={payeeName} onChange={(e) => setPayeeName(e.target.value)} />
+          </div>
+          <div className={styles.formGroup}>
+            <label className={styles.formLabel} htmlFor="wd-account">Account number</label>
+            <input id="wd-account" className={`${styles.formInput} ${styles.mono}`} value={accountNo} onChange={(e) => setAccountNo(e.target.value)} />
+          </div>
+          <div className={styles.twoCol}>
+            <div className={styles.formGroup}>
+              <label className={styles.formLabel} htmlFor="wd-bank">Bank name</label>
+              <input id="wd-bank" className={styles.formInput} value={bankName} onChange={(e) => setBankName(e.target.value)} />
+            </div>
+            <div className={styles.formGroup}>
+              <label className={styles.formLabel} htmlFor="wd-ifsc">IFSC</label>
+              <input id="wd-ifsc" className={`${styles.formInput} ${styles.mono}`} value={ifsc} onChange={(e) => setIfsc(e.target.value.toUpperCase())} placeholder="e.g. SBIN0001234" />
+            </div>
+          </div>
+        </>
+      )}
+
+      <label className={styles.permItem} style={{ marginBottom: 14 }}>
+        <input type="checkbox" className={styles.checkbox} checked={saveDestination} onChange={(e) => setSaveDestination(e.target.checked)} />
+        <span><b>Save payout details</b><small>Pre-fill this wallet or bank account next time you withdraw.</small></span>
+      </label>
+
+      <div className={styles.formGroup}>
+        <label className={styles.formLabel} htmlFor="wd-note">Note (optional)</label>
+        <textarea id="wd-note" className={styles.formInput} rows={2} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
+      </div>
+
+      <ConfirmFields idPrefix="agent-wd" password={password} onPassword={setPassword} code={code} onCode={setCode} withCode={twoFactorOn} />
+
+      {error && <p className={styles.inlineError}><Icon name="exclamation-circle" /> {error}</p>}
+    </Drawer>
+  );
+}
+
+function PayDrawer({ open, id, available, reserved, onClose, onDone }) {
   const { showToast } = useToast();
   const [amount, setAmount] = useState('');
   const [reference, setReference] = useState('');
@@ -370,15 +709,18 @@ function PayDrawer({ open, id, owed, onClose, onDone }) {
   const [error, setError] = useState('');
   useEffect(() => {
     if (!open) return;
-    setAmount(owed > 0 ? String(owed) : ''); setReference(''); setNote(''); setError('');
-  }, [open, owed]);
+    setAmount(available > 0 ? String(available) : ''); setReference(''); setNote(''); setError('');
+  }, [open, available]);
   const value = Number(amount);
-  const tooMuch = amount !== '' && value > owed + 1e-9;
+  const tooMuch = amount !== '' && value > available + 1e-9;
+  const lowerHex = normalizeTxid(reference);
+  const cleanRef = isValidAnyTxid(lowerHex) ? lowerHex : reference.replace(/\s/g, '').toUpperCase();
+  const refOk = UTR_PATTERN.test(cleanRef) || isValidAnyTxid(cleanRef);
   const pay = async () => {
     setBusy(true);
     setError('');
     try {
-      await sendJson(`/api/admin/agents/${id}/payouts`, { body: { amount, reference, note } });
+      await sendJson(`/api/admin/agents/${id}/payouts`, { body: { amount, reference: cleanRef, note } });
       showToast(`Recorded payout of ${fmtUsdt(value)}`, 'success');
       onDone();
       onClose();
@@ -393,26 +735,29 @@ function PayDrawer({ open, id, owed, onClose, onDone }) {
       open={open}
       onClose={onClose}
       title="Pay agent"
-      subtitle={`Owed right now: ${fmtUsdt(owed)}`}
+      subtitle={`Available right now: ${fmtUsdt(available)}`}
       width={480}
       footer={(
         <div className={styles.drawerActions}>
           <button className={`${styles.btn} ${styles.btnSecondary}`} onClick={onClose} disabled={busy}>Cancel</button>
-          <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={pay} disabled={busy || !(value > 0) || tooMuch || !reference.trim()}>
+          <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={pay} disabled={busy || !(value > 0) || tooMuch || !refOk}>
             {busy ? <Icon name="spinner" /> : <Icon name="check" />} Record payout
           </button>
         </div>
       )}
     >
-      <p className={styles.formHint} style={{ marginTop: 0, marginBottom: 16 }}>Send the money first, then record it here. Commission still on hold can&apos;t be paid yet.</p>
+      <p className={styles.formHint} style={{ marginTop: 0, marginBottom: 16 }}>
+        Send the money first, then record it here. Commission still on hold can&apos;t be paid yet.
+        {reserved > 0 && ` (${fmtUsdt(reserved)} is reserved by open withdrawal requests — process those in the Withdrawals tab.)`}
+      </p>
       <div className={styles.formGroup}>
         <label className={styles.formLabel} htmlFor="pay-amount">Amount paid (USDT)</label>
         <input id="pay-amount" type="number" min="0" step="any" className={styles.formInput} value={amount} onChange={(e) => setAmount(e.target.value)} />
-        {tooMuch && <p className={styles.formHint} style={{ color: 'var(--danger)' }}>That&apos;s more than what&apos;s owed.</p>}
+        {tooMuch && <p className={styles.formHint} style={{ color: 'var(--danger)' }}>That&apos;s more than what&apos;s available.</p>}
       </div>
       <div className={styles.formGroup}>
-        <label className={styles.formLabel} htmlFor="pay-reference">Bank reference (UTR) or transaction ID</label>
-        <input id="pay-reference" className={`${styles.formInput} ${styles.mono}`} maxLength={40} value={reference} onChange={(e) => setReference(e.target.value)} />
+        <label className={styles.formLabel} htmlFor="pay-reference">Bank reference (UTR) or transaction hash</label>
+        <input id="pay-reference" className={`${styles.formInput} ${styles.mono}`} maxLength={140} value={reference} onChange={(e) => setReference(e.target.value)} placeholder="UTR or TRC20/ERC20 Txid" />
       </div>
       <div className={styles.formGroup}>
         <label className={styles.formLabel} htmlFor="pay-note">Note (optional)</label>
@@ -423,11 +768,16 @@ function PayDrawer({ open, id, owed, onClose, onDone }) {
   );
 }
 
-const TABS = [{ id: 'users', label: 'Users' }, { id: 'commissions', label: 'Commissions' }, { id: 'payouts', label: 'Payouts' }];
+const TABS = [
+  { id: 'users', label: 'Users' },
+  { id: 'commissions', label: 'Commissions' },
+  { id: 'withdrawals', label: 'Withdrawals' },
+  { id: 'payouts', label: 'Payouts' },
+];
 const ADMIN_TABS = [...TABS, { id: 'history', label: 'History' }];
 
-// One agent's code, balance, users, commissions and payouts. Used by admins on the agent's page
-// and by the agent on their own page (id = "me"), who sees less and can't change anything.
+// One agent's code, balance, users, commissions, withdrawals and payouts. Used by admins on the
+// agent's page and by the agent on their own page (id = "me"), who sees less and can't edit settings.
 export default function AgentOverview({ id, isAdmin }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -436,6 +786,7 @@ export default function AgentOverview({ id, isAdmin }) {
   const tab = tabs.some((t) => t.id === searchParams.get('tab')) ? searchParams.get('tab') : 'users';
   const [version, setVersion] = useState(0);
   const [paying, setPaying] = useState(false);
+  const [withdrawing, setWithdrawing] = useState(false);
   const [editing, setEditing] = useState(false);
   const { data, error } = useFetch(`/api/admin/agents/${id}?v=${version}`);
   const [origin, setOrigin] = useState('');
@@ -444,10 +795,13 @@ export default function AgentOverview({ id, isAdmin }) {
   if (error && !data) return <LoadError message={error} />;
   if (!data) return <div className={styles.sectionCard}><SkeletonLines lines={6} /></div>;
 
-  const { agent, balance, stats, series, holdDays } = data;
+  const { agent, balance, stats, series, holdDays, withdrawMin = 10, withdrawMax = 0, rate = 0, rateTiers = [] } = data;
+  const available = balance.available ?? balance.owed;
+  const reserved = balance.reserved || 0;
   const active = agent.enabled && !agent.disabled;
   const link = `${origin}/login-account?ref=${agent.code}`;
   const refresh = () => setVersion((v) => v + 1);
+  const canWithdraw = available > 0 && (withdrawMin <= 0 || available >= withdrawMin);
 
   return (
     <>
@@ -465,18 +819,42 @@ export default function AgentOverview({ id, isAdmin }) {
             <Icon name={active ? 'check-circle' : 'ban'} /> {active ? 'Active' : 'Inactive'}
           </span>
           <b>{agent.commissionPercent}% commission</b>
-          {isAdmin && <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => setPaying(true)} disabled={!(balance.owed > 0)}><Icon name="wallet" /> Pay agent</button>}
+          {!isAdmin && (
+            <button
+              className={`${styles.btn} ${styles.btnPrimary}`}
+              onClick={() => setWithdrawing(true)}
+              disabled={!canWithdraw}
+              title={!canWithdraw && withdrawMin > 0 && available > 0 && available < withdrawMin ? `Minimum withdrawal is ${fmtUsdt(withdrawMin)}` : undefined}
+            >
+              <Icon name="wallet" /> Request withdrawal
+            </button>
+          )}
+          {isAdmin && <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => setPaying(true)} disabled={!(available > 0)}><Icon name="wallet" /> Pay agent</button>}
           {isAdmin && <button className={`${styles.btn} ${styles.btnSecondary}`} onClick={() => setEditing(true)}><Icon name="sliders-h" /> Edit settings</button>}
         </div>
       </section>
       {!active && (
         <div className={styles.warningBox} style={{ marginBottom: 16 }}>
-          <div className={styles.warningItem}><Icon name="exclamation-triangle" /> This code doesn&apos;t accept new users and no new commission is earned. Commission already earned stays.</div>
+          <div className={styles.warningItem}><Icon name="exclamation-triangle" /> This code doesn&apos;t accept new users and no new commission is earned. Commission already earned stays and can still be withdrawn.</div>
+        </div>
+      )}
+      {!isAdmin && available > 0 && withdrawMin > 0 && available < withdrawMin && (
+        <div className={styles.infoCard} style={{ marginBottom: 16 }}>
+          <Icon name="info-circle" style={{ color: 'var(--info)' }} />
+          <span>You need at least <b>{fmtUsdt(withdrawMin)}</b> available to request a withdrawal (currently {fmtUsdt(available)}).</span>
         </div>
       )}
 
       <div className={styles.statsGrid}>
-        <StatCard label="Owed now" value={compact(balance.owed)} exact={usdtExact(balance.owed)} unit="USDT" icon="wallet" iconClass="iconGreen" note="Ready to be paid" />
+        <StatCard
+          label="Available to withdraw"
+          value={compact(available)}
+          exact={usdtExact(available)}
+          unit="USDT"
+          icon="wallet"
+          iconClass="iconGreen"
+          note={reserved > 0 ? `${fmtUsdt(reserved)} reserved in open requests` : 'Ready to withdraw or pay'}
+        />
         <StatCard label="On hold" value={compact(balance.held)} exact={usdtExact(balance.held)} unit="USDT" icon="hourglass-half" iconClass="iconOrange" note={`Payable ${holdDays} day${holdDays === 1 ? '' : 's'} after each deposit`} />
         <StatCard label="Paid so far" value={compact(balance.paid)} exact={usdtExact(balance.paid)} unit="USDT" icon="check-circle" iconClass="iconBlue" note={`Earned ${compact(balance.earned)} USDT in total`} />
         <StatCard label="Users brought" value={compact(stats.users)} icon="users" iconClass="iconPurple" note={`${compact(stats.volume)} USDT in ${stats.deposits} deposit${stats.deposits === 1 ? '' : 's'}`} />
@@ -501,10 +879,24 @@ export default function AgentOverview({ id, isAdmin }) {
       <StatusTabs tabs={tabs} value={tab} onChange={(next) => router.replace(next === 'users' ? pathname : `${pathname}?tab=${next}`, { scroll: false })} />
       {tab === 'users' && <AgentUsers id={id} isAdmin={isAdmin} />}
       {tab === 'commissions' && <AgentCommissions id={id} isAdmin={isAdmin} onChanged={refresh} />}
+      {tab === 'withdrawals' && <AgentWithdrawals id={id} version={version} isAdmin={isAdmin} onChanged={refresh} />}
       {tab === 'payouts' && <AgentPayouts id={id} version={version} isAdmin={isAdmin} onChanged={refresh} />}
       {tab === 'history' && <AgentHistory id={id} version={version} />}
       {isAdmin && <AgentSettingsDrawer open={editing} id={id} agent={agent} maxCommission={data.maxCommission} onClose={() => setEditing(false)} onDone={refresh} />}
-      {isAdmin && <PayDrawer open={paying} id={id} owed={balance.owed} onClose={() => setPaying(false)} onDone={refresh} />}
+      {isAdmin && <PayDrawer open={paying} id={id} available={available} reserved={reserved} onClose={() => setPaying(false)} onDone={refresh} />}
+      {!isAdmin && (
+        <WithdrawDrawer
+          open={withdrawing}
+          agent={agent}
+          available={available}
+          withdrawMin={withdrawMin}
+          withdrawMax={withdrawMax}
+          rate={rate}
+          rateTiers={rateTiers}
+          onClose={() => setWithdrawing(false)}
+          onDone={refresh}
+        />
+      )}
     </>
   );
 }

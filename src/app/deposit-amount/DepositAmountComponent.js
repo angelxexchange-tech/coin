@@ -2,6 +2,7 @@
 export const dynamic = "force-dynamic";
 import React, { useEffect, useState } from "react";
 import { getJson, postJson } from "@/lib/apiMessages";
+import { validateTxid } from "@/lib/transactionChannel";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { handleBack } from "../lib/navigation";
@@ -168,10 +169,16 @@ export default function DepositAmount() {
       return;
     }
 
+    const txCheck = validateTxid(txid, network);
+    if (!txCheck.ok) {
+      setMessage({ type: "error", text: txCheck.error });
+      return;
+    }
+
     setSubmitting(true);
     const result = await postJson(
       "/api/admin/deposit",
-      { amount: value, network, depositId, createTime, txid, address: depositAddresses[network] },
+      { amount: value, network, depositId, createTime, txid: txCheck.txid, address: depositAddresses[network] },
       { token: localStorage.getItem("token"), fallback: "Could not submit the deposit" }
     );
 
@@ -667,7 +674,7 @@ export default function DepositAmount() {
           background-color: #ffffff !important;
           border: 1px solid #e2e8f0 !important;
           border-radius: 9999px !important;
-          padding: 6px 14px !important;
+          padding: 4px 14px !important;
           text-decoration: none !important;
           box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
           cursor: pointer !important;
@@ -845,13 +852,19 @@ export default function DepositAmount() {
               )}
             </button>
           </div>
-          <p className="dep-v2-txid-help">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00a863" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+          <p className="dep-v2-txid-help" style={txid.trim() && !validateTxid(txid, network).ok ? { color: "#dc2626" } : undefined}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={txid.trim() && !validateTxid(txid, network).ok ? "#dc2626" : "#00a863"} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
               <circle cx="12" cy="12" r="10" />
               <line x1="12" y1="16" x2="12" y2="12" />
               <line x1="12" y1="8" x2="12.01" y2="8" />
             </svg>
-            <span>64 characters, from your wallet&apos;s transfer details</span>
+            <span>
+              {txid.trim() && !validateTxid(txid, network).ok
+                ? validateTxid(txid, network).error
+                : network === "ERC20"
+                  ? "66 characters starting with 0x, from your wallet's transfer details"
+                  : "64 hex characters (without 0x), from your wallet's transfer details"}
+            </span>
           </p>
         </section>
 
@@ -960,7 +973,7 @@ export default function DepositAmount() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M12 2L4 5.5V11.5C4 16.5 7.5 21 12 22C16.5 21 20 16.5 20 11.5V5.5L12 2Z" fill="#ffffff" />
                 <path d="M8.5 12L11 14.5L15.5 9.5" stroke="#00874e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              </svg>  
               <span>{submitting ? "Submitting..." : "I have paid, submit for verification"}</span>
             </span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
@@ -983,7 +996,7 @@ export default function DepositAmount() {
                 Fast Processing
               </span>
               <span className="trust-pill-subtext">
-                (Usually 1-10 min)
+                (Usually 40 -60 min)
               </span>
             </div>
           </div>
@@ -1019,7 +1032,7 @@ export default function DepositAmount() {
           </div>
         </div>
 
-        {/* 2. "NEED HELP? CONTACT SUPPORT" PILL BUTTON */}
+        {/* 2. "Need Assistance ? We're Here to Help" PILL BUTTON */}
         <div style={{ display: 'flex', justifyContent: 'center', margin: '10px' }}>
           <a
             href={supportUrl}
@@ -1033,8 +1046,8 @@ export default function DepositAmount() {
               <path d="M8 21h3" />
               <circle cx="12" cy="21" r="1" fill="#00c076" stroke="none" />
             </svg>
-            <span style={{ fontSize: '12px', fontWeight: 600, color: '#0f172a' }}>
-              Need Help? Contact Support
+            <span style={{ fontSize: '10.5px', fontWeight: 600, color: '#0f172a' }}>
+              Need Assistance ? We're Here to Help
             </span>
             <ChevronRight size={16} strokeWidth={2.8} style={{ color: '#94a3b8', marginLeft: '1px', flexShrink: 0 }} />
           </a>

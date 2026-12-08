@@ -5,6 +5,7 @@ import User from './models/User';
 import Transaction from './models/Transaction';
 import AgentCommission from './models/AgentCommission';
 import AgentPayout from './models/AgentPayout';
+import AgentWithdrawal from './models/AgentWithdrawal';
 import { getSettings } from './settings';
 
 // Agents are moderators with agent mode on. Users who register with an agent's code are listed
@@ -61,12 +62,15 @@ export async function recordAgentCommission(tx) {
   }
 }
 
-// { [agentId]: { earned, held, paid, reversed, owed } } in USDT. owed can go below zero when a
-// commission that was already paid gets reversed; the next payouts make up for it.
+// { [agentId]: { earned, held, paid, reversed, reserved, owed, available } } in USDT.
+// owed can go below zero when an already-paid commission gets reversed; the next payouts make up
+// for it. reserved is the sum of PENDING / PROCESSING agent withdrawal requests, so available is
+// what can currently be withdrawn or paid directly.
 export async function agentBalances(agentIds) {
+  if (!agentIds.length) return {};
   const ids = agentIds.map((id) => new mongoose.Types.ObjectId(id));
   const now = new Date();
-  const [commissions, payouts] = await Promise.all([
+  const [commissions, payouts, withdrawals] = await Promise.all([
     AgentCommission.aggregate([
       { $match: { agentId: { $in: ids } } },
       {
@@ -82,13 +86,24 @@ export async function agentBalances(agentIds) {
       { $match: { agentId: { $in: ids }, status: { $ne: 'VOIDED' } } },
       { $group: { _id: '$agentId', paid: { $sum: '$amount' } } },
     ]),
+    AgentWithdrawal.aggregate([
+      { $match: { agentId: { $in: ids }, status: { $in: ['PENDING', 'PROCESSING'] } } },
+      { $group: { _id: '$agentId', reserved: { $sum: '$amount' } } },
+    ]),
   ]);
   return Object.fromEntries(ids.map((id) => {
     const c = commissions.find((x) => String(x._id) === String(id)) || { earned: 0, reversed: 0, held: 0 };
     const paid = payouts.find((x) => String(x._id) === String(id))?.paid || 0;
+    const reserved = withdrawals.find((x) => String(x._id) === String(id))?.reserved || 0;
+    const owed = round(c.earned - c.held - paid);
     return [String(id), {
-      earned: round(c.earned), reversed: round(c.reversed), held: round(c.held), paid: round(paid),
-      owed: round(c.earned - c.held - paid),
+      earned: round(c.earned),
+      reversed: round(c.reversed),
+      held: round(c.held),
+      paid: round(paid),
+      reserved: round(reserved),
+      owed,
+      available: round(owed - reserved),
     }];
   }));
 }

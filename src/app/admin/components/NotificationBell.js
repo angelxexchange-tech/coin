@@ -49,8 +49,8 @@ const QUEUE_NOUN = { DEPOSIT: 'Deposit', SELL: 'Sell', WITHDRAW: 'Withdrawal' };
 export default function NotificationBell({ summary, prefs, onPrefsChange, healthy }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
-  const counts = summary?.counts || { deposits: 0, withdrawals: 0, processing: 0 };
-  const pending = counts.deposits + counts.withdrawals;
+  const counts = summary?.counts || { deposits: 0, withdrawals: 0, processing: 0, agentWithdrawals: 0 };
+  const pending = counts.deposits + counts.withdrawals + (counts.agentWithdrawals || 0);
 
   useEffect(() => {
     if (!open) return;
@@ -101,6 +101,14 @@ export default function NotificationBell({ summary, prefs, onPrefsChange, health
             <Link href="/admin/sells" onClick={() => setOpen(false)}><b>{counts.sells}</b><span>Sells</span></Link>
             <Link href="/admin/withdrawals" onClick={() => setOpen(false)}><b>{counts.withdrawals}</b><span>Withdrawals</span></Link>
           </div>
+          {(counts.agentWithdrawals || 0) > 0 && (
+            <Link href="/admin/agents/withdrawals" className={styles.bellItem} onClick={() => setOpen(false)} style={{ borderBottom: '1px solid var(--border)' }}>
+              <span className={styles.bellItemIcon} style={{ color: '#38bdf8' }}><Icon name="wallet" /></span>
+              <span className={styles.bellItemTitle}>
+                {counts.agentWithdrawals} pending agent withdrawal{counts.agentWithdrawals === 1 ? '' : 's'}
+              </span>
+            </Link>
+          )}
 
           <div className={styles.bellList}>
             {!summary?.latest?.length ? (

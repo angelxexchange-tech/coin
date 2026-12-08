@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import dbConnect from '@/lib/db';
 import Admin from '@/lib/models/Admin';
 import AgentPayout from '@/lib/models/AgentPayout';
+import AgentWithdrawal from '@/lib/models/AgentWithdrawal';
 import { actorRef } from '@/lib/models/Actor';
 import { verifyAdminCookie } from '@/lib/adminAuth';
 import { logAudit } from '@/lib/audit';
@@ -40,6 +41,17 @@ export async function POST(req, { params }) {
     if (!voided) return NextResponse.json({ error: 'This payout was already voided' }, { status: 409 });
 
     const agent = await Admin.findOneAndUpdate({ _id: payout.agentId }, { $inc: { 'agent.paidTotal': -payout.amount } }).select('email').lean();
+    if (payout.withdrawalId) {
+      const by = actorRef(admin);
+      await AgentWithdrawal.updateOne(
+        { _id: payout.withdrawalId, status: 'PAID' },
+        {
+          $set: { status: 'VOIDED', rejectionReason: reason, processedBy: by, processedAt: new Date() },
+          $unset: { payoutRef: 1 },
+          $push: { history: { status: 'VOIDED', at: new Date(), by, note: `Payout voided: ${reason}` } },
+        }
+      );
+    }
     await logAudit(req, admin, {
       action: 'AGENT_PAYOUT_VOIDED', targetType: 'admin', targetId: payout.agentId,
       summary: `Voided ${payout.amount} USDT payout to ${agent?.email || 'agent'} · ref ${payout.reference}: ${reason}`,

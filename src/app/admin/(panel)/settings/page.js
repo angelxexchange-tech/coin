@@ -492,6 +492,14 @@ export default function AdminSettingsPage() {
                       <NumberInput id="agentHoldDays" min="0" max="365" value={form.agentHoldDays} onChange={(v) => set('agentHoldDays', v)} />
                     </Field>
                   </div>
+                  <div className={styles.twoCol}>
+                    <Field label="Minimum agent withdrawal (USDT)" id="agentWithdrawMin" hint="Smallest amount an agent can request in one withdrawal (0 for no minimum).">
+                      <NumberInput id="agentWithdrawMin" step="0.01" min="0" value={form.agentWithdrawMin} onChange={(v) => set('agentWithdrawMin', v)} />
+                    </Field>
+                    <Field label="Maximum agent withdrawal (USDT)" id="agentWithdrawMax" hint="Largest amount per agent withdrawal request (0 for no maximum).">
+                      <NumberInput id="agentWithdrawMax" step="0.01" min="0" value={form.agentWithdrawMax} onChange={(v) => set('agentWithdrawMax', v)} />
+                    </Field>
+                  </div>
                   <div style={{ marginTop: 24, padding: 16, background: '#0b1329', borderRadius: 12, border: '1px solid #1e293b' }}>
                     <div style={{ fontWeight: 600, color: '#f1f5f9', marginBottom: 6 }}>Manage Individual Agents</div>
                     <p style={{ color: '#94a3b8', fontSize: 13, margin: '0 0 12px 0' }}>Create and manage affiliate agent accounts, configure individual commission rates, and track payouts.</p>

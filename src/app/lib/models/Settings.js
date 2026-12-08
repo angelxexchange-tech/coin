@@ -49,10 +49,12 @@ const SettingsSchema = new mongoose.Schema({
   referralLevel4: { type: Number, default: 0.01 },
   referralLevel5: { type: Number, default: 0.01 },
   moderatorAmountLimit: { type: Number, default: 500 },
-  // Agents: the highest commission an agent can be given, and how long commission stays on
-  // hold before it can be paid (time to spot money being cycled through deposits)
+  // Agents: the highest commission an agent can be given, how long commission stays on
+  // hold before it can be paid, and agent self-service withdrawal limits (USDT)
   agentMaxCommission: { type: Number, default: 10 },
   agentHoldDays: { type: Number, default: 7 },
+  agentWithdrawMin: { type: Number, default: 10 },
+  agentWithdrawMax: { type: Number, default: 0 },
   // Exchange rates shown in the UI (admin configurable)
   wazirxAvg: { type: Number, default: 90.69 },
   wazirxMin: { type: Number, default: 90.69 },

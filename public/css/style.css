@@ -2694,6 +2694,25 @@ button.closeAppLink {
     padding-bottom: 30px;
 }
 
+.home-quick-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    padding-left: 2px;
+}
+
+.home-quick-title-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
 .home-quick-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2716,6 +2735,24 @@ button.closeAppLink {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
     user-select: none;
     -webkit-tap-highlight-color: transparent;
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    cursor: pointer;
+    position: relative;
+    padding-right: 18px;
+}
+
+.quick-action-card::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 5px;
+    height: 5px;
+    border-top: 2px solid #111827;
+    border-right: 2px solid #111827;
+    transform: translateY(-50%) rotate(45deg);
 }
 
 .quick-action-card:hover {
@@ -2727,6 +2764,11 @@ button.closeAppLink {
 .quick-action-card:active {
     transform: scale(0.97);
     background: #f8fafc;
+}
+
+.quick-action-card:focus-visible {
+    outline: 2px solid #00a863;
+    outline-offset: 2px;
 }
 
 .quick-action-icon {
@@ -4056,7 +4098,7 @@ button.closeAppLink {
 }
 
 .withdraw-container .label-bold {
-    font-size: 17px;
+    font-size: 14px;
     font-weight: 700;
     margin: 0;
     color: #111;
@@ -4182,7 +4224,7 @@ button.closeAppLink {
 }
 
 .withdraw-container .wallet-address {
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
     word-break: break-all;
     line-height: 1.4;
@@ -6280,16 +6322,16 @@ h1.jsx-d9a2491c6fdf1711 {}
 }
 
 .home-v2-gift-art img {
-    width: 56px;
-    height: 56px;
+    width: 70px;
+    height: 70px   ;
     object-fit: cover;
     border-radius: 10px;
     mix-blend-mode: multiply;
 }
 
 .home-v2-exchange-art img {
-    width: 56px;
-    height: 56px;
+    width: 70px;
+    height: 70px;
     object-fit: contain;
 }
 
@@ -6324,8 +6366,8 @@ h1.jsx-d9a2491c6fdf1711 {}
     background: linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%);
     color: #ffffff;
     border-radius: 999px;
-    padding: 1px 7px;
-    font-size: 8px;
+    padding: 2px 7px;
+    font-size: 8.5px;
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;

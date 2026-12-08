@@ -4,6 +4,7 @@ import dbConnect from '@/lib/db';
 import Admin from '@/lib/models/Admin';
 import User from '@/lib/models/User';
 import AgentCommission from '@/lib/models/AgentCommission';
+import AgentWithdrawal from '@/lib/models/AgentWithdrawal';
 import { verifyAdminCookie } from '@/lib/adminAuth';
 import { logAudit } from '@/lib/audit';
 import { agentBalances, newAgentCode } from '@/lib/agents';
@@ -24,7 +25,7 @@ export async function GET(req) {
     const agents = await Admin.find({ role: { $in: ['agent', 'moderator'] }, 'agent.code': { $type: 'string' } }).select('email disabled agent').sort({ email: 1 }).lean();
     const ids = agents.map((a) => a._id);
 
-    const [users, commissions, balances, settings] = await Promise.all([
+    const [users, commissions, balances, pendingWithdrawals, settings] = await Promise.all([
       User.aggregate([
         { $match: { agentId: { $in: ids }, ...(range && { createdAt: range }) } },
         { $group: { _id: '$agentId', count: { $sum: 1 } } },
@@ -34,6 +35,10 @@ export async function GET(req) {
         { $group: { _id: '$agentId', volume: { $sum: '$depositAmount' }, earned: { $sum: '$amount' }, deposits: { $sum: 1 } } },
       ]),
       agentBalances(ids),
+      AgentWithdrawal.aggregate([
+        { $match: { agentId: { $in: ids }, status: { $in: ['PENDING', 'PROCESSING'] } } },
+        { $group: { _id: '$agentId', count: { $sum: 1 } } },
+      ]),
       getSettings(),
     ]);
 
@@ -49,6 +54,7 @@ export async function GET(req) {
         deposits: c?.deposits || 0,
         volume: c?.volume || 0,
         earned: c?.earned || 0,
+        pendingWithdrawals: pendingWithdrawals.find((x) => String(x._id) === String(a._id))?.count || 0,
         balance: balances[String(a._id)],
       };
     });
@@ -65,6 +71,8 @@ export async function GET(req) {
         { label: 'Deposit volume (USDT)', value: (r) => r.volume },
         { label: 'Commission earned (USDT)', value: (r) => r.earned },
         { label: 'Owed now (USDT)', value: (r) => r.balance.owed },
+        { label: 'Available to withdraw (USDT)', value: (r) => r.balance.available },
+        { label: 'Pending withdrawal (USDT)', value: (r) => r.balance.reserved },
         { label: 'On hold (USDT)', value: (r) => r.balance.held },
         { label: 'Paid (USDT)', value: (r) => r.balance.paid },
       ], rows));
@@ -73,9 +81,12 @@ export async function GET(req) {
     const sum = (key) => rows.reduce((total, r) => total + (r.balance?.[key] || 0), 0);
     return NextResponse.json({
       rows,
-      totals: { owed: sum('owed'), held: sum('held'), paid: sum('paid') },
+      totals: { owed: sum('owed'), available: sum('available'), reserved: sum('reserved'), held: sum('held'), paid: sum('paid') },
+      pendingWithdrawals: rows.reduce((total, r) => total + (r.pendingWithdrawals || 0), 0),
       holdDays: settings.agentHoldDays,
       maxCommission: settings.agentMaxCommission,
+      withdrawMin: settings.agentWithdrawMin,
+      withdrawMax: settings.agentWithdrawMax,
     });
   } catch (err) {
     console.error('Error loading agents:', err);

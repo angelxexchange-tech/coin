@@ -2315,12 +2315,14 @@ select.formInput {
   display: none;
 }
 
-.timelineItem[data-status="SUCCESS"]::before {
+.timelineItem[data-status="SUCCESS"]::before,
+.timelineItem[data-status="PAID"]::before {
   background: var(--success);
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
 }
 
-.timelineItem[data-status="FAILED"]::before {
+.timelineItem[data-status="FAILED"]::before,
+.timelineItem[data-status="VOIDED"]::before {
   background: var(--danger);
   box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2);
 }
@@ -2330,7 +2332,8 @@ select.formInput {
   box-shadow: 0 0 0 3px rgba(49, 169, 246, 0.2);
 }
 
-.timelineItem[data-status="PENDING"]::before {
+.timelineItem[data-status="PENDING"]::before,
+.timelineItem[data-status="CANCELLED"]::before {
   background: var(--warning);
   box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
 }

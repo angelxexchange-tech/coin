@@ -4,14 +4,17 @@ import React, { useState, useEffect, useCallback, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { WithdrawSkeleton } from "../components/Skeletons";
+import TrustSupportBanner from "../components/TrustSupportBanner";
+import useSettings from "../components/useSettings";
 import { handleBack } from "../lib/navigation";
 import { getJson, postJson } from "@/lib/apiMessages";
+import { ChevronDown, CircleHelp, Copy, Info } from "lucide-react";
 
 const WITHDRAW_PAGE_CSS = `
   @import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
 
   .withdraw-container {
-    background-color: #f0fbf5;
+    background-color: #ffffff;
     min-height: 100vh;
     color: #111;
     font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
@@ -125,7 +128,7 @@ const WITHDRAW_PAGE_CSS = `
   }
 
   .withdraw-container .label-bold {
-    font-size: 17px;
+    font-size: 14px;
     font-weight: 700;
     margin: 0;
     color: #111;
@@ -236,7 +239,38 @@ const WITHDRAW_PAGE_CSS = `
   }
 
   .withdraw-container .wallet-display-section {
-    margin-bottom: 28px;
+    margin-bottom: 24px;
+  }
+
+  .withdraw-container .wallet-section-heading,
+  .withdraw-container .withdraw-amount-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 8px;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .withdraw-container .wallet-section-heading svg,
+  .withdraw-container .withdraw-amount-heading svg {
+    color: #00a863;
+    flex-shrink: 0;
+  }
+
+  .withdraw-container .wallet-address-box,
+  .withdraw-container .withdraw-amount-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    gap: 12px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 18px;
+    background: #f9fafb;
+    padding: 4px 10px;
+    box-sizing: border-box;
   }
 
   .withdraw-container .address-rw {
@@ -251,23 +285,68 @@ const WITHDRAW_PAGE_CSS = `
   }
 
   .withdraw-container .wallet-address {
-    font-size: 14px;
-    font-weight: 600;
-    word-break: break-all;
-    line-height: 1.4;
-    color: #111;
+    font-size: 12px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+    color: #172033;
     font-family: "Mona Sans", sans-serif;
   }
 
   .withdraw-container .addr-link {
     display: flex;
     align-items: center;
+    justify-content: center;
+    color: #00a863;
+    flex-shrink: 0;
   }
 
   .withdraw-container .addr-link img {
     width: 22px;
     height: auto;
     display: block;
+  }
+
+  .withdraw-container .wallet-address-box .addr-link svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .withdraw-container .wallet-address-box .left {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .withdraw-container .withdraw-amount-box {
+    min-height: 48px;
+  }
+
+  .withdraw-container .withdraw-amount-box .amount-input {
+    min-width: 0;
+    padding: 8px 0 !important;
+    font-size: 16px !important;
+  }
+
+  .withdraw-container .withdraw-amount-box .amount-input::placeholder {
+    color: #9ca3af !important;
+    font-size: 16px !important;
+  }
+
+  .withdraw-container .withdraw-amount-box .usdt-suffix {
+    gap: 8px;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .withdraw-container .withdraw-amount-box .usdt-suffix img {
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border-radius: 50%;
+  }
+
+  .withdraw-container .withdraw-amount-box .usdt-suffix svg {
+    color: #145b43;
   }
 
   .withdraw-container .add-wallet > a {
@@ -301,6 +380,14 @@ const WITHDRAW_PAGE_CSS = `
     align-items: center;
     border-bottom: 1px solid #e5eee9;
     padding-bottom: 10px;
+  }
+
+  .withdraw-container .input-group.withdraw-amount-box {
+    border: 1.5px solid #e5e7eb;
+    border-radius: 18px;
+    background: #f9fafb;
+    padding: 4px 10px;
+    box-shadow: none;
   }
 
   .withdraw-container .amount-input {
@@ -341,19 +428,47 @@ const WITHDRAW_PAGE_CSS = `
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 10px;
-    font-size: 13px;
+    gap: 6px;
+    min-height: 44px;
+    padding: 4px 10px;
+    border-radius: 18px;
+    background: #e6f8f1;
+    font-size: 14px;
     font-family: "Mona Sans", sans-serif;
+    box-sizing: border-box;
   }
 
   .withdraw-container .available-text {
-    color: #3573e6;
-    font-weight: normal;
+    color: #172033;
+    font-weight: 500;
     display: flex;
     align-items: center;
-    font-size: 14px;
+    font-size: 13px;
     font-family: "Mona Sans", sans-serif;
     cursor: pointer;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .withdraw-container .available-text .available-info-icon {
+    color: #ffffff;
+    background: #2874df;
+    border-radius: 50%;
+    padding: 2px;
+    box-sizing: content-box;
+  }
+
+  .withdraw-container .available-text strong {
+    color: #00874e;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .withdraw-container .available-text .available-help-icon {
+    color: #ffffff;
+    background: #18b982;
+    border-radius: 50%;
+    margin-left: -2px;
   }
 
   .withdraw-container .mini-icon {
@@ -363,9 +478,25 @@ const WITHDRAW_PAGE_CSS = `
   }
 
   .withdraw-container .fee-text {
-    color: #8a8a8a;
+    color: #172033;
     font-size: 13px;
     font-family: "Mona Sans", sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .withdraw-container .fee-text svg {
+    color: #74808a;
+    flex-shrink: 0;
+  }
+
+  .withdraw-container .input-footer-divider {
+    width: 2px;
+    height: 25px;
+    background: #22b982;
+    flex-shrink: 0;
   }
 
   .withdraw-container .confirm-btn {
@@ -417,6 +548,8 @@ const WITHDRAW_PAGE_CSS = `
 function WithdrawContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const settings = useSettings();
+  const supportUrl = settings?.supportUrl;
   const currencyParam = searchParams?.get("currency");
   const [currency, setCurrency] = useState(currencyParam === "PAYX" ? "PAYX" : "USDT");
   const [wallets, setWallets] = useState([]);
@@ -623,18 +756,26 @@ function WithdrawContent() {
               </div>
             </div>
             <div className="wallet-display-section">
-              <label className="field-label">Wallet address</label>
+              <div className="wallet-section-heading">
+                <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M7 11V7.5A3.5 3.5 0 0 1 10.5 4H23a3 3 0 0 1 3 3v4" stroke="#00874e" strokeWidth="2.8" strokeLinecap="round" />
+                  <path d="M4 11.5A3.5 3.5 0 0 1 7.5 8H25a3 3 0 0 1 3 3v13a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-12.5Z" fill="#18c98b" />
+                  <path d="M21 16h6a3 3 0 0 1 0 6h-6a3 3 0 0 1 0-6Z" fill="#00874e" />
+                  <circle cx="23" cy="19" r="1" fill="#ffffff" />
+                </svg>
+                <span>Wallet Address</span>
+              </div>
               <div
-                className="d-flex address-rw"
+                className="d-flex address-rw wallet-address-box"
                 onClick={() => router.push(`/wallet?currency=${currency}`)}
-                style={{ cursor: "pointer" }}
+                style={{ cursor: "pointer"  }}
               >
                 <div className="left">
                   <div className="wallet-address">{selectedWallet.address}</div>
                 </div>
                 <div className="right">
                   <Link href={`/wallet?currency=${currency}`} className="addr-link">
-                    <img src="/images/address-icon.png" alt="icon" />
+                    <Copy size={28} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -650,14 +791,25 @@ function WithdrawContent() {
         )}
 
         <div className="amount-input-section">
-          <label className="field-label">Withdraw amount</label>
-          <div className="input-group">
+          <div className="withdraw-amount-heading">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <ellipse cx="13" cy="7" rx="11" ry="4" fill="#18c98b" />
+              <path d="M2 7v5c0 2.2 4.9 4 11 4 2.6 0 5-.4 7-1v-5c0 2.2-4.9 4-11 4S2 12.2 2 10V7Z" fill="#00a863" />
+              <path d="M2 15v5c0 2.2 4.9 4 11 4 1.7 0 3.3-.2 4.7-.5a8 8 0 0 1-.7-3.3c0-1.6.5-3.1 1.3-4.3-1.8.7-4.2 1.1-7.3 1.1-6.1 0-11-1.8-11-4Z" fill="#00874e" />
+              <path d="M2 23v3c0 2.2 4.9 4 11 4 2.1 0 4.1-.3 5.7-.8a8 8 0 0 1-2.5-4.9c-1 .5-2.2.7-3.2.7-6.1 0-11-1.8-11-4Z" fill="#00a863" />
+              <circle cx="24" cy="22" r="7" fill="#18c98b" />
+              <circle cx="24" cy="22" r="2" fill="#ffffff" />
+            </svg>
+            <span>Withdraw Amount</span>
+          </div>
+          <div className="input-group withdraw-amount-box">
             <input
               type="text"
               placeholder="Please enter the amount"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               className="amount-input"
+              aria-label="Withdraw amount"
             />
             <div className="usdt-suffix sss">
               <img
@@ -665,6 +817,7 @@ function WithdrawContent() {
                 alt={currency}
               />{" "}
               {currency}
+              <ChevronDown size={20} strokeWidth={2.5} aria-hidden="true" />
             </div>
           </div>
           <div className="input-footer">
@@ -673,10 +826,23 @@ function WithdrawContent() {
               onClick={() => balance > 0 && setAmount(String(balance))}
               style={{ cursor: "pointer" }}
             >
-              Available: {balance.toFixed(2)}{" "}
-              <img src="/images/uic.png" alt="usdt" className="mini-icon" />
+              <Info className="available-info-icon" size={16} aria-hidden="true" />
+              <span>Available:</span>
+              <strong>{balance.toFixed(2)}</strong>
+              <CircleHelp className="available-help-icon" size={18} fill="#18b982" aria-hidden="true" />
             </span>
-            <span className="fee-text">Refund Fee: 1 USDT</span>
+            <span className="input-footer-divider" aria-hidden="true" />
+            <span className="fee-text">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <ellipse cx="12" cy="8" rx="9" ry="3.5" fill="#8b9298" />
+                <path d="M3 8v4c0 2 4 3.5 9 3.5 2.1 0 4-.3 5.6-.8a7 7 0 0 1 2.3-3.2V8c0 2-4 3.5-9 3.5S3 10 3 8Z" fill="#7b838a" />
+                <path d="M3 15v4c0 2 4 3.5 9 3.5 1.4 0 2.7-.1 3.8-.4.1-1.1.5-2.1 1-3-.8.2-2.4.4-4.8.4-5 0-9-1.5-9-3.5V15Z" fill="#686f75" />
+                <path d="M3 22v2c0 2 4 3.5 9 3.5 1.5 0 3-.2 4.2-.5a7 7 0 0 1-1.4-2.6c-.9.2-1.8.3-2.8.3-5 0-9-1.5-9-3.5Z" fill="#7b838a" />
+                <circle cx="23" cy="22" r="7" fill="#7b838a" />
+                <circle cx="23" cy="22" r="2" fill="#ffffff" />
+              </svg>
+              Refund Fee: 1 USDT
+            </span>
           </div>
         </div>
 
@@ -702,6 +868,7 @@ function WithdrawContent() {
             </svg>
           </span>
         </button>
+        <TrustSupportBanner supportUrl={supportUrl} />
       </div>
     </div>
   );
