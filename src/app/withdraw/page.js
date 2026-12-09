@@ -185,22 +185,27 @@ const WITHDRAW_PAGE_CSS = `
   }
 
   .withdraw-container .badge.active {
-    background-color: #fdd8301c;
-    border: 1px solid #fdd830;
+    background-color: #ffffff;
+    border: 1px solid #00a863;
   }
 
-  .withdraw-container .badge img.y-icon {
+  .withdraw-container .badge .y-icon-badge {
     display: none;
     position: absolute;
     right: 0;
-    bottom: -2px;
-    margin: 0;
-    width: 14px;
-    height: 14px;
+    bottom: 0;
+    width: 18px;
+    height: 16px;
+    background: linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%);
+    border-top-left-radius: 9px;
+    border-bottom-right-radius: 3px;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
   }
 
-  .withdraw-container .badge.active img.y-icon {
-    display: block;
+  .withdraw-container .badge.active .y-icon-badge {
+    display: flex;
   }
 
   .withdraw-container .network-info {
@@ -509,7 +514,6 @@ const WITHDRAW_PAGE_CSS = `
     color: #ffffff;
     font-size: 14px;
     font-weight: 600;
-    margin-top: 35px;
     cursor: pointer;
     font-family: "Mona Sans", sans-serif;
     transition: all 0.2s ease;
@@ -734,14 +738,22 @@ function WithdrawContent() {
               className={`badge badge-PAYX tb ${currency === "PAYX" ? "active" : ""}`}
             >
               <img src="/images/payx.jpg" alt="payx" /> PAYX
-              <img src="/images/y-tick.png" className="y-icon" alt="" />
+              <span className="y-icon-badge" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
             </div>
             <div
               onClick={() => handleCurrencyChange("USDT")}
               className={`badge badge-USDT tb ${currency === "USDT" ? "active" : ""}`}
             >
               <img src="/images/uic.png" alt="usdt" /> USDT
-              <img src="/images/y-tick.png" className="y-icon" alt="" />
+              <span className="y-icon-badge" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
             </div>
           </div>
         </div>

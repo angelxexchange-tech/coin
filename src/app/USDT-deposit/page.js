@@ -720,7 +720,7 @@ export default function USDTDeposit() {
                 </div>
                 <div style={{ width: '1px', height: '42px', backgroundColor: '#e2e8f0', margin: '0 16px', flexShrink: 0 }} />
                 <div style={{ flex: 1 }}>
-                  <h3 style={{ fontSize: '14px', fontWeight: 600, color: '#0f172a', margin: '0 0 3px 0', letterSpacing: '-0.1px' }}>
+                  <h3 style={{ fontSize: '14px', fontWeight: 600, color: '#00a863', margin: '0 0 3px 0', letterSpacing: '-0.1px' }}>
                     Your Funds, Our Priority
                   </h3>
                   <p style={{ fontSize: '12px', lineHeight: 1.45, color: '#64748b', margin: 0, fontWeight: 400 }}>
@@ -741,7 +741,7 @@ export default function USDTDeposit() {
                       Fast Processing
                     </span>
                     <span className="trust-pill-subtext">
-                      (Usually 01-10 min)
+                      (Usually 1-10min)
                     </span>
                   </div>
                 </div>

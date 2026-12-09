@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
+import { CreditCard } from 'lucide-react';
 import { BindBankCardSkeleton } from '../components/Skeletons';
 import { handleBack } from '../lib/navigation';
 import { postJson } from '@/lib/apiMessages';
@@ -60,6 +61,10 @@ const BIND_BANK_CARD_PAGE_CSS = `
     font-size: 16px !important;
     font-weight: 600 !important;
     letter-spacing: 0.3px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
   }
 
   .bind-bank-card .bind-card-warning {
@@ -223,7 +228,7 @@ export default function AddBankCard() {
                   onClick={handleSubmit}
                   disabled={loading}
                 >
-                  {loading ? 'Submitting...' : 'Commit'}
+                  {loading ? 'Submitting...' : <><CreditCard size={18} strokeWidth={2.2} aria-hidden="true" /> Commit</>}
                 </button>
 
                 {message && (

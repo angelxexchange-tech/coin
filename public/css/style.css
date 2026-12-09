@@ -2790,7 +2790,7 @@ button.closeAppLink {
 .quick-action-label {
     font-family: "Mona Sans", sans-serif;
     font-size: 11px;
-    font-weight: 500;
+    font-weight: 650;
     color: #1e293b;
     text-align: center;
     line-height: 1.15;
@@ -3053,7 +3053,7 @@ button.closeAppLink {
 .pending-value {
     font-family: 'Mona Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15px;
-    font-weight: 800;
+    font-weight: 700;
     color: #0f172a;
     letter-spacing: -0.2px;
     white-space: nowrap;
@@ -4265,9 +4265,7 @@ button.closeAppLink {
     margin-right: 6px;
 }
 
-.withdraw-container .amount-input-section {
-    margin-bottom: 15px;
-}
+
 
 .withdraw-container .input-group {
     display: flex;
@@ -4350,7 +4348,6 @@ button.closeAppLink {
     color: #c1c1c1;
     font-size: 16px;
     font-weight: 700;
-    margin-top: 35px;
     cursor: not-allowed;
     font-family: "Mona Sans", sans-serif;
     transition: all 0.2s ease;
@@ -6323,7 +6320,7 @@ h1.jsx-d9a2491c6fdf1711 {}
 
 .home-v2-gift-art img {
     width: 70px;
-    height: 70px   ;
+    height: 59px   ;
     object-fit: cover;
     border-radius: 10px;
     mix-blend-mode: multiply;
@@ -6331,7 +6328,7 @@ h1.jsx-d9a2491c6fdf1711 {}
 
 .home-v2-exchange-art img {
     width: 70px;
-    height: 70px;
+    height: 59px;
     object-fit: contain;
 }
 

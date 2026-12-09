@@ -235,11 +235,12 @@ export default function HomePage() {
                   <Link href="/withdraw">
                     <div className="rights">
                       <button className="btn" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                        <span>Withdraw</span>
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                          <line x1="5" y1="12" x2="19" y2="12" />
-                          <polyline points="12 5 19 12 12 19" />
+                          <path d="M12 3v12" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <path d="M4 20h16" />
                         </svg>
+                        <span>Withdraw</span>
                       </button>
                     </div>
                   </Link>

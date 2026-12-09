@@ -131,7 +131,7 @@ export default function TrustSupportBanner({ supportUrl }) {
           </svg>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span className="trust-support-banner__title">Fast Processing</span>
-            <span className="trust-support-banner__subtext">(Usually 40 -60 min)</span>
+            <span className="trust-support-banner__subtext">(Usually 40-60 min)</span>
           </div>
         </div>
         <div className="trust-support-banner__divider" />

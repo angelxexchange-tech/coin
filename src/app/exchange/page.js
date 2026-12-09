@@ -666,28 +666,6 @@ function BankBadgeSvg({ color = "#00a863", size = 20 }) {
   );
 }
 
-/** Vector layered gold INR coin for You Will Receive card */
-function GoldRupeeCoinSvg({ size = 42 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 44 44" fill="none" className="receive-coin-img" aria-hidden="true">
-      <defs>
-        <linearGradient id="goldCoinOuter" x1="6" y1="4" x2="38" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#fef08a" />
-          <stop offset="50%" stopColor="#f59e0b" />
-          <stop offset="100%" stopColor="#b45309" />
-        </linearGradient>
-        <linearGradient id="goldCoinInner" x1="10" y1="8" x2="34" y2="36" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#fde047" />
-          <stop offset="100%" stopColor="#d97706" />
-        </linearGradient>
-      </defs>
-      <circle cx="22" cy="22" r="20" fill="url(#goldCoinOuter)" />
-      <circle cx="22" cy="22" r="16" fill="url(#goldCoinInner)" stroke="#fef9c3" strokeWidth="1.2" />
-      <path d="M16.5 14.5H27.5M16.5 19H27.5M22.2 14.5C24.5 14.5 25.8 16 25.8 18C25.8 20.5 23.9 22 20.8 22H17.5L25.5 30" stroke="#ffffff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export default function Exchange() {
   const router = useRouter();
   const { showToast } = useToast() || {};
@@ -1106,12 +1084,12 @@ export default function Exchange() {
                 <Link
                   href="/bind-bank-card"
                   style={{
-                    fontSize: "12px",
+                    fontSize: "11px",
                     fontWeight: 600,
-                    color: "#00874e",
-                    background: "#dff9ee",
-                    padding: "6px 12px",
-                    borderRadius: "999px",
+                    color: "#ffffff",
+                    background: "linear-gradient(180deg, #00d07d 0%, #00a863 50%, #00874e 100%)",
+                    padding: "5px 11px",
+                    borderRadius: "9999px",
                     textDecoration: "none",
                     whiteSpace: "nowrap",
                   }}
@@ -1123,7 +1101,7 @@ export default function Exchange() {
           </div>
 
           {/* 2. PAYMENT METHOD SECTION */}
-          <div style={{ height: 1, background: "rgb(241, 245, 249)", margin: "6px 0" }} />
+          <div style={{ height: '6px', background: "rgb(241, 245, 249)", margin: "6px 0" }} />
           <div className="section-label-row">
             <div className="section-label-left">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }} aria-hidden="true">
@@ -1185,7 +1163,7 @@ export default function Exchange() {
           </div>
 
           {/* 3. ENTER USDT AMOUNT SECTION */}
-          <div style={{ height: 1, background: "rgb(241, 245, 249)", margin: "6px 0" }} />
+          <div style={{ height: "6px", background: "rgb(241, 245, 249)", margin: "6px 0" }} />
           <div className="section-label-row">
             <div className="section-label-left">
               <UsdtCoinSvg size={24} />
@@ -1266,7 +1244,7 @@ export default function Exchange() {
           {/* 4. YOU WILL RECEIVE HIGHLIGHT BOX */}
           <div className="receive-highlight-card">
             <div className="receive-left-col">
-              <GoldRupeeCoinSvg size={42} />
+              <img src="/image/gold-rupee-coin-clean.png" alt="" className="receive-coin-img" aria-hidden="true" />
               <div className="receive-info-col">
                 <span className="receive-label">You Will Receive</span>
                 <span className="receive-amount-value">

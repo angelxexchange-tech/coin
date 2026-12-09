@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { CheckCircle2, AlertCircle } from "lucide-react";
+import { Check, CheckCircle2, AlertCircle } from "lucide-react";
 import { WalletAddSkeleton } from "../../components/Skeletons";
 import { handleBack } from "../../lib/navigation";
 import { postJson } from "@/lib/apiMessages";
@@ -160,6 +160,10 @@ const WALLET_ADD_PAGE_CSS = `
     font-weight: 600;
     cursor: not-allowed;
     transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
 
   .wallet-add-page .commit-btn.commit-btn-enabled {
@@ -368,7 +372,7 @@ function WalletAddContent() {
             onClick={handleCommit}
             disabled={!address || submitting}
           >
-            {submitting ? "Adding..." : "Commit"}
+            {submitting ? "Adding..." : <><Check size={19} strokeWidth={3} aria-hidden="true" /> Commit</>}
           </button>
         </div>
 
