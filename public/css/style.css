@@ -2789,7 +2789,7 @@ button.closeAppLink {
 
 .quick-action-label {
     font-family: "Mona Sans", sans-serif;
-    font-size: 11px;
+    font-size: 10.40px;
     font-weight: 650;
     color: #1e293b;
     text-align: center;
@@ -4080,7 +4080,7 @@ button.closeAppLink {
 }
 
 .withdraw-container .main-content {
-    padding: 24px 16px 90px;
+    padding: 24px 14px 90px;
 }
 
 .withdraw-container .content-row {
@@ -4098,8 +4098,8 @@ button.closeAppLink {
 }
 
 .withdraw-container .label-bold {
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 550;
     margin: 0;
     color: #111;
     font-family: "Mona Sans", sans-serif;
@@ -6143,14 +6143,14 @@ h1.jsx-d9a2491c6fdf1711 {}
 .home-v2-stat-label {
     font-size: 12px;
     line-height: 1.25;
-    font-weight: 500;
+    font-weight: 600;
     color: #4b5563;
     text-align: center;
 }
 
 .home-v2-stat-val {
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 620;
     color: #000000;
     margin-top: 3px;
     letter-spacing: -0.2px;

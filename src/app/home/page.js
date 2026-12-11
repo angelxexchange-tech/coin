@@ -157,7 +157,7 @@ export default function HomePage() {
                   Available<br />Balance
                 </span>
                 <div className="home-v2-stat-val">
-                  {(user?.wallet?.available || 0).toFixed(2)}
+                  ${(user?.wallet?.available || 0).toFixed(2)}
                 </div>
               </Link>
 
@@ -188,7 +188,7 @@ export default function HomePage() {
                   Sell<br />Pending
                 </span>
                 <div className="home-v2-stat-val">
-                  {(user?.wallet?.sellPending || 0).toFixed(2)}
+                 ${(user?.wallet?.sellPending || 0).toFixed(2)}
                 </div>
               </Link>
 
@@ -211,7 +211,7 @@ export default function HomePage() {
                   Deposit<br />Pending
                 </span>
                 <div className="home-v2-stat-val">
-                  {(user?.wallet?.depositPending || 0).toFixed(2)}
+                 ${(user?.wallet?.depositPending || 0).toFixed(2)}
                 </div>
               </Link>
             </section>
@@ -287,7 +287,7 @@ export default function HomePage() {
                     ${referralEarnings.toFixed(2)}
                   </div>
                   <Link href="/rewards" className="home-v2-pill-btn">
-                    <span>Claim Reward</span>
+                    <span>Claim Rewards</span>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12" />
                       <polyline points="12 5 19 12 12 19" />

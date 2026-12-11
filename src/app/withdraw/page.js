@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { WithdrawSkeleton } from "../components/Skeletons";
 import TrustSupportBanner from "../components/TrustSupportBanner";
 import useSettings from "../components/useSettings";
+import UsdtIcon from "../components/UsdtIcon";
 import { handleBack } from "../lib/navigation";
 import { getJson, postJson } from "@/lib/apiMessages";
 import { ChevronDown, CircleHelp, Copy, Info } from "lucide-react";
@@ -110,7 +111,7 @@ const WITHDRAW_PAGE_CSS = `
   }
 
   .withdraw-container .main-content {
-    padding: 24px 16px 90px;
+    padding: 24px 14px 90px;
   }
 
   .withdraw-container .content-row {
@@ -251,10 +252,9 @@ const WITHDRAW_PAGE_CSS = `
   .withdraw-container .withdraw-amount-heading {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 6px;
     margin: 0 0 8px;
     color: #172033;
-    font-size: 15px;
     font-weight: 700;
   }
 
@@ -269,10 +269,10 @@ const WITHDRAW_PAGE_CSS = `
     display: flex;
     align-items: center;
     width: 100%;
-    min-height: 44px;
+    min-height: 39px;
     gap: 12px;
     border: 1.5px solid #e5e7eb;
-    border-radius: 18px;
+    border-radius:8px;
     background: #f9fafb;
     padding: 4px 10px;
     box-sizing: border-box;
@@ -322,25 +322,23 @@ const WITHDRAW_PAGE_CSS = `
     min-width: 0;
   }
 
-  .withdraw-container .withdraw-amount-box {
-    min-height: 48px;
-  }
-
   .withdraw-container .withdraw-amount-box .amount-input {
     min-width: 0;
-    padding: 8px 0 !important;
-    font-size: 16px !important;
+    padding: 5px 0 !important;
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.25 !important;
   }
 
   .withdraw-container .withdraw-amount-box .amount-input::placeholder {
     color: #9ca3af !important;
-    font-size: 16px !important;
+    font-size: 15px !important;
   }
 
   .withdraw-container .withdraw-amount-box .usdt-suffix {
     gap: 8px;
     flex-shrink: 0;
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .withdraw-container .withdraw-amount-box .usdt-suffix img {
@@ -389,7 +387,7 @@ const WITHDRAW_PAGE_CSS = `
 
   .withdraw-container .input-group.withdraw-amount-box {
     border: 1.5px solid #e5e7eb;
-    border-radius: 18px;
+    border-radius: 8px;
     background: #f9fafb;
     padding: 4px 10px;
     box-shadow: none;
@@ -748,7 +746,7 @@ function WithdrawContent() {
               onClick={() => handleCurrencyChange("USDT")}
               className={`badge badge-USDT tb ${currency === "USDT" ? "active" : ""}`}
             >
-              <img src="/images/uic.png" alt="usdt" /> USDT
+              <UsdtIcon size={14} style={{ marginRight: "6px" }} /> USDT
               <span className="y-icon-badge" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="20 6 9 17 4 12" />
@@ -817,17 +815,18 @@ function WithdrawContent() {
           <div className="input-group withdraw-amount-box">
             <input
               type="text"
-              placeholder="Please enter the amount"
+              placeholder="0.00"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               className="amount-input"
               aria-label="Withdraw amount"
             />
             <div className="usdt-suffix sss">
-              <img
-                src={currency === "PAYX" ? "/images/payx.jpg" : "/images/uic.png"}
-                alt={currency}
-              />{" "}
+              {currency === "PAYX" ? (
+                <img src="/images/payx.jpg" alt={currency} />
+              ) : (
+                <UsdtIcon size={24} />
+              )}{" "}
               {currency}
               <ChevronDown size={20} strokeWidth={2.5} aria-hidden="true" />
             </div>

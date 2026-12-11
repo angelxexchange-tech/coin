@@ -9,6 +9,7 @@ import Link from 'next/link';
 //import "slick-carousel/slick/slick-theme.css";
 
 import useSettings from './components/useSettings';
+import UsdtIcon from './components/UsdtIcon';
 import { LandingSkeleton } from './components/Skeletons';
 import { getJson } from "@/lib/apiMessages";
 import { clearSession } from "@/lib/session";
@@ -44,7 +45,6 @@ const BANNERS = [
 const TICKER_ICON_MAP = {
   ETH: '/images/eth.png',
   BTC: '/images/btc.png',
-  USDT: '/images/usdt.png',
   ADA: '/images/ada.png',
   AVAX: '/images/avax.png',
   BNB: '/images/bnb.png',
@@ -113,7 +113,11 @@ function TickerIcon({ pair }) {
     );
   }
 
-  const src = TICKER_ICON_MAP[base] || '/images/usdt.png';
+  if (base === 'USDT' || !TICKER_ICON_MAP[base]) {
+    return <UsdtIcon size={22} style={{ display: 'block', margin: '0 auto 5px' }} />;
+  }
+
+  const src = TICKER_ICON_MAP[base];
   return <img src={src} alt={base || pair} style={iconStyle} />;
 }
 
@@ -465,7 +469,7 @@ export default function Index() {
 
             <Link href="/exchange" className="home-action-pill-card sell-card">
               <div className="home-action-pill-deposit">
-                <img src="/image/exact_icons/usdt_icon.png" alt="Sell USDT" />
+                <UsdtIcon size={26} style={{ display: 'block', margin: '0 auto 5px' }} />
               </div>
               <div className="home-action-pill-label-deposit">
                 <span>Sell USDT</span>
@@ -511,7 +515,8 @@ export default function Index() {
                   ? '/image/exact_icons/eth_logo.png'
                   : base === 'SOL'
                     ? '/image/exact_icons/sol_logo.png'
-                    : (TICKER_ICON_MAP[base] || '/images/usdt.png');
+                    : TICKER_ICON_MAP[base];
+              const useUsdtSvg = base === 'USDT' || !logoSrc;
               const spark = SPARKLINE_PATHS[idx % SPARKLINE_PATHS.length];
               const gradId = `spark-grad-${idx}`;
               const isNegative = String(t.change || '').trim().startsWith('-');
@@ -523,7 +528,7 @@ export default function Index() {
                 <div key={idx} className={`home-crypto-rate-card ${cardClass}`}>
                   <div className="home-crypto-card-top-row">
                     <div className="home-crypto-card-icon-wrap">
-                      <img src={logoSrc} alt={base || t.pair} />
+                      {useUsdtSvg ? <UsdtIcon size={30} /> : <img src={logoSrc} alt={base || t.pair} />}
                     </div>
                     <div className="home-crypto-card-info-wrap">
                       <span className="home-crypto-card-pair-name">{t.pair}</span>

@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { WalletSkeleton } from "../components/Skeletons";
+import UsdtIcon from "../components/UsdtIcon";
 import { useConfirm } from "../components/ConfirmProvider";
 import { useToast } from "../components/ToastProvider";
 import { handleBack } from "../lib/navigation";
@@ -382,15 +383,15 @@ function WalletContent() {
                 <div className="details">
                   <div className="tokenName">
                     TRC20–{wallet.currency || "USDT"}
-                    <img
-                      src={
-                        wallet.currency === "PAYX"
-                          ? "/images/payx.jpg"
-                          : "/images/uic.png"
-                      }
-                      className="usdtSmall"
-                      alt={wallet.currency || "USDT"}
-                    />
+                    {wallet.currency === "PAYX" ? (
+                      <img
+                        src="/images/payx.jpg"
+                        className="usdtSmall"
+                        alt="PAYX"
+                      />
+                    ) : (
+                      <UsdtIcon size={18} className="usdtSmall" />
+                    )}
                   </div>
                   <div className="addressText">
                     <div className="flexitem"> {wallet.address}</div>

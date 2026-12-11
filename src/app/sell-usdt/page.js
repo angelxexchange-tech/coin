@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import useSettings from "../components/useSettings";
+import UsdtIcon from "../components/UsdtIcon";
 import { inrPayout } from "../lib/rates";
 import { SellUsdtSkeleton } from "../components/Skeletons";
 import { handleBack } from "../lib/navigation";
@@ -278,7 +279,7 @@ export default function AddBank() {
                         pointerEvents: "none",
                       }}
                     >
-                      <img src="images/uic.png" className="icon" /> USDT
+                      <UsdtIcon size={20} className="icon" style={{ marginRight: "6px", verticalAlign: "middle" }} /> USDT
                     </div>
 
                     <style jsx>{`
@@ -308,7 +309,7 @@ export default function AddBank() {
                 <div className="dflex avail">
                   <p className="title clrgren" style={{ fontSize: "10px", fontWeight: "600" }}>
                     Available($) {balance}{" "}
-                    <img src="images/uic.png" className="icon" style={{ maxWidth: 13 }} />
+                    <UsdtIcon size={13} className="icon" style={{ verticalAlign: "middle" }} />
                   </p>
                   <p style={{ fontSize: "11px", fontWeight: "600" }}>1USDT=₹{rate}</p>
                 </div>

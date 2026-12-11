@@ -774,11 +774,7 @@ export default function DepositAmount() {
               <span className="dep-v2-qr-corner dep-v2-qr-br" />
               <img src={qrCodes[network]} alt="Deposit QR Code" className="dep-v2-qr-img" />
               <span className="dep-v2-qr-center-badge" aria-hidden="true">
-                <img
-                  src="/image/usdt-green-icon.png"
-                  alt="USDT"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%", display: "block" }}
-                />
+                <QrCenterIcon network={network} />
               </span>
             </div>
           )}
@@ -1169,6 +1165,27 @@ export default function DepositAmount() {
         </div>
       )}
     </div >
+  );
+}
+
+// Network-specific center emblem for the deposit QR code (ETH diamond for ERC20, Tether T for TRC20).
+function QrCenterIcon({ network }) {
+  if ((network || "").toUpperCase() === "ERC20") {
+    return (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style={{ display: "block" }}>
+        <path d="M12 3.8L6.8 12.1L12 15.1L17.2 12.1L12 3.8Z" fill="#ffffff" />
+        <path d="M12 16.3L6.8 13.3L12 20.2L17.2 13.3L12 16.3Z" fill="rgba(255, 255, 255, 0.78)" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style={{ display: "block" }}>
+      <path
+        d="M13.5 10.3V8.7H17.6V6H6.4V8.7H10.5V10.3C7.2 10.48 4.8 11.18 4.8 12.05C4.8 12.92 7.2 13.62 10.5 13.8V19H13.5V13.8C16.8 13.62 19.2 12.92 19.2 12.05C19.2 11.18 16.8 10.48 13.5 10.3ZM12 13.22C8.75 13.22 6.3 12.7 6.3 12.05C6.3 11.46 8.58 10.97 11.6 10.9V12.58C11.73 12.59 11.86 12.59 12 12.59C12.14 12.59 12.27 12.59 12.4 12.58V10.9C15.42 10.97 17.7 11.46 17.7 12.05C17.7 12.7 15.25 13.22 12 13.22Z"
+        fill="#ffffff"
+      />
+    </svg>
   );
 }
 

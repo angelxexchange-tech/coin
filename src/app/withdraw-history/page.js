@@ -500,20 +500,23 @@ function WithdrawHistoryContent() {
   );
 }
 
-// Displays 10-12 digits from start and end with '*****' in between for TXIDs
-const formatTxid = (value, head = 10, tail = 10) => {
+const MASK_STARS = "*".repeat(8);
+
+// Keeps only the leading and trailing characters with 8 stars in between so long values fit cleanly.
+const maskMiddle = (value, head, tail, minHidden = 1) => {
   const text = String(value || "").trim();
   if (!text) return "";
-  return text.length <= head + tail ? text : `${text.slice(0, head)}*****${text.slice(-tail)}`;
+  return text.length < head + tail + minHidden
+    ? text
+    : `${text.slice(0, head)}${MASK_STARS}${text.slice(-tail)}`;
 };
+
+// Displays 10 characters from start and end with 8 stars in between for TXIDs
+const formatTxid = (value, head = 10, tail = 10) => maskMiddle(value, head, tail, 1);
 
 // A TRC20 address or a chain hash is far too long for one line, and the middle of it carries
 // no meaning to read: keep the ends, which is what people check against their wallet.
-const shortenRef = (value, head = 8, tail = 8) => {
-  const text = String(value || "").trim();
-  if (!text) return "";
-  return text.length <= head + tail + 2 ? text : `${text.slice(0, head)}……${text.slice(-tail)}`;
-};
+const shortenRef = (value, head = 8, tail = 8) => maskMiddle(value, head, tail, 3);
 
 export default function WithdrawHistory() {
   return (
