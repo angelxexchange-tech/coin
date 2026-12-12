@@ -182,7 +182,15 @@ export default function AddBank() {
             {/* BANK SELECTION */}
             <section className="section-1 text-center">
               <div className="dflex border-btm">
-                <p className="title">
+                <p className="title" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                  <img
+                    src="/images/select-payee-link.png"
+                    alt=""
+                    aria-hidden="true"
+                    width={18}
+                    height={18}
+                    style={{ width: "18px", height: "18px", objectFit: "contain", flexShrink: 0 }}
+                  />
                   <b>Select payee</b>
                 </p>
                 <div className="image">

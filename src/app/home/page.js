@@ -323,7 +323,20 @@ export default function HomePage() {
                 {/* 1. Statement */}
                 <Link href="/statements" className="quick-action-card">
                   <div className="quick-action-icon">
-                    <img src="/images/quick-access/statement.png" alt="" aria-hidden="true" />
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="qaGrad1" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#22e584" />
+                          <stop offset="55%" stopColor="#00a859" />
+                          <stop offset="100%" stopColor="#006b38" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M6 2.5H13.5L17.5 6.5V19.5C17.5 20.33 16.83 21 16 21H6C5.17 21 4.5 20.33 4.5 19.5V4C4.5 3.17 5.17 2.5 6 2.5Z" fill="url(#qaGrad1)" />
+                      <path d="M13.5 2.5V6.5H17.5" fill="#ffffff" fillOpacity="0.35" />
+                      <path d="M7.5 10.5H13.5M7.5 13.8H11.5" stroke="#ffffff" strokeWidth="1.7" strokeLinecap="round" />
+                      <circle cx="16.5" cy="17" r="4.5" fill="url(#qaGrad1)" stroke="#ffffff" strokeWidth="1.4" />
+                      <path d="M16.5 14.7V19.3M17.8 15.6C17.8 15.1 17.2 14.8 16.5 14.8C15.8 14.8 15.3 15.15 15.3 15.65C15.3 16.2 15.9 16.4 16.5 16.6C17.1 16.8 17.8 17 17.8 17.6C17.8 18.15 17.2 18.5 16.5 18.5C15.7 18.5 15.2 18.15 15.2 17.65" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" />
+                    </svg>
                   </div>
                   <span className="quick-action-label">Statement</span>
                 </Link>
@@ -331,7 +344,19 @@ export default function HomePage() {
                 {/* 2. Deposit History */}
                 <Link href="/deposit-history" className="quick-action-card">
                   <div className="quick-action-icon">
-                    <img src="/images/quick-access/deposit-history.png" alt="" aria-hidden="true" />
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="qaGrad2" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#22e584" />
+                          <stop offset="55%" stopColor="#00a859" />
+                          <stop offset="100%" stopColor="#006b38" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M6.5 2.5H14.5L18.5 6.5V20C18.5 20.83 17.83 21.5 17 21.5H6.5C5.67 21.5 5 20.83 5 20V4C5 3.17 5.67 2.5 6.5 2.5Z" fill="url(#qaGrad2)" />
+                      <path d="M14.5 2.5V6.5H18.5" fill="#ffffff" fillOpacity="0.35" />
+                      <path d="M9.2 6.2V10.4M10.4 7C10.4 6.55 9.9 6.3 9.2 6.3C8.55 6.3 8.1 6.6 8.1 7.05C8.1 7.55 8.65 7.75 9.2 7.95C9.8 8.15 10.4 8.35 10.4 8.9C10.4 9.4 9.85 9.7 9.2 9.7C8.5 9.7 8.05 9.4 8.05 8.95" stroke="#ffffff" strokeWidth="1.35" strokeLinecap="round" />
+                      <path d="M8 12.8H15.5M8 15.6H15.5M8 18.4H13" stroke="#ffffff" strokeWidth="1.65" strokeLinecap="round" />
+                    </svg>
                   </div>
                   <span className="quick-action-label">Deposit History</span>
                 </Link>
@@ -339,7 +364,19 @@ export default function HomePage() {
                 {/* 3. Exchange History */}
                 <Link href="/history" className="quick-action-card">
                   <div className="quick-action-icon">
-                    <img src="/images/quick-access/exchange-history.png" alt="" aria-hidden="true" />
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="qaGrad3" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#22e584" />
+                          <stop offset="55%" stopColor="#00a859" />
+                          <stop offset="100%" stopColor="#006b38" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="4" y="3" width="9.5" height="12.5" rx="1.8" fill="url(#qaGrad3)" fillOpacity="0.72" />
+                      <rect x="10.5" y="8.5" width="9.5" height="12.5" rx="1.8" fill="url(#qaGrad3)" />
+                      <path d="M7.5 11.5H13.5M11.5 9.5L13.5 11.5L11.5 13.5" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M16.5 16H10.5M12.5 14L10.5 16L12.5 18" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                   </div>
                   <span className="quick-action-label">Exchange History</span>
                 </Link>
@@ -347,7 +384,20 @@ export default function HomePage() {
                 {/* 4. Bank Account */}
                 <Link href="/bank" className="quick-action-card">
                   <div className="quick-action-icon">
-                    <img src="/images/quick-access/bank-account.png" alt="" aria-hidden="true" />
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="qaGrad4" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#22e584" />
+                          <stop offset="55%" stopColor="#00a859" />
+                          <stop offset="100%" stopColor="#006b38" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M12 3L3 8.2V10H21V8.2L12 3Z" fill="url(#qaGrad4)" />
+                      <rect x="5.2" y="11" width="2.4" height="7" rx="0.6" fill="url(#qaGrad4)" />
+                      <rect x="10.8" y="11" width="2.4" height="7" rx="0.6" fill="url(#qaGrad4)" />
+                      <rect x="16.4" y="11" width="2.4" height="7" rx="0.6" fill="url(#qaGrad4)" />
+                      <rect x="3" y="19" width="18" height="2.4" rx="1" fill="url(#qaGrad4)" />
+                    </svg>
                   </div>
                   <span className="quick-action-label">Bank Account</span>
                 </Link>
@@ -355,7 +405,21 @@ export default function HomePage() {
                 {/* 5. Rewards */}
                 <Link href="/rewards" className="quick-action-card">
                   <div className="quick-action-icon">
-                    <img src="/images/quick-access/rewards.png" alt="" aria-hidden="true" />
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="qaGrad5" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#22e584" />
+                          <stop offset="55%" stopColor="#00a859" />
+                          <stop offset="100%" stopColor="#006b38" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M11 7C11 5.2 9.4 3.8 7.8 4.2C6.4 4.5 6.2 6.4 7.6 7H11ZM11 7C11 5.2 12.6 3.8 14.2 4.2C15.6 4.5 15.8 6.4 14.4 7H11Z" stroke="url(#qaGrad5)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+                      <rect x="3.5" y="7" width="15" height="3.6" rx="1" fill="url(#qaGrad5)" />
+                      <path d="M4.8 11.4H17.2V19.2C17.2 20.03 16.53 20.7 15.7 20.7H6.3C5.47 20.7 4.8 20.03 4.8 19.2V11.4Z" fill="url(#qaGrad5)" />
+                      <path d="M11 7V20.7" stroke="#ffffff" strokeWidth="1.6" />
+                      <circle cx="17" cy="17.2" r="4.3" fill="url(#qaGrad5)" stroke="#ffffff" strokeWidth="1.4" />
+                      <path d="M17 15V19.4M18.2 15.8C18.2 15.35 17.65 15.1 17 15.1C16.35 15.1 15.85 15.4 15.85 15.85C15.85 16.35 16.4 16.55 17 16.75C17.6 16.95 18.2 17.15 18.2 17.7C18.2 18.2 17.65 18.55 17 18.55C16.25 18.55 15.8 18.2 15.8 17.75" stroke="#ffffff" strokeWidth="1.15" strokeLinecap="round" />
+                    </svg>
                   </div>
                   <span className="quick-action-label">Rewards</span>
                 </Link>
@@ -363,7 +427,20 @@ export default function HomePage() {
                 {/* 6. Invited Friends */}
                 <Link href="/invite" className="quick-action-card">
                   <div className="quick-action-icon">
-                    <img src="/images/quick-access/invited-friends.png" alt="" aria-hidden="true" />
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="qaGrad6" x1="2" y1="5" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#22e584" />
+                          <stop offset="55%" stopColor="#00a859" />
+                          <stop offset="100%" stopColor="#006b38" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M5 8V13M2.5 10.5H7.5" stroke="url(#qaGrad6)" strokeWidth="2.2" strokeLinecap="round" />
+                      <circle cx="12.2" cy="8.5" r="3" fill="url(#qaGrad6)" />
+                      <path d="M7.2 18.5C7.2 15.7 9.4 13.6 12.2 13.6C15 13.6 17.2 15.7 17.2 18.5V19.2H7.2V18.5Z" fill="url(#qaGrad6)" />
+                      <circle cx="17.8" cy="9.5" r="2.3" fill="url(#qaGrad6)" fillOpacity="0.82" />
+                      <path d="M17.5 14C19.6 14.3 21.3 16 21.3 18.5V19.2H18.2" fill="url(#qaGrad6)" fillOpacity="0.82" />
+                    </svg>
                   </div>
                   <span className="quick-action-label">Invited Friends</span>
                 </Link>
@@ -371,7 +448,19 @@ export default function HomePage() {
                 {/* 7. Bonus & Commission */}
                 <Link href="/bonus-commission" className="quick-action-card">
                   <div className="quick-action-icon">
-                    <img src="/images/quick-access/bonus-commission.png" alt="" aria-hidden="true" />
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="qaGrad7" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#22e584" />
+                          <stop offset="55%" stopColor="#00a859" />
+                          <stop offset="100%" stopColor="#006b38" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M12 2.4L13.1 4.9L15.8 5.2L13.8 7L14.3 9.7L12 8.3L9.7 9.7L10.2 7L8.2 5.2L10.9 4.9L12 2.4Z" fill="url(#qaGrad7)" />
+                      <path d="M5.5 12.2L12 9.5L18.5 12.2L12 14.8L5.5 12.2Z" fill="url(#qaGrad7)" fillOpacity="0.8" />
+                      <path d="M6 13.2L12 15.6V21.5L6 18.9V13.2Z" fill="url(#qaGrad7)" />
+                      <path d="M18 13.2L12 15.6V21.5L18 18.9V13.2Z" fill="url(#qaGrad7)" fillOpacity="0.88" />
+                    </svg>
                   </div>
                   <span className="quick-action-label">Bonus & Commission</span>
                 </Link>
@@ -379,7 +468,22 @@ export default function HomePage() {
                 {/* 8. Q&A */}
                 <Link href="/qa" className="quick-action-card">
                   <div className="quick-action-icon">
-                    <img src="/images/quick-access/qa.png" alt="" aria-hidden="true" />
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="qaGrad8" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#22e584" />
+                          <stop offset="55%" stopColor="#00a859" />
+                          <stop offset="100%" stopColor="#006b38" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M4.5 4H14.5C15.6 4 16.5 4.9 16.5 6V12C16.5 13.1 15.6 14 14.5 14H8.5L5.2 16.8V14H4.5C3.4 14 2.5 13.1 2.5 12V6C2.5 4.9 3.4 4 4.5 4Z" fill="url(#qaGrad8)" />
+                      <path d="M8.3 7.4C8.3 6.5 9 5.9 9.9 5.9C10.8 5.9 11.4 6.5 11.4 7.3C11.4 8.2 9.9 8.4 9.9 9.4" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
+                      <circle cx="9.9" cy="11.2" r="0.85" fill="#ffffff" />
+                      <path d="M11 11H19.5C20.6 11 21.5 11.9 21.5 13V17.5C21.5 18.6 20.6 19.5 19.5 19.5H18.8V21.8L16 19.5H11C9.9 19.5 9 18.6 9 17.5V13C9 11.9 9.9 11 11 11Z" fill="url(#qaGrad8)" stroke="#ffffff" strokeWidth="1.2" />
+                      <circle cx="13" cy="15.3" r="0.95" fill="#ffffff" />
+                      <circle cx="15.3" cy="15.3" r="0.95" fill="#ffffff" />
+                      <circle cx="17.6" cy="15.3" r="0.95" fill="#ffffff" />
+                    </svg>
                   </div>
                   <span className="quick-action-label">Q&A</span>
                 </Link>
@@ -391,7 +495,23 @@ export default function HomePage() {
                   className="quick-action-card"
                 >
                   <div className="quick-action-icon">
-                    <img src="/images/quick-access/support.png" alt="" aria-hidden="true" />
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="qaGrad9" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#22e584" />
+                          <stop offset="55%" stopColor="#00a859" />
+                          <stop offset="100%" stopColor="#006b38" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M6 10.5C6 7.2 8.7 4.5 12 4.5C15.3 4.5 18 7.2 18 10.5V13" stroke="url(#qaGrad9)" strokeWidth="1.9" strokeLinecap="round" />
+                      <rect x="4.5" y="9.5" width="2.4" height="4.2" rx="1.2" fill="url(#qaGrad9)" />
+                      <rect x="17.1" y="9.5" width="2.4" height="4.2" rx="1.2" fill="url(#qaGrad9)" />
+                      <circle cx="12" cy="10.2" r="3.1" fill="url(#qaGrad9)" />
+                      <path d="M6.8 19.2C6.8 16.5 9.1 14.5 12 14.5C14.9 14.5 17.2 16.5 17.2 19.2V20H6.8V19.2Z" fill="url(#qaGrad9)" />
+                      <circle cx="17.5" cy="17.2" r="4" fill="url(#qaGrad9)" stroke="#ffffff" strokeWidth="1.3" />
+                      <path d="M17.5 15.2V17.4" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
+                      <circle cx="17.5" cy="19.1" r="0.8" fill="#ffffff" />
+                    </svg>
                   </div>
                   <span className="quick-action-label">24*7 Support</span>
                 </button>

@@ -716,9 +716,17 @@ function WithdrawContent() {
         <div className="content-row select-address-header">
           <h4
             className="label-bold"
-            style={{ cursor: "pointer" }}
+            style={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "6px" }}
             onClick={() => router.push(`/wallet?currency=${currency}`)}
           >
+            <img
+              src="/images/select-payee-link.png"
+              alt=""
+              aria-hidden="true"
+              width={18}
+              height={18}
+              style={{ width: "18px", height: "18px", objectFit: "contain", flexShrink: 0 }}
+            />
             Select address
           </h4>
           <Link href={`/wallet?currency=${currency}`}>
