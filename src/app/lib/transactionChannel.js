@@ -8,6 +8,20 @@
 // each: sells in Exchange history, withdrawals in Withdraw history.
 
 export const BANK_NETWORK = 'BANK';
+export const BANK_PAYMENT_METHODS = ['NEFT', 'IMPS'];
+
+// Older clients sent "CMD" when the NEFT option was selected; normalize both to "NEFT".
+export function normalizePaymentMethod(raw) {
+  const value = String(raw || '').trim().toUpperCase();
+  if (value === 'CMD' || value === 'NEFT') return 'NEFT';
+  if (value === 'IMPS') return 'IMPS';
+  return null;
+}
+
+export function paymentMethodOf(tx, fallback = null) {
+  if (!tx || isCryptoPayout(tx)) return null;
+  return normalizePaymentMethod(tx.paymentMethod || tx.bankDetails?.paymentMethod) || fallback;
+}
 
 // Sell rows predating the network field have no network. Bank sales were the original
 // product, so treat a missing network as a bank sell rather than a withdrawal.

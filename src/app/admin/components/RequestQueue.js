@@ -13,7 +13,7 @@ import CopyButton from './CopyButton';
 import Modal from './Modal';
 import { userContact } from './userLabel';
 import { REJECT_REASONS } from '@/lib/adminConstants';
-import { CHANNEL } from '@/lib/transactionChannel';
+import { CHANNEL, paymentMethodOf } from '@/lib/transactionChannel';
 import { fmtUsdt, fmtInr, payoutText, fmtDateTime, timeAgo, isStale, shortHash, maskAccount } from './format';
 
 const PAGE_SIZE = 20;
@@ -186,12 +186,17 @@ export default function RequestQueue({ queue, type: legacyType }) {
           ),
         }
         : {
-          key: 'bank', label: 'Bank', render: (r) => (
-            <div>
-              <div style={{ color: '#e2e8f0' }}>{r.bankDetails?.bankName || '—'}</div>
-              <div className={`${styles.cellSub} ${styles.mono}`}>{maskAccount(r.bankDetails?.accountNo)}</div>
-            </div>
-          ),
+          key: 'bank', label: 'Bank', render: (r) => {
+            const method = paymentMethodOf(r);
+            return (
+              <div>
+                <div style={{ color: '#e2e8f0' }}>{r.bankDetails?.bankName || '—'}</div>
+                <div className={`${styles.cellSub} ${styles.mono}`}>
+                  {maskAccount(r.bankDetails?.accountNo)}{method ? ` · ${method}` : ''}
+                </div>
+              </div>
+            );
+          },
         },
     {
       key: 'createdAt', label: 'Submitted', sortKey: 'createdAt', render: (r) => (

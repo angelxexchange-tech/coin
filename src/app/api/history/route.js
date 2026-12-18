@@ -4,7 +4,7 @@ import dbConnect from '@/lib/db';
 import Transaction from '@/lib/models/Transaction';
 import { getSettings } from '@/lib/settings';
 import { effectiveRate, inrPayout } from '@/lib/rates';
-import { matchForType, kindOf, isCryptoPayout } from '@/lib/transactionChannel';
+import { matchForType, kindOf, isCryptoPayout, paymentMethodOf } from '@/lib/transactionChannel';
 
 export async function GET(req) {
   try {
@@ -58,6 +58,7 @@ export async function GET(req) {
         referenceId: tx.depositId || tx.txnId || tx.referenceId || (tx._id ? tx._id.toString() : ''),
         currency: tx.currency || 'USDT',
         network: tx.network || 'TRC20',
+        paymentMethod: crypto ? null : paymentMethodOf(tx, 'IMPS'),
         address: tx.address || tx.bankDetails?.accountNo || '',
         // A withdrawal returns USDT, so it has no INR rate or payout to show
         rate: crypto ? null : tx.rate ?? effectiveRate(tx.amount, settings),

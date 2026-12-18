@@ -10,7 +10,7 @@ import CopyButton from './CopyButton';
 import { useAdmin } from './AdminContext';
 import { useToast } from '@/app/components/ToastProvider';
 import { REJECT_REASONS, statusLabel, explorerUrl, adminCan } from '@/lib/adminConstants';
-import { kindOf, isCryptoPayout, payoutRefRule, validatePayoutRef } from '@/lib/transactionChannel';
+import { kindOf, isCryptoPayout, payoutRefRule, validatePayoutRef, paymentMethodOf } from '@/lib/transactionChannel';
 import { fmtUsdt, fmtInr, payoutText, NO_RATE_TEXT, fmtDateTime, timeAgo, shortId } from './format';
 
 const STATUS_TONE = { PENDING: 'badgeYellow', PROCESSING: 'badgeBlue', SUCCESS: 'badgeGreen', COMPLETED: 'badgeGreen', FAILED: 'badgeRed', REVERSED: 'badgeRed' };
@@ -183,7 +183,7 @@ export default function RequestDrawer({ id, intent, onClose, onChanged }) {
         <label className={styles.formLabel}>
           {isWithdrawal
             ? `${payoutRule.label} that sent ${fmtUsdt(tx.netAmount || tx.amount)}`
-            : `Bank reference (UTR) of the ${fmtInr(tx.inrAmount)} transfer`}
+            : `${paymentMethodOf(tx) ? `${paymentMethodOf(tx)} bank` : 'Bank'} reference (UTR) of the ${fmtInr(tx.inrAmount)} transfer`}
         </label>
         <input
           className={`${styles.input} ${styles.mono}`}
@@ -346,6 +346,7 @@ export default function RequestDrawer({ id, intent, onClose, onChanged }) {
               <KV label="Account no" copy={tx.bankDetails?.accountNo} mono>{tx.bankDetails?.accountNo}</KV>
               <KV label="IFSC" copy={tx.bankDetails?.ifsc} mono>{tx.bankDetails?.ifsc}</KV>
               <KV label="Bank">{tx.bankDetails?.bankName}</KV>
+              <KV label="Payment method">{paymentMethodOf(tx) || '—'}</KV>
               {tx.fee > 0 && <KV label="Withdrawal fee">{fmtUsdt(tx.fee)} (Gross: {fmtUsdt(tx.amount)})</KV>}
               {tx.netAmount != null && <KV label="Net USDT converted">{fmtUsdt(tx.netAmount)}</KV>}
               {tx.payoutRef && <KV label="UTR" copy={tx.payoutRef} mono>{tx.payoutRef}</KV>}

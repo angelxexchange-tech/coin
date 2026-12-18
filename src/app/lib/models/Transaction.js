@@ -23,6 +23,7 @@ const TransactionSchema = new mongoose.Schema({
   inrAmount: { type: Number, default: null },
   currency: { type: String, default: 'USDT' },
   network: { type: String, default: null },
+  paymentMethod: { type: String, enum: ['NEFT', 'IMPS', null], default: null },
   address: { type: String, default: null },
   // DEPOSIT: PENDING -> SUCCESS | FAILED; SUCCESS -> REVERSED (an admin took the money back)
   // SELL:    PENDING -> PROCESSING (claimed, USDT locked) -> SUCCESS (paid) | FAILED (rejected)

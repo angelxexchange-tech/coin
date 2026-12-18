@@ -5,6 +5,7 @@ import { handleBack } from "../lib/navigation";
 import { HistoryCardSkeleton } from "../components/Skeletons";
 import { getJson } from "@/lib/apiMessages";
 import { clearSession } from "@/lib/session";
+import { paymentMethodOf } from "@/lib/transactionChannel";
 
 const formatWithdrawTxId = (tx) => {
   const raw = (tx?.depositId || tx?.txnId || tx?._id?.toString() || "").trim();
@@ -117,12 +118,14 @@ export default function ExchangeHistoryPage() {
       const ifsc = (tx.bankDetails?.ifsc || "").toLowerCase();
       const acNo = (tx.bankDetails?.accountNo || tx.bankDetails?.accountNumber || tx.address || "").toLowerCase();
       const network = (tx.network || "IMPS").toLowerCase();
+      const paymentMode = (paymentMethodOf(tx, "IMPS") || "").toLowerCase();
       const currency = (tx.currency || "USDT").toLowerCase();
       const amount = (tx.inrAmount || tx.amount || "").toString().toLowerCase();
       const ref = (tx.description || tx.txnId || "").toString().toLowerCase();
       return (
         rawId.includes(q) || formattedId.includes(q) || bankName.includes(q) || ifsc.includes(q) || acNo.includes(q) ||
         network.includes(q) ||
+        paymentMode.includes(q) ||
         currency.includes(q) ||
         amount.includes(q) ||
         ref.includes(q)
@@ -339,8 +342,7 @@ export default function ExchangeHistoryPage() {
                     const bankName = (tx.bankDetails?.bankName || tx.bankName || "PUNJAB NATIONAL BANK").toUpperCase();
                     const acNo = tx.bankDetails?.accountNo || tx.bankDetails?.accountNumber || tx.address || "71871700252329";
                     const ifsc = (tx.bankDetails?.ifsc || "PUNB0MBGB06").toUpperCase();
-                    // Exchange history is bank sells only, and every payout here is sent by IMPS
-                    const paymentMode = "IMPS";
+                    const paymentMode = paymentMethodOf(tx, "IMPS");
 
                     const status = (tx.status || "PENDING").toUpperCase();
                     const isSuccess = ["SUCCESS", "APPROVED", "PAID"].includes(status);

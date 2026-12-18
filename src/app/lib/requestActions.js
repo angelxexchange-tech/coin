@@ -9,7 +9,7 @@ import { logAudit } from './audit';
 import { recordLedger } from './ledger';
 import { recordAgentCommission } from './agents';
 import { actorRef } from './models/Actor';
-import { isCryptoPayout, validatePayoutRef } from './transactionChannel';
+import { isCryptoPayout, paymentMethodOf, validatePayoutRef } from './transactionChannel';
 import { isReferenceUsed } from './uniqueRef';
 
 // Deposit and withdrawal (SELL) review actions, shared by the single-item and bulk endpoints.
@@ -278,11 +278,12 @@ export async function payWithdrawal(admin, id, { utr, note } = {}, req) {
   // The USDT already left the available balance when the user placed the sell/withdrawal; now it counts as withdrawn
   await Wallet.updateOne({ userId: tx.userId }, { $inc: { usdtWithdrawn: tx.amount } });
   await distributeReferralCommission(tx.userId, tx._id, tx.amount);
+  const method = paymentMethodOf(paid);
   await logAudit(req, admin, {
     action: isCryptoPayout(tx) ? 'WITHDRAWAL_SENT' : 'SELL_PAID', targetType: 'transaction', targetId: tx._id,
     summary: isCryptoPayout(tx)
       ? `Sent ${tx.amount} USDT to ${tx.network || 'wallet'} (${tx.address || 'no address'}) · Txid ${ref}`
-      : `Paid ₹${(tx.inrAmount ?? 0).toLocaleString('en-IN')} for ${tx.amount} USDT · UTR ${ref}`,
+      : `Paid ₹${(tx.inrAmount ?? 0).toLocaleString('en-IN')} for ${tx.amount} USDT${method ? ` via ${method}` : ''} · UTR ${ref}`,
   });
   return paid;
 }

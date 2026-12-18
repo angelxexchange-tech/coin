@@ -6,6 +6,7 @@ import Transaction from '@/lib/models/Transaction';
 import { verifyAdminCookie } from '@/lib/adminAuth';
 import { escapeRegex, userSearchFilter } from '@/lib/listQuery';
 import Admin from '@/lib/models/Admin';
+import { kindOf } from '@/lib/transactionChannel';
 
 const LIMIT = 6;
 const MIN_LENGTH = 2;
@@ -47,7 +48,7 @@ export async function GET(request) {
         ...(isId ? [{ _id: id }] : []),
       ],
     })
-      .select('type status amount inrAmount depositId txnId payoutRef userId createdAt')
+      .select('type status amount inrAmount depositId txnId payoutRef network paymentMethod userId createdAt')
       .populate({ path: 'userId', select: 'fullName mobile' })
       .sort({ createdAt: -1 })
       .limit(LIMIT)
@@ -57,7 +58,7 @@ export async function GET(request) {
     return NextResponse.json({
       users,
       agents: agents.map((a) => ({ _id: a._id, email: a.email, code: a.agent.code, commissionPercent: a.agent.commissionPercent || 0 })),
-      transactions: rows.map(({ userId, ...rest }) => ({ ...rest, user: userId || null })),
+      transactions: rows.map(({ userId, ...rest }) => ({ ...rest, kind: kindOf(rest), user: userId || null })),
     }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (err) {
     console.error('Search error:', err);

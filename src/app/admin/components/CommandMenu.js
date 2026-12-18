@@ -42,11 +42,15 @@ const GROUPS = [
   },
 ];
 
-const TYPE_LABELS = { DEPOSIT: 'Deposit', SELL: 'Withdrawal', ADMIN_CREDIT: 'Admin credit', ADMIN_DEBIT: 'Admin debit' };
-const QUEUE_PAGES = { DEPOSIT: 'deposits', SELL: 'withdrawals' };
+const TYPE_LABELS = { DEPOSIT: 'Deposit', SELL: 'Sell', WITHDRAW: 'Withdrawal', ADMIN_CREDIT: 'Admin credit', ADMIN_DEBIT: 'Admin debit' };
+const QUEUE_PAGES = { DEPOSIT: 'deposits', SELL: 'sells', WITHDRAW: 'withdrawals' };
 const SEARCH_DELAY_MS = 200;
 
-const transactionHref = (t) => (QUEUE_PAGES[t.type] ? `/admin/${QUEUE_PAGES[t.type]}?status=all&open=${t._id}` : `/admin/transactions?q=${t._id}`);
+const kindOfTx = (t) => t.kind || t.type;
+const transactionHref = (t) => {
+  const kind = kindOfTx(t);
+  return QUEUE_PAGES[kind] ? `/admin/${QUEUE_PAGES[kind]}?status=all&open=${t._id}` : `/admin/transactions?q=${t._id}`;
+};
 
 // Ctrl/Cmd+K: search users and requests on the server, and jump to any page.
 // navigate(href) is supplied by the admin shell, which also opens it from the top bar.
@@ -159,13 +163,17 @@ export default function CommandMenu({ navigate, admin, open, setOpen }) {
 
                 {transactions.length > 0 && (
                   <Command.Group heading="Requests">
-                    {transactions.map((t) => (
-                      <Command.Item key={t._id} value={`tx-${t._id}`} onSelect={() => go(transactionHref(t))}>
-                        <Icon name={t.type === "DEPOSIT" ? "arrow-down" : t.type === "SELL" ? "arrow-up" : "sliders-h"} style={{ width: 20 }} />
-                        <span className={styles.itemMain}>{TYPE_LABELS[t.type] || t.type} · {Number(t.amount).toLocaleString("en-IN")} USDT</span>
-                        <span className={styles.itemSub}>{statusLabel(t.status, t.type)}{t.user?.fullName ? ` · ${t.user.fullName}` : ""}</span>
-                      </Command.Item>
-                    ))}
+                    {transactions.map((t) => {
+                      const kind = kindOfTx(t);
+                      const iconName = kind === "DEPOSIT" ? "arrow-down" : kind === "SELL" ? "indian-rupee-sign" : kind === "WITHDRAW" ? "arrow-up" : "sliders-h";
+                      return (
+                        <Command.Item key={t._id} value={`tx-${t._id}`} onSelect={() => go(transactionHref(t))}>
+                          <Icon name={iconName} style={{ width: 20 }} />
+                          <span className={styles.itemMain}>{TYPE_LABELS[kind] || kind} · {Number(t.amount).toLocaleString("en-IN")} USDT</span>
+                          <span className={styles.itemSub}>{statusLabel(t.status, kind)}{t.user?.fullName ? ` · ${t.user.fullName}` : ""}</span>
+                        </Command.Item>
+                      );
+                    })}
                   </Command.Group>
                 )}
 

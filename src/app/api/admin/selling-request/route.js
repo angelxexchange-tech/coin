@@ -9,6 +9,7 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { newTransactionId } from "@/lib/transactionIds";
 import { recordLedger } from "@/lib/ledger";
+import { normalizePaymentMethod } from "@/lib/transactionChannel";
 
 // A cold start opens the Mongo connection before this handler does any work, which on the
 // platform's 10s default can leave too little room to finish. The wallet is debited before
@@ -19,7 +20,14 @@ export const maxDuration = 30;
 export async function POST(req) {
   try {
     const body = await req.json();
-    const { bank, amount: rawAmount, destinationType, cryptoAddress, network: requestedNetwork } = body;
+    const {
+      bank,
+      amount: rawAmount,
+      destinationType,
+      cryptoAddress,
+      network: requestedNetwork,
+      paymentMethod: rawPaymentMethod,
+    } = body;
 
     // Loads the account, so deleted and suspended users can't sell with an old token
     const user = await getCurrentUser(req);
@@ -60,6 +68,7 @@ export async function POST(req) {
     const isCrypto = destinationType === "CRYPTO" || Boolean(cryptoAddress);
     let bankDetails = null;
     let network = "BANK";
+    let paymentMethod = null;
     let address = "";
 
     if (isCrypto) {
@@ -80,6 +89,13 @@ export async function POST(req) {
 
       address = cleanAddr;
     } else {
+      const hasPaymentMethod = rawPaymentMethod !== undefined && rawPaymentMethod !== null && String(rawPaymentMethod).trim() !== "";
+      const normalizedMethod = normalizePaymentMethod(rawPaymentMethod);
+      if (hasPaymentMethod && !normalizedMethod) {
+        return NextResponse.json({ error: "Invalid payment method. Please select NEFT or IMPS." }, { status: 400 });
+      }
+      paymentMethod = normalizedMethod || "IMPS";
+
       const bankId = bank?.id || bank?._id;
       if (!mongoose.isValidObjectId(bankId)) {
         return NextResponse.json({ error: "Please select a bank account." }, { status: 400 });
@@ -132,6 +148,7 @@ export async function POST(req) {
         inrAmount: inrValue,
         currency: "USDT",
         network,
+        paymentMethod,
         address,
         bankDetails,
         status: "PENDING",
@@ -144,7 +161,7 @@ export async function POST(req) {
         transactionId: transaction._id,
         note: isCrypto
           ? `Withdrawal of ${amount} USDT to ${network} (${address})${feeNotice}`
-          : `Sell request placed for ${amount} USDT (₹${(inrValue ?? 0).toFixed(2)})${feeNotice}`
+          : `Sell request placed for ${amount} USDT (₹${(inrValue ?? 0).toFixed(2)}) via ${paymentMethod}${feeNotice}`
       });
     } catch (txErr) {
       // Roll back the deduction if transaction creation failed

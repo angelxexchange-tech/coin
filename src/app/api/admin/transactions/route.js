@@ -8,7 +8,7 @@ import { amountLimitFor } from '@/lib/settings';
 import { logAudit } from '@/lib/audit';
 import { parseListParams, findMatchingUserIds, escapeRegex, toCsv, csvResponse, EXPORT_LIMIT } from '@/lib/listQuery';
 import { statusLabel, QUEUE_PERMISSION, adminCan } from '@/lib/adminConstants';
-import { channelMatch, kindOf } from '@/lib/transactionChannel';
+import { channelMatch, kindOf, paymentMethodOf } from '@/lib/transactionChannel';
 import { hideOwnRequests } from '@/lib/agents';
 
 const TYPES = ['DEPOSIT', 'SELL', 'ADMIN_CREDIT', 'ADMIN_DEBIT'];
@@ -56,6 +56,7 @@ export async function GET(request) {
         { depositId: { $regex: escapeRegex(q), $options: 'i' } },
         { txnId: { $regex: escapeRegex(q), $options: 'i' } },
         { payoutRef: { $regex: escapeRegex(q.toUpperCase()) } },
+        { paymentMethod: { $regex: escapeRegex(q), $options: 'i' } },
         { 'bankDetails.accountNo': { $regex: escapeRegex(q) } },
       ];
       if (mongoose.isValidObjectId(q)) or.push({ _id: new mongoose.Types.ObjectId(q) });
@@ -87,6 +88,7 @@ export async function GET(request) {
         { label: 'User mobile', value: (r) => (r.userId?.mobile ? `+91 ${r.userId.mobile}` : '') },
         { label: 'User email', value: (r) => r.userId?.email || '' },
         { label: 'Network', value: (r) => r.network || '' },
+        { label: 'Payment method', value: (r) => paymentMethodOf(r) || '' },
         { label: 'Txid', value: (r) => r.txnId || '' },
         { label: 'Payee', value: (r) => r.bankDetails?.payeeName || '' },
         { label: 'Account no', value: (r) => r.bankDetails?.accountNo || '' },

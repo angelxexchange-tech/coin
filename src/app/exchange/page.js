@@ -667,7 +667,7 @@ export default function Exchange() {
   const [inrAmount, setInrAmount] = useState("");
   const [banks, setBanks] = useState([]);
   const [selectedBankId, setSelectedBankId] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState("CMD"); // "CMD" or "IMPS"
+  const [paymentMethod, setPaymentMethod] = useState("NEFT"); // "NEFT" or "IMPS"
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [balance, setBalance] = useState(0);
@@ -1111,12 +1111,12 @@ export default function Exchange() {
           <div className="payment-method-options">
             <button
               type="button"
-              className={`pm-option-btn ${paymentMethod === "CMD" ? "active" : ""}`}
-              onClick={() => setPaymentMethod("CMD")}
+              className={`pm-option-btn ${paymentMethod === "NEFT" ? "active" : ""}`}
+              onClick={() => setPaymentMethod("NEFT")}
             >
               <BankBadgeSvg color="#00a863" size={20} />
               <span style={{ fontWeight: 600, fontSize: "15px", color: "#111827" }}>NEFT</span>
-              {paymentMethod === "CMD" && (
+              {paymentMethod === "NEFT" && (
                 <span className="y-icon-badge" aria-hidden="true">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="20 6 9 17 4 12" />
