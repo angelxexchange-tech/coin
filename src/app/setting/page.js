@@ -25,18 +25,22 @@ export default function SettingPage() {
       >
         <div className="image">
           <h3 style={{ display: "flex", alignItems: "center" }}>
-            <img
-              src={icon}
-              alt=""
-              style={{
-                width: "24px",
-                height: "24px",
-                objectFit: "contain",
-                flexShrink: 0,
-                marginRight: "8px",
-                display: "inline-block",
-              }}
-            />{" "}
+            {typeof icon === "string" ? (
+              <img
+                src={icon}
+                alt=""
+                style={{
+                  width: "24px",
+                  height: "24px",
+                  objectFit: "contain",
+                  flexShrink: 0,
+                  marginRight: "8px",
+                  display: "inline-block",
+                }}
+              />
+            ) : (
+              icon
+            )}{" "}
             {label}
           </h3>
         </div>
@@ -69,6 +73,7 @@ export default function SettingPage() {
           <div className="page-wrapper page-wrapper-ex">
             <section className="section-2 reffer">
               <div className="rw">
+                {/* Hidden: Business cooperation
                 <div className="bx">
                   <div
                     onClick={() => setContactModalOpen(true)}
@@ -102,16 +107,114 @@ export default function SettingPage() {
                     </div>
                   </div>
                 </div>
+                */}
                 <Row
-                  icon="/images/s-icon3n.png"
+                  icon={
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                      style={{
+                        width: "24px",
+                        height: "24px",
+                        flexShrink: 0,
+                        marginRight: "8px",
+                        display: "inline-block",
+                      }}
+                    >
+                      <defs>
+                        <linearGradient id="versionDepositTheme" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stopColor="#00d07d" />
+                          <stop offset="50%" stopColor="#00a863" />
+                          <stop offset="100%" stopColor="#00874e" />
+                        </linearGradient>
+                        <clipPath id="versionGlobeClip">
+                          <circle cx="12" cy="12" r="10.5" />
+                        </clipPath>
+                      </defs>
+                      <g clipPath="url(#versionGlobeClip)">
+                        <circle cx="12" cy="12" r="10.5" fill="url(#versionDepositTheme)" />
+                        <path d="M1 12H23" stroke="#ffffff" strokeWidth="1.4" />
+                        <path d="M2 7.2Q12 9.4 22 7.2" stroke="#ffffff" strokeWidth="1.4" fill="none" />
+                        <path d="M2 16.8Q12 14.6 22 16.8" stroke="#ffffff" strokeWidth="1.4" fill="none" />
+                        <path d="M12 1.2C7.2 5.2 7.2 18.8 12 22.8" stroke="#ffffff" strokeWidth="1.4" fill="none" />
+                        <path d="M12 1.2C16.8 5.2 16.8 18.8 12 22.8" stroke="#ffffff" strokeWidth="1.4" fill="none" />
+                      </g>
+                    </svg>
+                  }
                   label="Version"
                   trailing={<span style={{ margin: "10px" }}>{settings?.appVersion || ""}</span>}
                 />
-                <Row href="/CoinSwitch.apk" icon="/images/s-icon4n.png" label="Install the official version" />
+                <Row
+                  href="/CoinSwitch.apk"
+                  icon={
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                      style={{
+                        width: "24px",
+                        height: "24px",
+                        flexShrink: 0,
+                        marginRight: "8px",
+                        display: "inline-block",
+                      }}
+                    >
+                      <defs>
+                        <linearGradient id="installDepositTheme" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stopColor="#00d07d" />
+                          <stop offset="50%" stopColor="#00a863" />
+                          <stop offset="100%" stopColor="#00874e" />
+                        </linearGradient>
+                      </defs>
+                      <circle cx="12" cy="12" r="10.5" fill="url(#installDepositTheme)" />
+                      <path
+                        d="M12 6V14.5"
+                        stroke="#ffffff"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M8.5 11L12 14.5L15.5 11"
+                        stroke="#ffffff"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M6.5 14V16C6.5 17.38 7.62 18.5 9 18.5H15C16.38 18.5 17.5 17.38 17.5 16V14"
+                        stroke="#ffffff"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  }
+                  label="Install the official version"
+                />
               </div>
 
               <button className="button-style logout" onClick={handleLogout}>
-                Logout
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                <span>Logout</span>
               </button>
 
             </section>

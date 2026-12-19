@@ -801,7 +801,7 @@ export default function DepositAmount() {
             </p>
           </div>
         </section>
-            <div style={{ height: "1px", background: "#f1f5f9", margin: "6px 0" }} />
+            <div style={{ height: "1px", background: "#f1f5f9", margin: "6px 26px" }} />
 
 
         {/* 2. Transaction Hash (TXID) Card */}

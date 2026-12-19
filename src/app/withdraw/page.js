@@ -774,12 +774,12 @@ function WithdrawContent() {
             onClick={() => router.push(`/wallet?currency=${currency}`)}
           >
             <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              viewBox="0 0 64 64"
               fill="none"
               aria-hidden="true"
-              style={{ width: "20px", height: "20px", flexShrink: 0 }}
+              style={{ width: "22px", height: "22px", flexShrink: 0 }}
             >
               <defs>
                 <linearGradient id="selectAddressDepositTheme" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -788,36 +788,38 @@ function WithdrawContent() {
                   <stop offset="100%" stopColor="#00874e" />
                 </linearGradient>
               </defs>
-              {/* Wallet outer frame */}
-              <path
-                d="M3 10.2V4.2C3 3.54 3.54 3 4.2 3H16.5C19 3 21 5 21 7.5V16.5C21 19 19 21 16.5 21H14.2"
-                stroke="url(#selectAddressDepositTheme)"
-                strokeWidth="2.2"
-                strokeLinecap="square"
-                strokeLinejoin="round"
-              />
+              {/* Bills sticking out of wallet */}
+              <polygon points="18,18 42,4 46,9 26,18" fill="url(#selectAddressDepositTheme)" />
+              <polygon points="27,18 50,7 56,18 49,18 46,13 34,18" fill="url(#selectAddressDepositTheme)" />
+              {/* Wallet body */}
+              <rect x="11" y="19" width="49" height="36" rx="7" fill="url(#selectAddressDepositTheme)" />
               {/* Wallet clasp */}
+              <rect
+                x="42"
+                y="31"
+                width="19"
+                height="12"
+                rx="6"
+                fill="url(#selectAddressDepositTheme)"
+                stroke="#ffffff"
+                strokeWidth="2.5"
+              />
+              <circle cx="48" cy="37" r="2.3" fill="#ffffff" />
+              {/* Coin stack */}
+              <ellipse cx="11" cy="54" rx="9.5" ry="4" fill="#00d07d" stroke="#ffffff" strokeWidth="2" />
+              <ellipse cx="11" cy="49" rx="9.5" ry="4" fill="#00d07d" stroke="#ffffff" strokeWidth="2" />
+              <ellipse cx="11" cy="44" rx="9.5" ry="4" fill="#00d07d" stroke="#ffffff" strokeWidth="2" />
+              <ellipse cx="11" cy="39" rx="9.5" ry="4" fill="#00d07d" stroke="#ffffff" strokeWidth="2" />
+              <ellipse cx="11" cy="34" rx="9.5" ry="4" fill="#18c98b" stroke="#ffffff" strokeWidth="2" />
+              {/* Front dollar coin */}
+              <circle cx="24" cy="48" r="12.5" fill="#00d07d" stroke="#ffffff" strokeWidth="2.5" />
+              <path d="M24 40.5V55.5" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
               <path
-                d="M21 8.5H17C15.07 8.5 13.5 10.07 13.5 12C13.5 13.93 15.07 15.5 17 15.5H21"
-                stroke="url(#selectAddressDepositTheme)"
+                d="M27.2 44.2C27.2 42.6 25.8 41.8 24 41.8C22.2 41.8 20.8 42.7 20.8 44.2C20.8 45.8 22.2 46.5 24 47.1C25.8 47.7 27.4 48.5 27.4 50.3C27.4 52 25.9 53 24 53C22.1 53 20.7 52 20.7 50.4"
+                stroke="#ffffff"
                 strokeWidth="2.2"
-                strokeLinejoin="round"
-              />
-              <circle cx="17.3" cy="12" r="1.25" fill="url(#selectAddressDepositTheme)" />
-              {/* @ symbol */}
-              <circle
-                cx="7.2"
-                cy="16.2"
-                r="2.1"
-                stroke="url(#selectAddressDepositTheme)"
-                strokeWidth="2"
-              />
-              <path
-                d="M9.3 14.1V18.3H11.5C11.7 17.6 11.8 16.9 11.8 16.2C11.8 13.6 9.74 11.5 7.2 11.5C4.66 11.5 2.6 13.6 2.6 16.2C2.6 18.8 4.66 20.9 7.2 20.9C8.2 20.9 9.15 20.57 9.92 20.02"
-                stroke="url(#selectAddressDepositTheme)"
-                strokeWidth="2"
-                strokeLinecap="butt"
-                strokeLinejoin="round"
+                strokeLinecap="round"
+                fill="none"
               />
             </svg>
             Select address

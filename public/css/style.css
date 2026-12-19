@@ -1705,11 +1705,15 @@ header.header.setting-header {
 
 
 .page-wrappers.setting-wrapper button.button-style.logout {
-    background: #fff;
-    color: #ff0036;
+    background: linear-gradient(135deg, #ff2b4f 0%, #e6002e 100%);
+    color: #ffffff;
     font-size: 15px;
     margin-top: 15px;
-
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(230, 0, 46, 0.25);
 }
 
 section.section-4 .dflex-out .rw span.black {
