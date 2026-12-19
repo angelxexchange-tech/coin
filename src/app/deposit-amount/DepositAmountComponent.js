@@ -992,7 +992,7 @@ export default function DepositAmount() {
                 Fast Processing
               </span>
               <span className="trust-pill-subtext">
-                (Usually 40-60 min)
+                (Usually 1-10 min)
               </span>
             </div>
           </div>

@@ -14,9 +14,14 @@ export default function LoginPage() {
 
     if (token) {
       router.replace('/home'); // redirect if logged in
-    } else {
-      setLoading(false); // show login page if not
+      return;
     }
+
+    const timer = setTimeout(() => {
+      setLoading(false); // show login page after 1.5s skeleton
+    }, 1500);
+
+    return () => clearTimeout(timer);
   }, [router]);
 
   if (loading) {
@@ -24,10 +29,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div>
-      <main>
-        <div className="page-wrappers full-height">
-          <div className="page-wrapperss page-wrapper-ex page-wrapper-login">
+    <div style={{ background: '#ffffff', minHeight: '100vh' }}>
+      <main style={{ background: '#ffffff' }}>
+        <div className="page-wrappers full-height" style={{ background: '#ffffff' }}>
+          <div className="page-wrapperss page-wrapper-ex page-wrapper-login" style={{ background: '#ffffff' }}>
             <section className="section-1">
               <div className="image" style={{ textAlign: 'center' }}>
 

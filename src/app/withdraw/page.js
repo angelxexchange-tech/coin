@@ -9,7 +9,7 @@ import useSettings from "../components/useSettings";
 import UsdtIcon from "../components/UsdtIcon";
 import { handleBack } from "../lib/navigation";
 import { getJson, postJson } from "@/lib/apiMessages";
-import { ChevronDown, CircleHelp, Copy, Info } from "lucide-react";
+import { Check, ChevronDown, CircleHelp, Copy, Info } from "lucide-react";
 
 const WITHDRAW_PAGE_CSS = `
   @import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
@@ -304,6 +304,26 @@ const WITHDRAW_PAGE_CSS = `
     justify-content: center;
     color: #00a863;
     flex-shrink: 0;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .withdraw-container .copy-toast {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 6px);
+    background: #172033;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   }
 
   .withdraw-container .addr-link img {
@@ -560,6 +580,7 @@ function WithdrawContent() {
   const [amount, setAmount] = useState("");
   const [loading, setLoading] = useState(true);
   const [balance, setBalance] = useState(0);
+  const [copied, setCopied] = useState(false);
 
   const fetchWallets = useCallback(async () => {
     const token = localStorage.getItem("token");
@@ -649,6 +670,39 @@ function WithdrawContent() {
     }
   };
 
+  const handleCopyAddress = async (e) => {
+    e.stopPropagation();
+    const addr = selectedWallet?.address;
+    if (!addr) return;
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(addr);
+        ok = true;
+      }
+    } catch {
+      ok = false;
+    }
+    if (!ok) {
+      try {
+        const area = document.createElement("textarea");
+        area.value = addr;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        ok = document.execCommand("copy");
+        area.remove();
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    }
+  };
+
   const handleConfirm = async () => {
     if (!amount || !selectedWallet) return;
     setSubmitting(true);
@@ -719,14 +773,53 @@ function WithdrawContent() {
             style={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "6px" }}
             onClick={() => router.push(`/wallet?currency=${currency}`)}
           >
-            <img
-              src="/images/select-payee-link.png"
-              alt=""
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
               aria-hidden="true"
-              width={18}
-              height={18}
-              style={{ width: "18px", height: "18px", objectFit: "contain", flexShrink: 0 }}
-            />
+              style={{ width: "20px", height: "20px", flexShrink: 0 }}
+            >
+              <defs>
+                <linearGradient id="selectAddressDepositTheme" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#00d07d" />
+                  <stop offset="50%" stopColor="#00a863" />
+                  <stop offset="100%" stopColor="#00874e" />
+                </linearGradient>
+              </defs>
+              {/* Wallet outer frame */}
+              <path
+                d="M3 10.2V4.2C3 3.54 3.54 3 4.2 3H16.5C19 3 21 5 21 7.5V16.5C21 19 19 21 16.5 21H14.2"
+                stroke="url(#selectAddressDepositTheme)"
+                strokeWidth="2.2"
+                strokeLinecap="square"
+                strokeLinejoin="round"
+              />
+              {/* Wallet clasp */}
+              <path
+                d="M21 8.5H17C15.07 8.5 13.5 10.07 13.5 12C13.5 13.93 15.07 15.5 17 15.5H21"
+                stroke="url(#selectAddressDepositTheme)"
+                strokeWidth="2.2"
+                strokeLinejoin="round"
+              />
+              <circle cx="17.3" cy="12" r="1.25" fill="url(#selectAddressDepositTheme)" />
+              {/* @ symbol */}
+              <circle
+                cx="7.2"
+                cy="16.2"
+                r="2.1"
+                stroke="url(#selectAddressDepositTheme)"
+                strokeWidth="2"
+              />
+              <path
+                d="M9.3 14.1V18.3H11.5C11.7 17.6 11.8 16.9 11.8 16.2C11.8 13.6 9.74 11.5 7.2 11.5C4.66 11.5 2.6 13.6 2.6 16.2C2.6 18.8 4.66 20.9 7.2 20.9C8.2 20.9 9.15 20.57 9.92 20.02"
+                stroke="url(#selectAddressDepositTheme)"
+                strokeWidth="2"
+                strokeLinecap="butt"
+                strokeLinejoin="round"
+              />
+            </svg>
             Select address
           </h4>
           <Link href={`/wallet?currency=${currency}`}>
@@ -792,9 +885,22 @@ function WithdrawContent() {
                   <div className="wallet-address">{selectedWallet.address}</div>
                 </div>
                 <div className="right">
-                  <Link href={`/wallet?currency=${currency}`} className="addr-link">
-                    <Copy size={28} aria-hidden="true" />
-                  </Link>
+                  <button
+                    type="button"
+                    className="addr-link"
+                    onClick={handleCopyAddress}
+                    aria-label="Copy wallet address"
+                    title="Copy wallet address"
+                  >
+                    {copied ? (
+                      <>
+                        <Check size={28} aria-hidden="true" />
+                        <span className="copy-toast">Copied!</span>
+                      </>
+                    ) : (
+                      <Copy size={28} aria-hidden="true" />
+                    )}
+                  </button>
                 </div>
               </div>
             </div>

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import useSettings from '../components/useSettings';
+import { UsdtDepositSkeleton } from '../components/Skeletons';
 import UsdtIcon from '../components/UsdtIcon';
 import { handleBack } from '../lib/navigation';
 import { getJson } from '@/lib/apiMessages';
@@ -263,6 +264,7 @@ export default function USDTDeposit() {
   const [activeTab, setActiveTab] = useState('TRC20');
   const [amount, setAmount] = useState('');
   const [walletBalance, setWalletBalance] = useState(0);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const inputRef = useRef(null);
 
@@ -286,13 +288,20 @@ export default function USDTDeposit() {
   useEffect(() => {
     const fetchWallet = async () => {
       const token = localStorage.getItem('token');
-      if (!token) return;
+      if (!token) {
+        setLoading(false);
+        return;
+      }
 
-      const result = await getJson('/api/wallet', { token });
-      if (result.ok) {
-        setWalletBalance(result.data.usdtAvailable || 0);
-      } else if (result.status === 401) {
-        window.location.href = '/login';
+      try {
+        const result = await getJson('/api/wallet', { token });
+        if (result.ok) {
+          setWalletBalance(result.data.usdtAvailable || 0);
+        } else if (result.status === 401) {
+          window.location.href = '/login';
+        }
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -328,6 +337,8 @@ export default function USDTDeposit() {
 
   // Deposit Button Disable Guard
   const isDepositDisabled = depositPaused || !amount || !depositMin || parseFloat(amount) < depositMin;
+
+  if (loading) return <UsdtDepositSkeleton />;
 
   return (
     <div>

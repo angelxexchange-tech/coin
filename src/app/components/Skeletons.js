@@ -15,100 +15,157 @@ export function SkeletonBox({ width = "100%", height = "16px", borderRadius = "6
   );
 }
 
+function SkeletonBottomNav() {
+  return (
+    <div
+      style={{
+        position: "fixed",
+        bottom: 0,
+        left: "50%",
+        transform: "translateX(-50%)",
+        width: "100%",
+        maxWidth: "375px",
+        height: "60px",
+        background: "#ffffff",
+        borderTop: "1px solid #eef0f4",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-around",
+        padding: "0 12px",
+        zIndex: 50,
+        boxSizing: "border-box",
+      }}
+    >
+      {[1, 2, 3, 4].map((i) => (
+        <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
+          <SkeletonBox width="22px" height="22px" borderRadius="6px" />
+          <SkeletonBox width="36px" height="9px" borderRadius="4px" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // 1. HOME SCREEN SKELETON
 export function HomeSkeleton() {
   return (
-    <div className="page-wrappers page-wrapper-ex home-wrappers fullheight" style={{ minHeight: "100vh" }}>
+    <div
+      className="page-wrappers page-wrapper-ex home-wrappers fullheight"
+      style={{ maxWidth: "375px", margin: "0 auto", minHeight: "100vh", background: "#f7f8fa", paddingBottom: "76px" }}
+    >
       {/* Header */}
-      <header className="header" style={{ position: "relative", display: "flex", justifyContent: "flex-end", padding: "16px" }}>
-        <SkeletonBox width="28px" height="28px" borderRadius="50%" />
+      <header className="header" style={{ position: "relative", display: "flex", justifyContent: "flex-end", padding: "14px 16px 6px" }}>
+        <SkeletonBox width="24px" height="24px" borderRadius="50%" />
       </header>
 
-      <div className="page-wrapper page-wrapper-ex" style={{ padding: "0 16px" }}>
+      <div className="page-wrapper page-wrapper-ex" style={{ padding: "0 14px" }}>
         {/* User Profile */}
-        <section className="section-1" style={{ textAlign: "center", padding: "10px 0 20px" }}>
-          <div style={{ display: "flex", justifyContent: "center", marginBottom: "12px" }}>
-            <SkeletonBox width="64px" height="64px" borderRadius="50%" />
+        <section className="section-1" style={{ textAlign: "center", padding: "4px 0 16px" }}>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: "10px" }}>
+            <SkeletonBox width="68px" height="68px" borderRadius="50%" />
           </div>
-          <div style={{ display: "flex", justifyContent: "center", marginBottom: "18px" }}>
-            <SkeletonBox width="140px" height="20px" borderRadius="6px" />
-          </div>
-
-          {/* 3 Wallet Boxes */}
-          <div className="tab-inl" style={{ display: "flex", gap: "10px", justifyContent: "space-between" }}>
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="bx"
-                style={{
-                  flex: 1,
-                  background: "#ffffff",
-                  borderRadius: "12px",
-                  padding: "12px 8px",
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.03)",
-                }}
-              >
-                <SkeletonBox width="60%" height="12px" style={{ margin: "0 auto 8px" }} />
-                <SkeletonBox width="80%" height="18px" style={{ margin: "0 auto" }} />
-              </div>
-            ))}
+          <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "6px" }}>
+            <SkeletonBox width="128px" height="18px" borderRadius="6px" />
+            <SkeletonBox width="18px" height="18px" borderRadius="50%" />
           </div>
         </section>
 
-        {/* USDT Exchange Banner Card */}
-        <section className="section-2a" style={{ marginTop: "14px" }}>
-          <div
-            className="inside"
-            style={{
-              background: "#ffffff",
-              borderRadius: "16px",
-              padding: "16px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.03)",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <SkeletonBox width="42px" height="42px" borderRadius="50%" />
-              <div>
-                <SkeletonBox width="110px" height="18px" style={{ marginBottom: "6px" }} />
-                <SkeletonBox width="85px" height="12px" />
-              </div>
+        {/* 3 Balance Cards (home-v2-stats-row) */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", marginBottom: "10px" }}>
+          {[1, 2, 3].map((i) => (
+            <div
+              key={i}
+              style={{
+                background: "#ffffff",
+                borderRadius: "14px",
+                padding: "12px 8px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                border: "1px solid #eef1f5",
+              }}
+            >
+              <SkeletonBox width="26px" height="26px" borderRadius="8px" style={{ marginBottom: "8px" }} />
+              <SkeletonBox width="70%" height="10px" style={{ marginBottom: "4px" }} />
+              <SkeletonBox width="52%" height="10px" style={{ marginBottom: "8px" }} />
+              <SkeletonBox width="65%" height="15px" />
             </div>
-            <SkeletonBox width="80px" height="34px" borderRadius="8px" />
-          </div>
-        </section>
+          ))}
+        </div>
 
-        {/* 9 Quick Action Cards Grid (3x3) */}
-        <section className="section-3" style={{ marginTop: "20px" }}>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gap: "12px",
-            }}
-          >
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-              <div
-                key={i}
-                style={{
-                  background: "#ffffff",
-                  borderRadius: "16px",
-                  padding: "16px 8px 14px",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.03)",
-                }}
-              >
-                <SkeletonBox width="38px" height="38px" borderRadius="10px" style={{ marginBottom: "10px" }} />
-                <SkeletonBox width="70%" height="12px" borderRadius="4px" />
-              </div>
-            ))}
+        {/* PAYX Exchange Banner Card (section-2a) */}
+        <div
+          style={{
+            background: "#ffffff",
+            borderRadius: "14px",
+            padding: "14px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            border: "1px solid #eef1f5",
+            marginBottom: "10px",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <SkeletonBox width="38px" height="38px" borderRadius="50%" />
+            <div>
+              <SkeletonBox width="95px" height="15px" style={{ marginBottom: "6px" }} />
+              <SkeletonBox width="125px" height="11px" />
+            </div>
           </div>
-        </section>
+          <SkeletonBox width="82px" height="32px" borderRadius="999px" />
+        </div>
+
+        {/* Exchange & Rewards 2-Column Grid (home-v2-bottom-grid) */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginBottom: "16px" }}>
+          {[1, 2].map((i) => (
+            <div
+              key={i}
+              style={{
+                background: "#ffffff",
+                borderRadius: "16px",
+                padding: "14px 12px",
+                border: "1px solid #eef1f5",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: "8px",
+              }}
+            >
+              <SkeletonBox width="54px" height="54px" borderRadius="12px" />
+              <SkeletonBox width="68px" height="13px" />
+              <SkeletonBox width="58px" height="16px" />
+              <SkeletonBox width="100%" height="32px" borderRadius="999px" />
+            </div>
+          ))}
+        </div>
+
+        {/* Quick Access Header & 3x3 Grid */}
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
+          <SkeletonBox width="22px" height="22px" borderRadius="6px" />
+          <SkeletonBox width="92px" height="15px" />
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px" }}>
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+            <div
+              key={i}
+              style={{
+                background: "#ffffff",
+                borderRadius: "14px",
+                padding: "14px 8px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                border: "1px solid #eef1f5",
+              }}
+            >
+              <SkeletonBox width="34px" height="34px" borderRadius="10px" style={{ marginBottom: "8px" }} />
+              <SkeletonBox width="70%" height="11px" borderRadius="4px" />
+            </div>
+          ))}
+        </div>
       </div>
+      <SkeletonBottomNav />
     </div>
   );
 }
@@ -116,7 +173,10 @@ export function HomeSkeleton() {
 // 2. LANDING / INDEX SCREEN SKELETON
 export function LandingSkeleton() {
   return (
-    <div className="page-wrappers" style={{ background: "#f9f9f9", minHeight: "100vh", paddingBottom: "70px" }}>
+    <div
+      className="page-wrappers"
+      style={{ maxWidth: "375px", margin: "0 auto", background: "#f9f9f9", minHeight: "100vh", paddingBottom: "76px" }}
+    >
       {/* Header */}
       <header
         className="header"
@@ -124,89 +184,68 @@ export function LandingSkeleton() {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "14px 16px",
+          padding: "12px 16px",
           background: "#ffffff",
           borderBottom: "1px solid #eee",
         }}
       >
-        <SkeletonBox width="105px" height="32px" borderRadius="6px" />
-        <SkeletonBox width="28px" height="28px" borderRadius="50%" />
+        <SkeletonBox width="105px" height="30px" borderRadius="6px" />
+        <SkeletonBox width="24px" height="24px" borderRadius="50%" />
       </header>
 
-      <div className="page-wrapper" style={{ padding: "14px 16px" }}>
-        {/* Carousel Banner */}
-        <SkeletonBox width="100%" height="145px" borderRadius="14px" style={{ marginBottom: "14px" }} />
+      <div className="page-wrapper" style={{ padding: "12px 14px" }}>
+        {/* Promo Banner Slider */}
+        <SkeletonBox width="100%" height="150px" borderRadius="14px" style={{ marginBottom: "12px" }} />
 
-        {/* Notice Bar */}
+        {/* Wallet Overview Card */}
         <div
           style={{
             background: "#ffffff",
-            borderRadius: "10px",
-            padding: "10px 14px",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
+            borderRadius: "16px",
+            overflow: "hidden",
+            border: "1px solid #edf0f5",
             marginBottom: "14px",
-            border: "1px solid #f0f0f0",
           }}
         >
-          <SkeletonBox width="18px" height="18px" borderRadius="4px" />
-          <SkeletonBox width="80%" height="13px" borderRadius="4px" />
-        </div>
-
-        {/* Rate Banner */}
-        <div
-          style={{
-            background: "#ffffff",
-            borderRadius: "14px",
-            padding: "16px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "16px",
-            border: "1px solid #f0f0f0",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <SkeletonBox width="40px" height="40px" borderRadius="50%" />
-            <div>
-              <SkeletonBox width="90px" height="16px" style={{ marginBottom: "6px" }} />
-              <SkeletonBox width="70px" height="12px" />
+          <div
+            style={{
+              background: "linear-gradient(135deg, #e5f7ee 0%, #d4f1e3 100%)",
+              padding: "16px 14px",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+              <SkeletonBox width="44px" height="44px" borderRadius="12px" />
+              <div>
+                <SkeletonBox width="95px" height="12px" style={{ marginBottom: "6px" }} />
+                <SkeletonBox width="110px" height="20px" />
+              </div>
             </div>
+            <SkeletonBox width="84px" height="34px" borderRadius="999px" />
           </div>
-          <SkeletonBox width="85px" height="34px" borderRadius="8px" />
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1px", background: "#f1f5f9", padding: "10px 12px" }}>
+            {[1, 2].map((i) => (
+              <div key={i} style={{ display: "flex", alignItems: "center", gap: "8px", background: "#fff", padding: "6px" }}>
+                <SkeletonBox width="28px" height="28px" borderRadius="50%" />
+                <div>
+                  <SkeletonBox width="68px" height="10px" style={{ marginBottom: "4px" }} />
+                  <SkeletonBox width="78px" height="13px" />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Quick Features 3 cards */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", marginBottom: "16px" }}>
-          {[1, 2, 3].map((i) => (
-            <div
-              key={i}
-              style={{
-                background: "#ffffff",
-                borderRadius: "12px",
-                padding: "14px 8px",
-                textAlign: "center",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                border: "1px solid #f0f0f0",
-              }}
-            >
-              <SkeletonBox width="34px" height="34px" borderRadius="8px" style={{ marginBottom: "8px" }} />
-              <SkeletonBox width="60%" height="11px" />
-            </div>
-          ))}
-        </div>
-
-        {/* Recent List / Cards */}
+        {/* Rate / Action Cards */}
         <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
           {[1, 2].map((i) => (
             <div
               key={i}
               style={{
                 background: "#ffffff",
-                borderRadius: "12px",
+                borderRadius: "14px",
                 padding: "14px",
                 display: "flex",
                 justifyContent: "space-between",
@@ -215,17 +254,18 @@ export function LandingSkeleton() {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                <SkeletonBox width="36px" height="36px" borderRadius="50%" />
+                <SkeletonBox width="38px" height="38px" borderRadius="50%" />
                 <div>
-                  <SkeletonBox width="100px" height="14px" style={{ marginBottom: "6px" }} />
-                  <SkeletonBox width="60px" height="11px" />
+                  <SkeletonBox width="105px" height="15px" style={{ marginBottom: "6px" }} />
+                  <SkeletonBox width="75px" height="11px" />
                 </div>
               </div>
-              <SkeletonBox width="65px" height="16px" borderRadius="4px" />
+              <SkeletonBox width="76px" height="30px" borderRadius="999px" />
             </div>
           ))}
         </div>
       </div>
+      <SkeletonBottomNav />
     </div>
   );
 }
@@ -233,31 +273,29 @@ export function LandingSkeleton() {
 // 3. LOGIN SCREEN SKELETON
 export function LoginSkeleton() {
   return (
-    <div className="page-wrappers full-height" style={{ minHeight: "100vh", background: "#f8f9fa" }}>
-      <div className="page-wrapperss page-wrapper-ex page-wrapper-login" style={{ padding: "20px 16px" }}>
-        {/* Banner Media */}
-        <div style={{ textAlign: "center", marginBottom: "20px" }}>
-          <SkeletonBox width="100%" height="220px" borderRadius="16px" />
-        </div>
-
-        {/* Welcome Text */}
-        <div style={{ textAlign: "center", marginBottom: "24px" }}>
-          <SkeletonBox width="190px" height="22px" style={{ margin: "0 auto 10px" }} />
-          <SkeletonBox width="260px" height="13px" style={{ margin: "0 auto 6px" }} />
-          <SkeletonBox width="200px" height="13px" style={{ margin: "0 auto" }} />
-        </div>
-
-        {/* Form Container */}
+    <div style={{ background: "#ffffff", minHeight: "100vh" }}>
+      <div className="page-wrappers full-height" style={{ minHeight: "100vh", background: "#ffffff" }}>
         <div
-          style={{
-            background: "#ffffff",
-            borderRadius: "16px",
-            padding: "20px 16px",
-            boxShadow: "0 2px 10px rgba(0,0,0,0.03)",
-          }}
+          className="page-wrapperss page-wrapper-ex page-wrapper-login"
+          style={{ background: "#ffffff", padding: "24px 16px 90px" }}
         >
-          <SkeletonBox width="100%" height="48px" borderRadius="10px" style={{ marginBottom: "14px" }} />
-          <SkeletonBox width="100%" height="46px" borderRadius="10px" />
+          {/* Hero Video / Illustration */}
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: "28px", marginTop: "12px" }}>
+            <SkeletonBox width="260px" height="260px" borderRadius="50%" />
+          </div>
+
+          {/* Welcome Title & Description */}
+          <div style={{ textAlign: "center", marginBottom: "24px" }}>
+            <SkeletonBox width="200px" height="24px" borderRadius="8px" style={{ margin: "0 auto 12px" }} />
+            <SkeletonBox width="285px" height="14px" borderRadius="6px" style={{ margin: "0 auto 8px" }} />
+            <SkeletonBox width="220px" height="14px" borderRadius="6px" style={{ margin: "0 auto" }} />
+          </div>
+
+          {/* Pill Login Button & Registration Note */}
+          <div style={{ padding: "0 10px" }}>
+            <SkeletonBox width="100%" height="54px" borderRadius="9999px" style={{ marginBottom: "14px" }} />
+            <SkeletonBox width="245px" height="13px" borderRadius="6px" style={{ margin: "0 auto" }} />
+          </div>
         </div>
       </div>
     </div>
@@ -267,104 +305,95 @@ export function LoginSkeleton() {
 // 4. EXCHANGE SCREEN SKELETON
 export function ExchangeSkeleton() {
   return (
-    <div className="page-wrappers" style={{ background: "#f6f7fa", minHeight: "100vh", paddingBottom: "70px" }}>
-      {/* Header */}
+    <div style={{ maxWidth: "375px", margin: "0 auto", background: "#f5f7fa", minHeight: "100vh", paddingBottom: "76px" }}>
+      {/* Sticky Avatar + Balance Header */}
       <header
-        className="header"
         style={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "14px 16px",
+          padding: "12px 16px",
           background: "#ffffff",
+          borderBottom: "1px solid #eef1f5",
         }}
       >
-        <SkeletonBox width="105px" height="32px" borderRadius="6px" />
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <SkeletonBox width="38px" height="38px" borderRadius="50%" />
+          <div>
+            <SkeletonBox width="110px" height="13px" style={{ marginBottom: "5px" }} />
+            <SkeletonBox width="64px" height="12px" />
+          </div>
+        </div>
         <SkeletonBox width="28px" height="28px" borderRadius="50%" />
       </header>
 
-      <div className="page-wrapper page-wrapper-ex" style={{ padding: "14px 16px" }}>
-        {/* 3 Rate Strips Skeleton */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginBottom: "14px" }}>
-          {[1, 2, 3].map((i) => (
-            <div
-              key={i}
-              style={{
-                background: "#ffffff",
-                borderRadius: "10px",
-                padding: "10px 14px",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                border: "1px solid #f0f0f0",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <SkeletonBox width="18px" height="18px" borderRadius="4px" />
-                <SkeletonBox width="45px" height="14px" />
-              </div>
-              <SkeletonBox width="130px" height="12px" />
-            </div>
-          ))}
+      <div style={{ padding: "12px 14px" }}>
+        {/* Hero Banner */}
+        <SkeletonBox width="100%" height="112px" borderRadius="14px" style={{ marginBottom: "12px" }} />
+
+        {/* Tab Switcher (Exchange / History) */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginBottom: "12px" }}>
+          <SkeletonBox width="100%" height="40px" borderRadius="12px" />
+          <SkeletonBox width="100%" height="40px" borderRadius="12px" />
         </div>
 
-        {/* Exchange Card */}
+        {/* Main Card */}
         <div
           style={{
             background: "#ffffff",
             borderRadius: "16px",
-            padding: "18px 16px",
-            boxShadow: "0 2px 10px rgba(0,0,0,0.03)",
-            marginBottom: "16px",
+            padding: "16px 14px",
+            border: "1px solid #eef1f5",
           }}
         >
+          {/* Select Payee Header */}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <SkeletonBox width="22px" height="22px" borderRadius="6px" />
+              <div>
+                <SkeletonBox width="96px" height="14px" style={{ marginBottom: "4px" }} />
+                <SkeletonBox width="175px" height="10px" />
+              </div>
+            </div>
+            <SkeletonBox width="28px" height="28px" borderRadius="50%" />
+          </div>
+
+          {/* Payee Details Box */}
+          <div
+            style={{
+              background: "#f8fafc",
+              borderRadius: "12px",
+              padding: "12px",
+              marginBottom: "16px",
+              border: "1px solid #edf2f7",
+              display: "flex",
+              flexDirection: "column",
+              gap: "10px",
+            }}
+          >
+            {[1, 2, 3].map((i) => (
+              <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <SkeletonBox width="75px" height="12px" />
+                <SkeletonBox width="120px" height="12px" />
+              </div>
+            ))}
+          </div>
+
+          {/* Amount Section */}
+          <SkeletonBox width="110px" height="14px" style={{ marginBottom: "8px" }} />
+          <SkeletonBox width="100%" height="46px" borderRadius="12px" style={{ marginBottom: "12px" }} />
+
+          {/* Rate & Summary Row */}
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "16px" }}>
-            <SkeletonBox width="120px" height="18px" />
-            <SkeletonBox width="70px" height="14px" />
+            <SkeletonBox width="110px" height="12px" />
+            <SkeletonBox width="90px" height="12px" />
           </div>
 
-          {/* From USDT Box */}
-          <div
-            style={{
-              background: "#f8f9fb",
-              borderRadius: "12px",
-              padding: "14px",
-              marginBottom: "12px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <div>
-              <SkeletonBox width="60px" height="12px" style={{ marginBottom: "6px" }} />
-              <SkeletonBox width="110px" height="20px" />
-            </div>
-            <SkeletonBox width="65px" height="28px" borderRadius="6px" />
-          </div>
-
-          {/* To INR Box */}
-          <div
-            style={{
-              background: "#f8f9fb",
-              borderRadius: "12px",
-              padding: "14px",
-              marginBottom: "18px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <div>
-              <SkeletonBox width="60px" height="12px" style={{ marginBottom: "6px" }} />
-              <SkeletonBox width="110px" height="20px" />
-            </div>
-            <SkeletonBox width="65px" height="28px" borderRadius="6px" />
-          </div>
-
-          {/* Action Button */}
-          <SkeletonBox width="100%" height="46px" borderRadius="10px" />
+          {/* Submit Button */}
+          <SkeletonBox width="100%" height="46px" borderRadius="12px" />
         </div>
       </div>
+      <SkeletonBottomNav />
     </div>
   );
 }
@@ -372,68 +401,42 @@ export function ExchangeSkeleton() {
 // 5. SELL USDT SKELETON
 export function SellUsdtSkeleton() {
   return (
-    <div className="page-wrappers no-empty-page deposit-amount-page add-bank-page" style={{ minHeight: "100vh" }}>
-      <header className="header" style={{ display: "flex", alignItems: "center", padding: "16px" }}>
-        <SkeletonBox width="24px" height="24px" borderRadius="4px" />
-        <SkeletonBox width="120px" height="20px" style={{ margin: "0 auto" }} />
+    <div style={{ maxWidth: "375px", margin: "0 auto", minHeight: "100vh", background: "#ffffff", paddingBottom: "70px" }}>
+      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "48px", padding: "0 16px", borderBottom: "1px solid #f1f1f1" }}>
+        <SkeletonBox width="20px" height="20px" borderRadius="4px" />
+        <SkeletonBox width="90px" height="18px" />
+        <SkeletonBox width="20px" height="20px" borderRadius="4px" />
       </header>
 
-      <div style={{ padding: "16px" }}>
-        {/* Balance Card */}
-        <div
-          style={{
-            background: "#ffffff",
-            borderRadius: "16px",
-            padding: "16px",
-            marginBottom: "14px",
-            border: "1px solid #eee",
-          }}
-        >
-          <SkeletonBox width="100px" height="13px" style={{ marginBottom: "8px" }} />
-          <SkeletonBox width="140px" height="22px" />
+      <SkeletonBox width="100%" height="64px" borderRadius="0" />
+
+      <div style={{ padding: "14px 16px" }}>
+        {/* Select Payee Row */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: "10px", borderBottom: "1px solid #eee", marginBottom: "10px" }}>
+          <SkeletonBox width="105px" height="15px" />
+          <SkeletonBox width="22px" height="22px" borderRadius="50%" />
         </div>
 
-        {/* Amount Input Card */}
-        <div
-          style={{
-            background: "#ffffff",
-            borderRadius: "16px",
-            padding: "16px",
-            marginBottom: "14px",
-            border: "1px solid #eee",
-          }}
-        >
-          <SkeletonBox width="120px" height="13px" style={{ marginBottom: "12px" }} />
-          <SkeletonBox width="100%" height="46px" borderRadius="10px" style={{ marginBottom: "14px" }} />
-          <div style={{ display: "flex", gap: "8px" }}>
-            {[1, 2, 3, 4].map((i) => (
-              <SkeletonBox key={i} width="25%" height="32px" borderRadius="8px" />
-            ))}
+        {/* 3 Bank Detail Rows */}
+        {[1, 2, 3].map((i) => (
+          <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderBottom: "1px solid #eee" }}>
+            <SkeletonBox width="78px" height="12px" />
+            <SkeletonBox width="115px" height="12px" />
+          </div>
+        ))}
+
+        {/* Amount Input */}
+        <div style={{ marginTop: "18px", marginBottom: "16px" }}>
+          <SkeletonBox width="95px" height="14px" style={{ marginBottom: "10px" }} />
+          <SkeletonBox width="100%" height="44px" borderRadius="10px" style={{ marginBottom: "10px" }} />
+          <div style={{ display: "flex", justifyContent: "space-between" }}>
+            <SkeletonBox width="110px" height="12px" />
+            <SkeletonBox width="85px" height="12px" />
           </div>
         </div>
 
-        {/* Bank Selection Card */}
-        <div
-          style={{
-            background: "#ffffff",
-            borderRadius: "16px",
-            padding: "16px",
-            marginBottom: "20px",
-            border: "1px solid #eee",
-          }}
-        >
-          <SkeletonBox width="110px" height="14px" style={{ marginBottom: "12px" }} />
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <SkeletonBox width="36px" height="36px" borderRadius="8px" />
-            <div>
-              <SkeletonBox width="130px" height="14px" style={{ marginBottom: "6px" }} />
-              <SkeletonBox width="90px" height="12px" />
-            </div>
-          </div>
-        </div>
-
-        {/* Sell Button */}
-        <SkeletonBox width="100%" height="48px" borderRadius="10px" />
+        {/* Submit Button */}
+        <SkeletonBox width="100%" height="46px" borderRadius="10px" />
       </div>
     </div>
   );
@@ -728,25 +731,75 @@ export function ExchangeDetailSkeleton() {
 // 12. DEPOSIT AMOUNT SKELETON
 export function DepositAmountSkeleton() {
   return (
-    <div style={{ backgroundColor: "#F8F9FA", minHeight: "100vh", padding: "16px" }}>
-      <header style={{ display: "flex", alignItems: "center", marginBottom: "20px" }}>
-        <SkeletonBox width="20px" height="20px" />
-        <SkeletonBox width="130px" height="20px" style={{ margin: "0 auto" }} />
+    <div style={{ maxWidth: "375px", margin: "0 auto", backgroundColor: "#f7f8fb", minHeight: "100vh", padding: "12px 14px 40px", boxSizing: "border-box" }}>
+      {/* Header (dep-v2-header) */}
+      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px", marginBottom: "12px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <SkeletonBox width="24px" height="24px" borderRadius="6px" />
+          <SkeletonBox width="115px" height="18px" />
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <SkeletonBox width="34px" height="34px" borderRadius="50%" />
+          <SkeletonBox width="34px" height="34px" borderRadius="50%" />
+        </div>
       </header>
 
+      {/* QR Card */}
       <div
         style={{
           backgroundColor: "#fff",
           borderRadius: "16px",
-          padding: "20px",
-          boxShadow: "0 2px 10px rgba(0,0,0,0.03)",
+          padding: "16px",
+          border: "1px solid #edf0f5",
+          marginBottom: "12px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
         }}
       >
-        <SkeletonBox width="120px" height="14px" style={{ marginBottom: "12px" }} />
-        <SkeletonBox width="100%" height="46px" borderRadius="10px" style={{ marginBottom: "20px" }} />
-        <SkeletonBox width="100px" height="14px" style={{ marginBottom: "12px" }} />
-        <SkeletonBox width="100%" height="90px" borderRadius="12px" style={{ marginBottom: "20px" }} />
-        <SkeletonBox width="100%" height="46px" borderRadius="10px" />
+        <SkeletonBox width="170px" height="14px" style={{ marginBottom: "14px" }} />
+        <SkeletonBox width="176px" height="176px" borderRadius="12px" style={{ marginBottom: "14px" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+          <SkeletonBox width="28px" height="28px" borderRadius="6px" />
+          <SkeletonBox width="28px" height="28px" borderRadius="6px" />
+          <SkeletonBox width="95px" height="12px" />
+        </div>
+      </div>
+
+      {/* Address & Amount Card */}
+      <div
+        style={{
+          backgroundColor: "#fff",
+          borderRadius: "16px",
+          padding: "14px",
+          border: "1px solid #edf0f5",
+          marginBottom: "12px",
+        }}
+      >
+        <SkeletonBox width="110px" height="12px" style={{ marginBottom: "8px" }} />
+        <SkeletonBox width="100%" height="42px" borderRadius="10px" style={{ marginBottom: "14px" }} />
+        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
+          <SkeletonBox width="90px" height="12px" />
+          <SkeletonBox width="75px" height="13px" />
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between" }}>
+          <SkeletonBox width="70px" height="12px" />
+          <SkeletonBox width="60px" height="13px" />
+        </div>
+      </div>
+
+      {/* TXID Card & Submit */}
+      <div
+        style={{
+          backgroundColor: "#fff",
+          borderRadius: "16px",
+          padding: "14px",
+          border: "1px solid #edf0f5",
+        }}
+      >
+        <SkeletonBox width="120px" height="12px" style={{ marginBottom: "8px" }} />
+        <SkeletonBox width="100%" height="44px" borderRadius="10px" style={{ marginBottom: "14px" }} />
+        <SkeletonBox width="100%" height="46px" borderRadius="12px" />
       </div>
     </div>
   );
@@ -836,36 +889,43 @@ export function WithdrawSkeleton() {
   return (
     <div style={{ maxWidth: "375px", margin: "0 auto", minHeight: "100vh", backgroundColor: "#fff", paddingBottom: "70px", fontFamily: '"Mona Sans", sans-serif' }}>
       <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "46px", padding: "0 16px", borderBottom: "1px solid #f1f1f1" }}>
-        <SkeletonBox width="20px" height="20px" />
-        <SkeletonBox width="90px" height="18px" />
-        <div style={{ width: "20px" }} />
+        <SkeletonBox width="20px" height="20px" borderRadius="4px" />
+        <SkeletonBox width="115px" height="17px" />
+        <SkeletonBox width="20px" height="20px" borderRadius="4px" />
       </header>
 
+      {/* Top Banner */}
+      <SkeletonBox width="100%" height="58px" borderRadius="0" />
+
       <div style={{ padding: "14px 16px" }}>
-        <SkeletonBox width="100%" height="60px" borderRadius="10px" style={{ marginBottom: "14px" }} />
-
-        <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
-          <SkeletonBox width="50%" height="38px" borderRadius="8px" />
-          <SkeletonBox width="50%" height="38px" borderRadius="8px" />
+        {/* Select Address + Currency Dropdown */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
+          <SkeletonBox width="120px" height="16px" />
+          <SkeletonBox width="108px" height="36px" borderRadius="8px" />
         </div>
 
-        <div style={{ border: "2px dotted #80e9bb", borderRadius: "8px", padding: "16px", textAlign: "center", marginBottom: "16px" }}>
-          <SkeletonBox width="40px" height="16px" style={{ margin: "0 auto 8px" }} />
-          <SkeletonBox width="180px" height="14px" style={{ margin: "0 auto" }} />
+        {/* Network Row */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
+          <SkeletonBox width="60px" height="13px" />
+          <SkeletonBox width="85px" height="14px" />
         </div>
 
-        <div style={{ marginBottom: "16px", borderBottom: "1.5px solid #f4f4f4", paddingBottom: "10px" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <SkeletonBox width="140px" height="24px" />
-            <SkeletonBox width="60px" height="20px" />
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: "10px" }}>
-            <SkeletonBox width="100px" height="12px" />
-            <SkeletonBox width="80px" height="12px" />
-          </div>
+        {/* Wallet Address Heading & Box */}
+        <SkeletonBox width="115px" height="15px" style={{ marginBottom: "8px" }} />
+        <div style={{ border: "1.5px solid #e5e7eb", borderRadius: "8px", background: "#f9fafb", padding: "10px 12px", display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
+          <SkeletonBox width="78%" height="14px" />
+          <SkeletonBox width="22px" height="22px" borderRadius="4px" />
         </div>
 
-        <div style={{ backgroundColor: "#f9fafb", borderRadius: "10px", padding: "12px 14px", marginBottom: "20px" }}>
+        {/* Withdraw Amount Heading & Box */}
+        <SkeletonBox width="130px" height="15px" style={{ marginBottom: "8px" }} />
+        <div style={{ border: "1.5px solid #e5e7eb", borderRadius: "8px", background: "#f9fafb", padding: "8px 10px", display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
+          <SkeletonBox width="50%" height="22px" />
+          <SkeletonBox width="68px" height="24px" borderRadius="12px" />
+        </div>
+
+        {/* Available & Fee Info */}
+        <div style={{ backgroundColor: "#f9fafb", borderRadius: "10px", padding: "12px 14px", marginBottom: "18px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
             <SkeletonBox width="90px" height="13px" />
             <SkeletonBox width="70px" height="13px" />
@@ -982,29 +1042,35 @@ export function WithdrawHistorySkeleton({ count = 3 }) {
 // 18. USDT DEPOSIT SKELETON
 export function UsdtDepositSkeleton() {
   return (
-    <div style={{ maxWidth: "480px", margin: "0 auto", minHeight: "100vh", backgroundColor: "#f8f9fa", paddingBottom: "70px" }}>
-      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "50px", padding: "0 16px", backgroundColor: "#fff", borderBottom: "1px solid #f0f0f0" }}>
-        <SkeletonBox width="20px" height="20px" />
-        <SkeletonBox width="120px" height="18px" />
+    <div style={{ maxWidth: "375px", margin: "0 auto", minHeight: "100vh", backgroundColor: "#f9f9f9", paddingBottom: "80px" }}>
+      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "48px", padding: "0 16px", backgroundColor: "#fff", borderBottom: "1px solid #f0f0f0" }}>
+        <SkeletonBox width="20px" height="20px" borderRadius="4px" />
+        <SkeletonBox width="120px" height="17px" />
         <SkeletonBox width="20px" height="20px" borderRadius="50%" />
       </header>
 
-      <SkeletonBox width="100%" height="130px" borderRadius="0" style={{ marginBottom: "16px" }} />
-
-      <div style={{ padding: "0 16px" }}>
-        <div style={{ backgroundColor: "#fff", borderRadius: "16px", padding: "18px", boxShadow: "0 2px 8px rgba(0,0,0,0.03)", marginBottom: "16px" }}>
-          <SkeletonBox width="60px" height="14px" style={{ marginBottom: "10px" }} />
-          <div style={{ display: "flex", gap: "10px", marginBottom: "20px" }}>
-            <SkeletonBox width="50%" height="42px" borderRadius="8px" />
-            <SkeletonBox width="50%" height="42px" borderRadius="8px" />
+      <div style={{ padding: "14px" }}>
+        {/* Network Selector Card */}
+        <div style={{ backgroundColor: "#fff", borderRadius: "16px", padding: "16px", border: "1px solid #edf0f5", marginBottom: "14px" }}>
+          <SkeletonBox width="90px" height="14px" style={{ marginBottom: "12px" }} />
+          <div style={{ display: "flex", gap: "10px", marginBottom: "18px" }}>
+            <SkeletonBox width="50%" height="42px" borderRadius="12px" />
+            <SkeletonBox width="50%" height="42px" borderRadius="12px" />
           </div>
 
-          <SkeletonBox width="60px" height="14px" style={{ marginBottom: "10px" }} />
-          <SkeletonBox width="100%" height="46px" borderRadius="8px" style={{ marginBottom: "12px" }} />
+          {/* Amount Input */}
+          <SkeletonBox width="80px" height="15px" style={{ marginBottom: "6px" }} />
+          <SkeletonBox width="190px" height="11px" style={{ marginBottom: "12px" }} />
+          <SkeletonBox width="100%" height="46px" borderRadius="14px" style={{ marginBottom: "12px" }} />
 
-          <SkeletonBox width="120px" height="13px" style={{ marginBottom: "20px" }} />
+          {/* Quick Presets Row */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px", marginBottom: "16px" }}>
+            {[1, 2, 3, 4].map((i) => (
+              <SkeletonBox key={i} width="100%" height="34px" borderRadius="10px" />
+            ))}
+          </div>
 
-          <SkeletonBox width="100%" height="46px" borderRadius="10px" />
+          <SkeletonBox width="100%" height="46px" borderRadius="12px" />
         </div>
 
         <div style={{ backgroundColor: "#fef9f0", border: "1px solid #fdecd2", borderRadius: "12px", padding: "14px" }}>
