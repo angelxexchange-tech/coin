@@ -6,7 +6,10 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.13.0",
@@ -20,7 +23,7 @@
     "jwt-decode": "^4.0.0",
     "lucide-react": "^0.543.0",
     "mongoose": "^9.7.3",
-    "next": "^15.5.4",
+    "next": "^15.5.31",
     "next-pwa": "^5.6.0",
     "owl.carousel": "^2.3.4",
     "qrcode": "^1.5.4",
@@ -31,6 +34,9 @@
     "react-slick": "^0.31.0",
     "recharts": "^3.10.1",
     "slick-carousel": "^1.8.1"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
+    "wrangler": "^4.177.0"
   }
-}    
-
+}
